@@ -76,6 +76,10 @@ rollback() {
 }
 trap rollback ERR
 
+# Do not replace node_modules while a running service is loading from it. This
+# also keeps native modules (better-sqlite3) and Next's dependency tree intact.
+systemctl stop "$WEB_SERVICE" "$CMS_SERVICE"
+
 cd "$WEB_DIR"
 npm ci
 npm run audit:carbon
@@ -91,7 +95,13 @@ systemctl restart "$CMS_SERVICE"
 systemctl restart "$WEB_SERVICE"
 systemctl is-active --quiet "$CMS_SERVICE"
 systemctl is-active --quiet "$WEB_SERVICE"
-curl -fsS --max-time 20 "$HEALTH_URL" >/dev/null
+for attempt in $(seq 1 30); do
+  if curl --fail --silent --show-error --max-time 5 "$HEALTH_URL" >/dev/null; then
+    break
+  fi
+  [[ "$attempt" -lt 30 ]] || { echo "Health check did not become ready: $HEALTH_URL" >&2; exit 1; }
+  sleep 2
+done
 nginx -t
 systemctl reload nginx
 printf '%s\n' "$current_sha" > "$DEPLOYED_SHA_FILE"
