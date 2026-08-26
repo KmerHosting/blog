@@ -8,7 +8,7 @@ const nav = [
 ] as const;
 
 export default function SiteHeader() {
-  return <header className="portal-header">
+  return <><a className="portal-skip-link" href="#main-content">Skip to content</a><header className="portal-header">
     <div className="portal-container portal-header-inner">
       <Link className="portal-brand" href="/" aria-label="KmerHosting Blog home"><span>KmerHosting</span><em>Blog</em></Link>
       <nav className="portal-nav" aria-label="Primary navigation">
@@ -23,5 +23,5 @@ export default function SiteHeader() {
         </nav>
       </details>
     </div>
-  </header>;
+  </header></>;
 }
