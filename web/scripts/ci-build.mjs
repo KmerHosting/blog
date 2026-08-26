@@ -11,11 +11,12 @@ const server = http.createServer((request, response) => {
   response.end(JSON.stringify({ data: null }));
 });
 
-await new Promise((resolve) => server.listen(1337, '127.0.0.1', resolve));
+const mockPort = Number(process.env.CI_STRAPI_PORT || 1338);
+await new Promise((resolve) => server.listen(mockPort, '127.0.0.1', resolve));
 
 const child = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['next', 'build'], {
   stdio: 'inherit',
-  env: { ...process.env, STRAPI_INTERNAL_URL: 'http://127.0.0.1:1337' },
+  env: { ...process.env, STRAPI_INTERNAL_URL: `http://127.0.0.1:${mockPort}` },
 });
 
 const exitCode = await new Promise((resolve) => child.on('exit', (code) => resolve(code ?? 1)));

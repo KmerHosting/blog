@@ -57,7 +57,10 @@ trap rollback ERR
 
 cd "$WEB_DIR"
 npm ci
-npm run check
+npm run audit:carbon
+npm run lint
+CI_STRAPI_PORT=1338 tsc --noEmit
+CI_STRAPI_PORT=1338 npm run build:ci
 
 cd "$CMS_DIR"
 npm ci
