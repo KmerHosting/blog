@@ -10,6 +10,8 @@ HEALTH_URL="${HEALTH_URL:-https://blog.kmerhosting.com/}"
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/kmerhosting-blog}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-2}"
 BRANCH="${BRANCH:-main}"
+STATE_DIR="${STATE_DIR:-/var/lib/kmerhosting-blog}"
+DEPLOYED_SHA_FILE="$STATE_DIR/deployed-sha"
 
 if [[ "${EUID}" -ne 0 ]]; then
   exec sudo -- "$0" "$@"
@@ -25,12 +27,22 @@ systemctl cat "$WEB_SERVICE" >/dev/null || { echo "Service not found: $WEB_SERVI
 systemctl cat "$CMS_SERVICE" >/dev/null || { echo "Service not found: $CMS_SERVICE" >&2; exit 1; }
 
 cd "$APP_DIR"
+install -d -m 0755 "$STATE_DIR" /run/lock
+exec 9>"/run/lock/blog.kmerhosting.com-deploy.lock"
+flock -n 9 || { echo "Another blog deployment is running."; exit 0; }
 git diff --quiet --ignore-submodules -- web cms || {
   echo "Refusing to deploy with local application changes in $APP_DIR" >&2
   exit 1
 }
 git fetch --prune origin "$BRANCH"
 git merge --ff-only "origin/$BRANCH"
+current_sha="$(git rev-parse HEAD)"
+if [[ -f "$DEPLOYED_SHA_FILE" && "$(<"$DEPLOYED_SHA_FILE")" == "$current_sha" ]] && \
+   systemctl is-active --quiet "$WEB_SERVICE" && systemctl is-active --quiet "$CMS_SERVICE" && \
+   curl --fail --silent --show-error --max-time 10 "$HEALTH_URL" >/dev/null; then
+  echo "Blog is already deployed at ${current_sha:0:12}."
+  exit 0
+fi
 
 mkdir -p "$BACKUP_DIR"
 backup_id="$(date +%Y%m%d-%H%M%S)"
@@ -73,6 +85,7 @@ systemctl is-active --quiet "$WEB_SERVICE"
 curl -fsS --max-time 20 "$HEALTH_URL" >/dev/null
 nginx -t
 systemctl reload nginx
+printf '%s\n' "$current_sha" > "$DEPLOYED_SHA_FILE"
 trap - ERR
 
 mapfile -t backups < <(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -r)
