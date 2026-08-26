@@ -17,7 +17,7 @@ a { color: inherit; }
 main { min-height: 60vh; }
 .portal-skip-link { position: absolute; z-index: 10; top: -3rem; left: 1rem; padding: .75rem 1rem; background: #fff; color: #161616; font-size: .85rem; font-weight: 650; }
 .portal-skip-link:focus { top: 1rem; }
-.portal-header a:focus-visible, .portal-footer a:focus-visible, .portal-button:focus-visible, .portal-text-link:focus-visible { outline: 3px solid #f1c21b; outline-offset: 3px; }
+.portal-header a:focus-visible, .portal-footer a:focus-visible, .portal-button:focus-visible, .portal-text-link:focus-visible, .portal-topic:focus-visible, .portal-featured:focus-visible, .portal-article-row:focus-visible, .blog-article-tile:focus-visible { outline: 3px solid #f1c21b; outline-offset: 3px; }
 .portal-container { width: min(var(--portal-container), calc(100% - 3rem)); margin-inline: auto; }
 .blog-route-motion { min-height: 60vh; animation: portal-enter 180ms ease-out both; }
 @keyframes portal-enter { from { opacity: 0; transform: translateY(.35rem); } to { opacity: 1; transform: translateY(0); } }
@@ -133,6 +133,9 @@ main { min-height: 60vh; }
 .about-grid p { color: var(--portal-muted); line-height: 1.6; }
 .text-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--portal-violet); font-weight: 650; text-decoration: none; }
 .empty-state { padding-block: 7rem 9rem; }
+.error-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.portal-button-secondary { border-color: var(--portal-border); background: #fff; color: var(--portal-text); }
+.portal-button-secondary:hover { border-color: var(--portal-violet); color: var(--portal-violet); }
 
 @media (max-width: 62rem) {
   .portal-nav { gap: 1.25rem; }
