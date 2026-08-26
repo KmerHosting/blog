@@ -17,6 +17,15 @@ if [[ "${EUID}" -ne 0 ]]; then
   exec sudo -- "$0" "$@"
 fi
 
+# The systemd services run Strapi with Node 24. Native SQLite modules must be
+# installed with the same Node ABI; the host also has a newer Node in /usr/local.
+NODE_BIN_DIR="${NODE_BIN_DIR:-/root/.nvm/versions/node/v24.18.0/bin}"
+[[ -x "$NODE_BIN_DIR/node" && -x "$NODE_BIN_DIR/npm" ]] || {
+  echo "Required deployment Node runtime not found: $NODE_BIN_DIR" >&2
+  exit 1
+}
+export PATH="$NODE_BIN_DIR:$PATH"
+
 for path in "$APP_DIR" "$WEB_DIR" "$CMS_DIR"; do
   [[ -d "$path" ]] || { echo "Directory not found: $path" >&2; exit 1; }
 done
