@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+APP_DIR="${APP_DIR:-/opt/blog.kmerhosting.com}"
+WEB_DIR="${WEB_DIR:-$APP_DIR/web}"
+CMS_DIR="${CMS_DIR:-$APP_DIR/cms}"
+WEB_SERVICE="${WEB_SERVICE:-blog.kmerhosting.com-web.service}"
+CMS_SERVICE="${CMS_SERVICE:-blog.kmerhosting.com-cms.service}"
+HEALTH_URL="${HEALTH_URL:-https://blog.kmerhosting.com/}"
+BACKUP_DIR="${BACKUP_DIR:-/var/backups/kmerhosting-blog}"
+KEEP_BACKUPS="${KEEP_BACKUPS:-2}"
+BRANCH="${BRANCH:-main}"
+
+if [[ "${EUID}" -ne 0 ]]; then
+  exec sudo -- "$0" "$@"
+fi
+
+for path in "$APP_DIR" "$WEB_DIR" "$CMS_DIR"; do
+  [[ -d "$path" ]] || { echo "Directory not found: $path" >&2; exit 1; }
+done
+for file in "$WEB_DIR/package-lock.json" "$CMS_DIR/package-lock.json"; do
+  [[ -f "$file" ]] || { echo "Lockfile not found: $file" >&2; exit 1; }
+done
+systemctl cat "$WEB_SERVICE" >/dev/null || { echo "Service not found: $WEB_SERVICE" >&2; exit 1; }
+systemctl cat "$CMS_SERVICE" >/dev/null || { echo "Service not found: $CMS_SERVICE" >&2; exit 1; }
+
+cd "$APP_DIR"
+git diff --quiet --ignore-submodules -- web cms || {
+  echo "Refusing to deploy with local application changes in $APP_DIR" >&2
+  exit 1
+}
+git fetch --prune origin "$BRANCH"
+git merge --ff-only "origin/$BRANCH"
+
+mkdir -p "$BACKUP_DIR"
+backup_id="$(date +%Y%m%d-%H%M%S)"
+backup_dir="$BACKUP_DIR/$backup_id"
+mkdir "$backup_dir"
+tar -C "$WEB_DIR" -czf "$backup_dir/web-next.tar.gz" .next
+if [[ -d "$CMS_DIR/build" ]]; then
+  tar -C "$CMS_DIR" -czf "$backup_dir/cms-build.tar.gz" build
+fi
+
+rollback() {
+  echo "Blog deployment failed; restoring previous application builds." >&2
+  rm -rf -- "$WEB_DIR/.next"
+  tar -C "$WEB_DIR" -xzf "$backup_dir/web-next.tar.gz"
+  if [[ -f "$backup_dir/cms-build.tar.gz" ]]; then
+    rm -rf -- "$CMS_DIR/build"
+    tar -C "$CMS_DIR" -xzf "$backup_dir/cms-build.tar.gz"
+  fi
+  systemctl restart "$CMS_SERVICE" || true
+  systemctl restart "$WEB_SERVICE" || true
+  exit 1
+}
+trap rollback ERR
+
+cd "$WEB_DIR"
+npm ci
+npm run check
+
+cd "$CMS_DIR"
+npm ci
+npm run build
+
+systemctl restart "$CMS_SERVICE"
+systemctl restart "$WEB_SERVICE"
+systemctl is-active --quiet "$CMS_SERVICE"
+systemctl is-active --quiet "$WEB_SERVICE"
+curl -fsS --max-time 20 "$HEALTH_URL" >/dev/null
+nginx -t
+systemctl reload nginx
+trap - ERR
+
+mapfile -t backups < <(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -r)
+for backup in "${backups[@]:$KEEP_BACKUPS}"; do
+  rm -rf -- "$BACKUP_DIR/$backup"
+done
+
+echo "Deployed blog commit: $(git -C "$APP_DIR" rev-parse --short HEAD)"
+echo "Services: $CMS_SERVICE, $WEB_SERVICE"
+echo "Health check: $HEALTH_URL"
+echo "Rollback backup: $backup_dir"
