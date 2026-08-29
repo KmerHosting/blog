@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Launch } from '@carbon/icons-react';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -88,7 +87,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="section-label">KmerHosting</p>
             <h2>Need service-specific help?</h2>
             <p>Use the current KmerHosting service pages for product details, pricing and support scope.</p>
-            <Button kind="ghost" href="https://kmerhosting.com/support" renderIcon={Launch}>Support options</Button>
+            <Button kind="ghost" href="https://kmerhosting.com/support">Support options</Button>
           </Tile>
         </Column>
       </Grid>
