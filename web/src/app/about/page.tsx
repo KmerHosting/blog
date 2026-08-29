@@ -1,3 +1,5 @@
+'use client';
+
 import { Launch } from '@carbon/icons-react';
 import { Breadcrumb, BreadcrumbItem, Button, Column, Grid, Tile } from '@carbon/react';
 
