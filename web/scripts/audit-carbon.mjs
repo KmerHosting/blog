@@ -5,7 +5,8 @@ const files = {
   layout: await readFile('src/app/layout.tsx', 'utf8'),
   home: await readFile('src/app/page.tsx', 'utf8'),
   header: await readFile('src/components/SiteHeader.tsx', 'utf8'),
-  experience: await readFile('src/components/CarbonExperience.tsx', 'utf8'),
+  footer: await readFile('src/components/SiteFooter.tsx', 'utf8'),
+  articleCard: await readFile('src/components/ArticleCard.tsx', 'utf8'),
   styles: await readFile('src/app/globals.css', 'utf8'),
 };
 const violations = [];
@@ -19,22 +20,29 @@ for (const dependency of ['tailwindcss', 'bootstrap', '@mui/material', 'antd', '
 for (const required of ['@carbon/styles/css/styles.css', 'CarbonExperienceProvider', 'CarbonRouteMotion']) {
   if (!files.layout.includes(required)) violations.push(`Public layout is missing ${required}.`);
 }
-for (const required of ['portal-header', 'portal-brand', 'portal-mobile-menu']) {
-  if (!files.header.includes(required)) violations.push(`Public header is missing ${required}.`);
+for (const required of ['HeaderContainer', 'HeaderMenuButton', 'HeaderName', 'HeaderNavigation', 'SideNav', 'SkipToContent']) {
+  if (!files.header.includes(required)) violations.push(`Public header is missing Carbon UI Shell primitive ${required}.`);
 }
-for (const required of ['portal-hero', 'portal-featured', 'portal-article-list', 'portal-topic-grid', 'portal-cta', 'portal-content-editor.png']) {
-  if (!files.home.includes(required)) violations.push(`Public portal is missing ${required}.`);
+for (const required of ['Grid', 'Column', 'ClickableTile', 'Tag']) {
+  if (!files.home.includes(required)) violations.push(`Public homepage is missing Carbon primitive ${required}.`);
 }
-for (const required of ['GlobalTheme', "theme: 'white'"]) {
-  if (!files.experience.includes(required)) violations.push(`Public theme is missing ${required}.`);
+for (const required of ['ClickableTile', 'Tag']) {
+  if (!files.articleCard.includes(required)) violations.push(`Article cards are missing Carbon primitive ${required}.`);
 }
-for (const token of ['--portal-bg', '--portal-violet', '--portal-border', 'prefers-reduced-motion']) {
-  if (!files.styles.includes(token)) violations.push(`Public styles are missing ${token}.`);
+for (const required of ['Theme', 'Accordion', 'TextInput', 'Button', 'System Status', '570 XAF = 1 USD', 'wFileManager']) {
+  if (!files.footer.includes(required)) violations.push(`Canonical footer is missing ${required}.`);
+}
+for (const token of ['var(--cds-background)', 'var(--cds-text-primary)', 'var(--cds-layer-01)', 'var(--cds-border-subtle-01)', 'prefers-reduced-motion']) {
+  if (!files.styles.includes(token)) violations.push(`Public styles are missing Carbon token or accessibility rule ${token}.`);
+}
+for (const legacy of ['--portal-bg', '--portal-violet', '--portal-border', 'portal-content-editor.png', 'ArrowRight']) {
+  const source = `${files.home}\n${files.header}\n${files.articleCard}\n${files.styles}`;
+  if (source.includes(legacy)) violations.push(`Legacy public-portal artifact must not return: ${legacy}.`);
 }
 
 if (violations.length) {
-  console.error(`Public portal audit failed:\n${violations.map((item) => `- ${item}`).join('\n')}`);
+  console.error(`Carbon public-surface audit failed:\n${violations.map((item) => `- ${item}`).join('\n')}`);
   process.exit(1);
 }
 
-console.log('Public portal audit passed. CMS/admin source is intentionally outside this audit and remains unchanged.');
+console.log('Carbon public-surface audit passed. CMS/admin source is intentionally outside this audit and remains unchanged.');
