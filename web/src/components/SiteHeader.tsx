@@ -1,27 +1,80 @@
-import Link from 'next/link';
+'use client';
 
-const nav = [
-  ['Topics', '/?topic=Infrastructure'],
-  ['Guides', '/guides'],
-  ['News', '/news'],
-  ['Company', '/about'],
+import {
+  Header,
+  HeaderContainer,
+  HeaderMenuButton,
+  HeaderMenuItem,
+  HeaderName,
+  HeaderNavigation,
+  SideNav,
+  SideNavItems,
+  SideNavLink,
+  SkipToContent,
+} from '@carbon/react';
+import { usePathname } from 'next/navigation';
+
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides' },
+  { label: 'News', href: '/news' },
+  { label: 'About', href: '/about' },
 ] as const;
 
+function isActive(pathname: string, href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function SiteHeader() {
-  return <><a className="portal-skip-link" href="#main-content">Skip to content</a><header className="portal-header">
-    <div className="portal-container portal-header-inner">
-      <Link className="portal-brand" href="/" aria-label="KmerHosting Blog home"><span>KmerHosting</span><em>Blog</em></Link>
-      <nav className="portal-nav" aria-label="Primary navigation">
-        {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-      </nav>
-      <Link className="portal-header-cta" href="/#articles">View articles <span aria-hidden="true">→</span></Link>
-      <details className="portal-mobile-menu">
-        <summary aria-label="Open navigation">Menu</summary>
-        <nav aria-label="Mobile navigation">
-          {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-          <Link href="/#articles">View articles</Link>
-        </nav>
-      </details>
-    </div>
-  </header></>;
+  const pathname = usePathname();
+
+  return (
+    <HeaderContainer
+      render={({ isSideNavExpanded, onClickSideNavExpand }) => (
+        <>
+          <Header aria-label="KmerHosting Blog">
+            <SkipToContent href="#main-content" />
+            <HeaderMenuButton
+              aria-label={isSideNavExpanded ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={isSideNavExpanded}
+              isActive={isSideNavExpanded}
+              onClick={onClickSideNavExpand}
+            />
+            <HeaderName href="/" prefix="KmerHosting">Blog</HeaderName>
+            <HeaderNavigation aria-label="KmerHosting Blog primary navigation">
+              {navigation.map((item) => (
+                <HeaderMenuItem
+                  key={item.href}
+                  href={item.href}
+                  isActive={isActive(pathname, item.href)}
+                >
+                  {item.label}
+                </HeaderMenuItem>
+              ))}
+            </HeaderNavigation>
+          </Header>
+          <SideNav
+            aria-label="KmerHosting Blog mobile navigation"
+            expanded={isSideNavExpanded}
+            isChildOfHeader
+            onOverlayClick={onClickSideNavExpand}
+          >
+            <SideNavItems>
+              {navigation.map((item) => (
+                <SideNavLink
+                  key={item.href}
+                  href={item.href}
+                  isActive={isActive(pathname, item.href)}
+                  onClick={onClickSideNavExpand}
+                >
+                  {item.label}
+                </SideNavLink>
+              ))}
+            </SideNavItems>
+          </SideNav>
+        </>
+      )}
+    />
+  );
 }
