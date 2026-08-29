@@ -58,6 +58,7 @@ export default function SiteHeader() {
             aria-label="KmerHosting Blog mobile navigation"
             expanded={isSideNavExpanded}
             isChildOfHeader
+            isPersistent={false}
             onOverlayClick={onClickSideNavExpand}
           >
             <SideNavItems>
