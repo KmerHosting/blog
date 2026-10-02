@@ -142,7 +142,7 @@ function NewsletterSignup() {
     }
     setInvalid(false);
     setMessage('');
-    window.location.assign(`https://dashboard.kmerhosting.com/newsletter/#email=${encodeURIComponent(email)}`);
+    window.location.assign(`https://dash.kmerhosting.com/newsletter/#email=${encodeURIComponent(email)}`);
   };
 
   return (
