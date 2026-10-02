@@ -189,7 +189,7 @@ export default function SiteFooter() {
           <Grid>
             <Column sm={4} md={8} lg={4} className="site-footer__brand-column">
               <CarbonLink className="site-footer__brand-link" href="https://kmerhosting.com" aria-label="KmerHosting home">
-                <img className="site-footer__brand-image" src="https://kmerhosting.com/brand/logo_label_transparent_resized.png" alt="KmerHosting" width="164" height="36" />
+                <img className="site-footer__brand-image" src="/brand/logo_transparent_white.png" alt="KmerHosting" width="40" height="40" />
               </CarbonLink>
               <NewsletterSignup />
             </Column>
