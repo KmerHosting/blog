@@ -12,9 +12,9 @@
     "check": "npm run audit:carbon && npm run lint && tsc --noEmit && npm run build:ci"
   },
   "dependencies": {
-    "@carbon/icons-react": "^11.86.0",
-    "@carbon/react": "^1.114.0",
-    "next": "16.3.1",
+    "@carbon/icons-react": "^11.92.0",
+    "@carbon/react": "^1.120.0",
+    "next": "16.4.5",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -23,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.1",
+    "eslint-config-next": "16.4.5",
     "typescript": "^5"
   }
 }
