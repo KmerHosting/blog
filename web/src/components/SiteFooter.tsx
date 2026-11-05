@@ -47,10 +47,6 @@ const services: FooterLink[] = [
   { label: 'Laravel Hosting', href: 'https://kmerhosting.com/services/laravel-hosting' },
 ];
 
-const products: FooterLink[] = [
-  { label: 'wFileManager', href: 'https://kmerhosting.com/products/wfilemanager' },
-];
-
 const resources: FooterLink[] = [
   { label: 'FAQ', href: 'https://kmerhosting.com/faq' },
   { label: 'Help center', href: 'https://help.kmerhosting.com', external: true },
@@ -83,7 +79,7 @@ const legal: FooterLink[] = [
 
 const groupColumns: FooterGroup[][] = [
   [{ title: 'Services', links: services }, { title: 'Developers', links: developers }],
-  [{ title: 'Products', links: products }, { title: 'Legal', links: legal }],
+  [{ title: 'Legal', links: legal }],
   [{ title: 'Resources', links: resources }, { title: 'Company', links: company }],
 ];
 
