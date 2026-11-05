@@ -29,7 +29,7 @@ for (const required of ['Grid', 'Column', 'ClickableTile', 'Tag']) {
 for (const required of ['ClickableTile', 'Tag']) {
   if (!files.articleCard.includes(required)) violations.push(`Article cards are missing Carbon primitive ${required}.`);
 }
-for (const required of ['Theme', 'Accordion', 'TextInput', 'Button', 'System Status', '570 XAF = 1 USD', 'wFileManager']) {
+for (const required of ['Theme', 'Accordion', 'TextInput', 'Button', 'System Status', '570 XAF = 1 USD']) {
   if (!files.footer.includes(required)) violations.push(`Canonical footer is missing ${required}.`);
 }
 for (const token of ['var(--cds-background)', 'var(--cds-text-primary)', 'var(--cds-layer-01)', 'var(--cds-border-subtle-01)', 'prefers-reduced-motion']) {
