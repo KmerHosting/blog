@@ -29,8 +29,13 @@ for (const required of ['Grid', 'Column', 'ClickableTile', 'Tag']) {
 for (const required of ['ClickableTile', 'Tag']) {
   if (!files.articleCard.includes(required)) violations.push(`Article cards are missing Carbon primitive ${required}.`);
 }
-for (const required of ['Theme', 'Accordion', 'TextInput', 'Button', 'System Status', '570 XAF = 1 USD']) {
+// Footer = the kmerhosting.com footer: prices in USD (no fixed XAF rate), Partners and the
+// /affiliates page instead of a direct Dashboard link, no Roadmap.
+for (const required of ['Theme', 'Accordion', 'TextInput', 'Button', 'System status', 'Partners', "site('/affiliates')", 'Trademark guidelines']) {
   if (!files.footer.includes(required)) violations.push(`Canonical footer is missing ${required}.`);
+}
+for (const outdated of ['570 XAF', '?view=affiliate', '/roadmap']) {
+  if (files.footer.includes(outdated)) violations.push(`Canonical footer must not contain outdated link or text ${outdated}.`);
 }
 for (const token of ['var(--cds-background)', 'var(--cds-text-primary)', 'var(--cds-layer-01)', 'var(--cds-border-subtle-01)', 'prefers-reduced-motion']) {
   if (!files.styles.includes(token)) violations.push(`Public styles are missing Carbon token or accessibility rule ${token}.`);
