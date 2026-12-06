@@ -14,7 +14,7 @@ concurrency:
 jobs:
   deploy:
     if: startsWith(github.event.release.tag_name, 'v')
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, kh-ubuntu-24.04]
     steps:
       - name: Configure SSH
         env:
