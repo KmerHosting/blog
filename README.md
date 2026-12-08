@@ -16,8 +16,8 @@ Run the CMS and frontend independently with Node 24. The frontend reads STRAPI_I
 ## Production
 
 The VPS uses:
-- kmerhosting-blog-strapi.service on 127.0.0.1:1337
-- kmerhosting-blog-web.service on 127.0.0.1:3000
+- blog.kmerhosting.com-cms.service on 127.0.0.1:1337
+- blog.kmerhosting.com-web.service on 127.0.0.1:3000
 - Nginx and Let's Encrypt for https://blog.kmerhosting.com
 
 Create the first Strapi administrator at https://blog.kmerhosting.com/admin/.
