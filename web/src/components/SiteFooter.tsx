@@ -18,7 +18,7 @@ import {
   LogoSlack,
   LogoX,
   LogoYoutube,
-} from '@carbon/react/icons';
+} from '@carbon/icons-react';
 import { useState } from 'react';
 
 type FooterLink = {
@@ -36,24 +36,29 @@ type FooterGroup = {
 // Same groups, links and order as the kmerhosting.com footer (website components/site-footer.tsx).
 const site = (path: string) => `https://kmerhosting.com${path}`;
 const services: FooterLink[] = [
-  ['Domain Registration', 'domain-registration'],
-  ['Email Hosting', 'email-hosting'],
-  ['LXC VPS Hosting', 'lxc-vps-hosting'],
-  ['KVM VPS Hosting (Out of stock)', 'kvm-vps-hosting'],
-  ['DirectAdmin Shared Hosting', 'shared-hosting-directadmin'],
-  ['cPanel Shared Hosting', 'shared-hosting-cpanel'],
-  ['Free Hosting', 'free-hosting'],
-  ['PHP Hosting', 'php-hosting'],
-  ['WordPress Hosting', 'wordpress-hosting'],
-  ['Node.js Hosting', 'nodejs-hosting'],
-  ['Python Hosting', 'python-hosting'],
-  ['Laravel Hosting', 'laravel-hosting'],
-  ['DirectAdmin Reseller Hosting', 'reseller-hosting-directadmin'],
-].map(([label, slug]) => ({ label, href: site(`/services/${slug}`) }));
+  ['VPS Hosting', '/vps-hosting'],
+  ['Reseller Hosting', '/reseller-hosting'],
+  ['Domain Registration', '/domain-registration'],
+  ['Email Hosting', '/services/email-hosting'],
+  ['VPS Hosting (LXC)', '/services/lxc-vps-hosting'],
+  ['Free VPS', '/services/free-vps'],
+  ['VPS Hosting (KVM) (Out of stock)', '/services/kvm-vps-hosting'],
+  ['DirectAdmin Shared Hosting', '/services/shared-hosting-directadmin'],
+  ['cPanel Shared Hosting', '/services/shared-hosting-cpanel'],
+  ['Free Hosting', '/services/free-hosting'],
+  ['PHP Hosting', '/services/php-hosting'],
+  ['WordPress Hosting', '/services/wordpress-hosting'],
+  ['Node.js Hosting', '/services/nodejs-hosting'],
+  ['Python Hosting', '/services/python-hosting'],
+  ['Laravel Hosting', '/services/laravel-hosting'],
+  ['Database Hosting', '/services/database-hosting'],
+  ['SSL Certificates', '/services/ssl-certificates'],
+].map(([label, path]) => ({ label, href: site(path) }));
 const resources: FooterLink[] = [
   { label: 'Pricing', href: site('/pricing') },
+  { label: 'Compare hosting', href: site('/compare') },
   { label: 'Forum', href: 'https://forum.kmerhosting.com', external: true },
-  { label: 'Blog', href: 'https://blog.kmerhosting.com', external: true },
+  { label: 'Blog', href: 'https://blog.kmerhosting.com' },
 ];
 const help: FooterLink[] = [
   { label: 'FAQ', href: site('/faq') },
@@ -66,6 +71,7 @@ const company: FooterLink[] = [
   { label: 'About us', href: site('/about') },
   { label: 'Partners', href: site('/partners') },
   { label: 'Affiliate program', href: site('/affiliates') },
+  { label: 'Referral program', href: site('/referral') },
   { label: 'Infrastructure & providers', href: site('/infrastructure') },
   { label: 'SLA & availability', href: site('/sla') },
   { label: 'System status', href: 'https://status.kmerhosting.com', external: true, status: true },
@@ -73,7 +79,8 @@ const company: FooterLink[] = [
   { label: 'Changelog', href: site('/changelog') },
   { label: 'Contact us', href: 'mailto:hello@kmerhosting.com' },
   { label: 'Contact sales', href: 'mailto:sales@kmerhosting.com?subject=Sales%20inquiry' },
-  { label: 'Careers', href: 'mailto:hello@kmerhosting.com?subject=Careers' },
+  { label: 'Careers', href: site('/careers') },
+  { label: 'Security', href: site('/security') },
 ];
 const developers: FooterLink[] = [
   { label: 'Integrations', href: site('/integrations') },
@@ -109,7 +116,7 @@ function FooterLinks({ group }: { group: FooterGroup }) {
             <CarbonLink
               href={item.href}
               {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              {...(item.status ? { 'aria-label': 'System Status — live status page' } : {})}
+              {...(item.status ? { 'aria-label': 'System status — live status page' } : {})}
             >
               {item.status ? (
                 <span className="site-footer__status-link">
@@ -132,7 +139,7 @@ function FooterGroupBlock({ group }: { group: FooterGroup }) {
         <h2 className="site-footer__group-title">{group.title}</h2>
         <FooterLinks group={group} />
       </div>
-      <Accordion align="end" size="lg" className="site-footer__group-mobile">
+      <Accordion size="lg" className="site-footer__group-mobile">
         <AccordionItem title={group.title}>
           <FooterLinks group={group} />
         </AccordionItem>
@@ -155,7 +162,7 @@ function NewsletterSignup() {
     }
     setInvalid(false);
     setMessage('');
-    window.location.assign(`https://dash.kmerhosting.com/newsletter/#email=${encodeURIComponent(email)}`);
+    window.open(`https://dash.kmerhosting.com/newsletter/#email=${encodeURIComponent(email)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -180,19 +187,13 @@ function NewsletterSignup() {
   );
 }
 
-function CookieSettings() {
-  const openCookieSettings = () => {
-    const cookiebot = (window as Window & { Cookiebot?: { renew?: () => void } }).Cookiebot;
-    if (cookiebot?.renew) cookiebot.renew();
-    else window.location.assign('https://kmerhosting.com/cookies');
-  };
-
-  return (
-    <Button type="button" kind="ghost" size="sm" className="site-footer__cookie-settings" onClick={openCookieSettings}>
-      Cookie settings
-    </Button>
-  );
-}
+const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/KmerHosting', icon: LogoGithub },
+  { label: 'YouTube', href: 'https://www.youtube.com/@kmerhosting', icon: LogoYoutube },
+  { label: 'Slack', href: 'https://kmerhostingworkspace.slack.com', icon: LogoSlack },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/kmerhosting', icon: LogoLinkedin },
+  { label: 'X', href: 'https://x.com/kmerhosting', icon: LogoX },
+];
 
 export default function SiteFooter() {
   return (
@@ -202,9 +203,19 @@ export default function SiteFooter() {
           <Grid>
             <Column sm={4} md={8} lg={4} className="site-footer__brand-column">
               <CarbonLink className="site-footer__brand-link" href="https://kmerhosting.com" aria-label="KmerHosting home">
-                <img className="site-footer__brand-image" src="/brand/logo_transparent_white.png" alt="KmerHosting" width="40" height="40" />
+                <img className="site-footer__brand-image" src="/brand/logo-white-transparent.png" alt="" loading="lazy" decoding="async" width="36" height="36" />
               </CarbonLink>
               <NewsletterSignup />
+              <div className="site-footer__brand-meta">
+                <div className="site-footer__socials" role="group" aria-label="Social links">
+                  {socialLinks.map(({ label, href, icon: Icon }) => (
+                    <CarbonLink key={label} href={href} target="_blank" rel="noreferrer" aria-label={`KmerHosting on ${label}`} title={`KmerHosting on ${label}`}>
+                      <Icon size={20} aria-hidden="true" />
+                    </CarbonLink>
+                  ))}
+                </div>
+                <p className="site-footer__copyright">© {new Date().getFullYear()} KmerHosting. All rights reserved.</p>
+              </div>
             </Column>
             <Column sm={4} md={8} lg={12} className="site-footer__navigation-column">
               <div className="site-footer__group-columns">
@@ -217,28 +228,7 @@ export default function SiteFooter() {
             </Column>
           </Grid>
         </div>
-        <div className="site-footer__utility">
-          <Grid>
-            <Column sm={4} md={8} lg={12}>
-              <div className="site-footer__utility-inner">
-                <div className="site-footer__bottom">
-                  <span>© {new Date().getFullYear()} KmerHosting. All rights reserved.</span>
-                  <CookieSettings />
-                </div>
-                <div className="site-footer__social-inner">
-                  <span className="site-footer__social-label">Follow KmerHosting</span>
-                  <div className="site-footer__socials" aria-label="Social links">
-                    <CarbonLink href="https://github.com/KmerHosting" target="_blank" rel="noreferrer" aria-label="KmerHosting on GitHub"><LogoGithub size={20} /></CarbonLink>
-                    <CarbonLink href="https://www.youtube.com/@kmerhosting" target="_blank" rel="noreferrer" aria-label="KmerHosting on YouTube"><LogoYoutube size={20} /></CarbonLink>
-                    <CarbonLink href="https://kmerhostingworkspace.slack.com" target="_blank" rel="noreferrer" aria-label="KmerHosting on Slack"><LogoSlack size={20} /></CarbonLink>
-                    <CarbonLink href="https://www.linkedin.com/company/kmerhosting" target="_blank" rel="noreferrer" aria-label="KmerHosting on LinkedIn"><LogoLinkedin size={20} /></CarbonLink>
-                    <CarbonLink href="https://x.com/kmerhosting" target="_blank" rel="noreferrer" aria-label="KmerHosting on X"><LogoX size={20} /></CarbonLink>
-                  </div>
-                </div>
-              </div>
-            </Column>
-          </Grid>
-        </div>
+        <p className="site-footer__mark" aria-hidden="true">KmerHosting</p>
       </footer>
     </Theme>
   );

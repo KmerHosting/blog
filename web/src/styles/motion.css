@@ -1,0 +1,213 @@
+/* Header and scroll motion */
+/* ---- Header ---------------------------------------------------------------------
+   Flush with the page at the top; once the page scrolls it turns translucent with a
+   soft blur, hides while scrolling down and slides back on the first scroll up. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* The wheel glide drives scrolling itself, so the CSS smoothing must not fight it. */
+html.kh-lerp {
+  scroll-behavior: auto;
+}
+
+.site-header.cds--header {
+  border-block-end: 0;
+  transition: transform 240ms cubic-bezier(0.4, 0.14, 0.3, 1), background-color 150ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* The blur lives on a layer behind the bar, not on the bar itself: a backdrop filter on the
+   header would trap the fixed mobile menu inside the 48px bar once the page has scrolled. */
+.site-header.cds--header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+html.kh-scrolled .site-header.cds--header {
+  background-color: color-mix(in srgb, var(--cds-background) 80%, transparent);
+}
+
+html.kh-scrolled .site-header.cds--header::before {
+  backdrop-filter: saturate(1.6) blur(14px);
+}
+
+html.kh-nav-hidden .site-header.cds--header {
+  transform: translateY(-100%);
+}
+
+/* An open mobile menu keeps the bar in place: a moved bar would carry the menu off screen. */
+html.kh-nav-hidden .site-header.cds--header:has(.cds--side-nav--expanded) {
+  transform: none;
+}
+
+/* Navigation links: no grey block on hover, a thin line grows under the label instead. */
+.site-header .cds--header__menu-bar > li > a.cds--header__menu-item:not(.cds--header__menu-title) {
+  position: relative;
+  background-color: transparent;
+  color: var(--cds-text-secondary);
+  transition: color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.site-header .cds--header__menu-bar > li > a.cds--header__menu-item:not(.cds--header__menu-title)::before {
+  position: absolute;
+  inset-inline: 1rem;
+  inset-block-end: 0.5rem;
+  block-size: 2px;
+  background: var(--cds-interactive);
+  content: "";
+  opacity: 0;
+  transition: opacity 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.site-header .cds--header__menu-bar > li > a.cds--header__menu-item:not(.cds--header__menu-title):hover,
+.site-header .cds--header__menu-bar > li > a.cds--header__menu-item[aria-current=page] {
+  background-color: transparent;
+  color: var(--cds-text-primary);
+}
+
+.site-header .cds--header__menu-bar > li > a.cds--header__menu-item:not(.cds--header__menu-title):hover::before,
+.site-header .cds--header__menu-bar > li > a.cds--header__menu-item[aria-current=page]::before {
+  opacity: 1;
+}
+
+/* Carbon draws its own line under the current link; keep only ours so a clicked link
+   shows a single underline. */
+.site-header .cds--header__menu-bar .cds--header__menu-item::after,
+.site-header .cds--header__menu-bar .cds--header__menu-item--current::after {
+  display: none;
+}
+
+/* Reading progress, a thin primary line under the header. */
+.kh-scroll-progress {
+  position: fixed;
+  z-index: 8001;
+  /* --kh-promo-offset is the height of the Black Friday banner (0 when it is hidden). */
+  inset-block-start: calc(3rem + var(--kh-promo-offset, 0px));
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--cds-interactive);
+  pointer-events: none;
+  transform: scaleX(var(--kh-scroll-progress, 0));
+  transform-origin: left;
+  transition: inset-block-start 240ms cubic-bezier(0.4, 0.14, 0.3, 1);
+}
+
+html.kh-nav-hidden .kh-scroll-progress {
+  inset-block-start: var(--kh-promo-offset, 0px);
+}
+
+/* ---- Reveal on scroll -------------------------------------------------------------
+   Only content that starts below the fold is marked, so nothing flashes on load. */
+.kh-reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--kh-reveal-delay, 0ms), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--kh-reveal-delay, 0ms);
+}
+
+.kh-reveal.kh-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .site-header.cds--header,
+  .kh-scroll-progress {
+    transition: none;
+  }
+  html.kh-nav-hidden .site-header.cds--header {
+    transform: none;
+  }
+}
+/* ---- Footer arrival --------------------------------------------------------------------------
+   The footer content settles into place and a large wordmark rises from the bottom as the
+   visitor reaches the end of the page. */
+.site-footer {
+  overflow: hidden;
+}
+
+/* The footer itself scrolls normally; only the large wordmark moves a little slower. */
+.site-footer__mark {
+  margin: 2rem 0 0;
+  padding-inline: 1rem;
+  font-size: clamp(4rem, 15vw, 15rem);
+  font-weight: 600;
+  padding-block-end: clamp(1.5rem, 3vw, 3rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--cds-layer-01);
+  transform: translateY(calc((1 - var(--kh-footer-progress, 1)) * 30%));
+  will-change: transform;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__mark {
+    transform: none;
+  }
+}
+/* Social links and copyright under the newsletter form. */
+.site-footer__brand-meta {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+
+.site-footer__brand-meta .site-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.site-footer__brand-meta .site-footer__socials a {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 999px;
+  background: var(--cds-layer-01);
+  color: var(--cds-icon-primary);
+  transition: background-color 160ms ease-out;
+}
+.site-footer__brand-meta .site-footer__socials a:hover {
+  background: var(--cds-layer-hover-01);
+}
+.site-footer__brand-meta .site-footer__socials svg {
+  fill: currentColor;
+}
+
+.site-footer__copyright {
+  font-size: var(--cds-label-01-font-size, 0.75rem);
+  font-weight: var(--cds-label-01-font-weight, 400);
+  line-height: var(--cds-label-01-line-height, 1.33333);
+  letter-spacing: var(--cds-label-01-letter-spacing, 0.32px);
+  margin: 0;
+  color: var(--cds-text-secondary);
+}
+
+/* Page transitions are an expressive Carbon moment. Component-level
+   interactions remain productive and quick, matching Carbon motion guidance. */
+.carbon-motion-page {
+  animation: carbon-page-enter 240ms cubic-bezier(0, 0, 0.3, 1) both;
+}
+
+@keyframes carbon-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carbon-motion-page {
+    animation: none;
+  }
+}

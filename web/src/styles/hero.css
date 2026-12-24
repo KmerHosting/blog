@@ -1,0 +1,104 @@
+/* Home hero */
+/* Home hero of the main website: product screens gliding on a tilted plane behind the title. */
+.page-main {
+  overflow-x: clip;
+}
+
+/* Hero backdrop (components/hero-backdrop.tsx), on every screen size: real screens gliding on a tilted plane over a
+   surface in the theme colour: white in the light theme, dark in the dark theme, like the top bar. */
+.home-hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--cds-background);
+}
+
+.hero-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  /* The screens fade into the surface at every edge, and more behind the title and the search
+     bar so the text stays readable. */
+}
+.hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--cds-background) 0%, transparent 18%, transparent 78%, var(--cds-background) 100%), radial-gradient(50% 60% at 50% 50%, color-mix(in srgb, var(--cds-background) 94%, transparent) 0%, color-mix(in srgb, var(--cds-background) 86%, transparent) 60%, color-mix(in srgb, var(--cds-background) 60%, transparent) 100%), linear-gradient(90deg, var(--cds-background) 0%, transparent 10%, transparent 90%, var(--cds-background) 100%);
+  content: "";
+}
+
+/* The tilted plane holds one long strip: the same screens twice in a row. The strip glides
+   sideways by exactly one set, so the loop has no visible cut. */
+.hero-backdrop__plane {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: -20% 0;
+  direction: ltr;
+  transform: translateY(-50%) rotate(-9deg) skewX(-6deg);
+}
+
+.hero-backdrop__track {
+  display: flex;
+  inline-size: max-content;
+  animation: kh-hero-glide 90s linear infinite;
+  will-change: transform;
+}
+
+.hero-backdrop__group {
+  display: flex;
+  flex: none;
+  gap: 3rem;
+  padding-inline-end: 3rem;
+}
+
+.hero-backdrop__screen {
+  display: block;
+  flex: none;
+  inline-size: max(52vw, 44rem);
+  block-size: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.5rem 3rem color-mix(in srgb, #000000 18%, transparent);
+  user-select: none;
+}
+
+:root[data-carbon-theme=g100] .hero-backdrop::after {
+  background: linear-gradient(180deg, #161616 0%, transparent 18%, transparent 78%, #161616 100%), radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, #161616 78%, transparent) 0%, color-mix(in srgb, #161616 35%, transparent) 100%), linear-gradient(90deg, #161616 0%, transparent 10%, transparent 90%, #161616 100%);
+}
+
+:root[data-carbon-theme=g100] .hero-backdrop__screen {
+  box-shadow: 0 1.5rem 3rem color-mix(in srgb, #000000 45%, transparent);
+  filter: brightness(0.7) saturate(0.85);
+}
+
+@media (min-width: 42rem) {
+  .home-hero {
+    padding-inline: 2rem;
+  }
+}
+/* Phones: smaller screens on the plane, so more than one shows at a time. */
+@media (max-width: 41.98rem) {
+  .hero-backdrop__group {
+    gap: 1.5rem;
+    padding-inline-end: 1.5rem;
+  }
+  .hero-backdrop__screen {
+    inline-size: 26rem;
+    border-radius: 0.5rem;
+  }
+}
+@keyframes kh-hero-glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop__track {
+    animation: none;
+  }
+}

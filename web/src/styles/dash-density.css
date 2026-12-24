@@ -1,0 +1,68 @@
+/* ---- Density: the website at 90 %, like the dashboard's public screens ----------------------
+   Same rule as KmerHosting/dash src/app/dash-density.scss: from 672 px wide the whole site is
+   drawn as if the browser zoom were 90 %. Carbon and our layers size almost everything in rem,
+   so lowering the root font size scales text, spacing, buttons, fields and panels together.
+   Phones stay at 100 % (readability, and iOS zooms into fields under 16 px).
+
+   Active only with <html data-density="compact"> (app/layout.tsx).
+   Rollback: remove that attribute; this file then has no effect. */
+@media (min-width: 42rem) {
+  :root[data-density=compact] {
+    font-size: 90%;
+  }
+  /* Icons and images get their size from width/height attributes in px (Carbon `size={20}`),
+     which the root font size does not reach. Give them the same size in rem so they follow.
+     :where() keeps specificity at 0, so any rule that sizes an icon still wins. */
+  :where(:root[data-density=compact] :is(svg, img)[width="12"][height="12"]) {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="14"][height="14"]) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="16"][height="16"]) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="18"][height="18"]) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="20"][height="20"]) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="24"][height="24"]) {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="28"][height="28"]) {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="32"][height="32"]) {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="40"][height="40"]) {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="48"][height="48"]) {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="64"][height="64"]) {
+    inline-size: 4rem;
+    block-size: 4rem;
+  }
+  :where(:root[data-density=compact] :is(svg, img)[width="72"][height="72"]) {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+  }
+}
+/* Carbon's letter spacing is in px (0.16 to 0.32 px): the dashboard drops it everywhere. */
+:root[data-density=compact] body *:not(.site-footer__mark) {
+  letter-spacing: 0 !important;
+}

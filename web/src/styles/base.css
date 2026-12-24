@@ -1,0 +1,314 @@
+/* Page base, sections, cards and footer, from globals.scss of the main website. */
+html,
+body {
+  min-block-size: 100%;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+}
+
+.page-main {
+  margin-block-start: 3rem;
+  background: var(--cds-background);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 2rem;
+}
+
+.section {
+  padding-block: 5rem;
+  background: var(--cds-background);
+  border-block-end: 1px solid var(--cds-border-subtle-01);
+}
+
+.section-label, .eyebrow {
+  font-size: var(--cds-label-01-font-size, 0.75rem);
+  font-weight: var(--cds-label-01-font-weight, 400);
+  line-height: var(--cds-label-01-line-height, 1.33333);
+  letter-spacing: var(--cds-label-01-letter-spacing, 0.32px);
+  margin-block-end: 0.75rem;
+  color: var(--cds-text-secondary);
+}
+
+.section__title {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  font-size: calc(2rem + 0.25 * (100vw - 20rem) / 22);
+}
+@media (min-width: 42rem) {
+  .section__title {
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1.22;
+    font-size: calc(2.25rem + 0.375 * (100vw - 42rem) / 24);
+  }
+}
+@media (min-width: 66rem) {
+  .section__title {
+    font-size: 2.625rem;
+    line-height: 1.19;
+    font-size: calc(2.625rem + 0.375 * (100vw - 66rem) / 16);
+  }
+}
+@media (min-width: 82rem) {
+  .section__title {
+    font-size: 3rem;
+    line-height: 1.17;
+    font-size: calc(3rem + 0.75 * (100vw - 82rem) / 17);
+  }
+}
+@media (min-width: 99rem) {
+  .section__title {
+    font-size: 3.75rem;
+    font-size: 3.75rem;
+  }
+}
+.section__title {
+  max-inline-size: 46rem;
+}
+
+.section__subtitle {
+  font-size: var(--cds-body-02-font-size, 1rem);
+  font-weight: var(--cds-body-02-font-weight, 400);
+  line-height: var(--cds-body-02-line-height, 1.5);
+  letter-spacing: var(--cds-body-02-letter-spacing, 0);
+  max-inline-size: 42rem;
+  margin-block: 1rem 2rem;
+  color: var(--cds-text-secondary);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-grid__item {
+  display: flex;
+}
+
+.service-grid__item > .service-card-link {
+  flex: 1;
+}
+
+.service-grid__more {
+  margin-block-start: 1.5rem;
+}
+
+.service-card-link,
+.service-card-link:visited,
+.service-card-link:hover,
+.service-card-link:focus,
+.service-card-link:active {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-card-link:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 2px;
+}
+
+.service-tile {
+  block-size: 100%;
+  min-block-size: 15rem;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.service-tile__visual {
+  min-block-size: 3rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.service-tile__visual > svg {
+  color: var(--cds-icon-primary);
+}
+
+.service-tile__logo {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 4.5rem;
+  block-size: 2.75rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.service-tile__content {
+  flex: 1;
+}
+
+.service-tile h3 {
+  font-size: var(--cds-heading-03-font-size, 1.25rem);
+  font-weight: var(--cds-heading-03-font-weight, 400);
+  line-height: var(--cds-heading-03-line-height, 1.4);
+  letter-spacing: var(--cds-heading-03-letter-spacing, 0);
+}
+
+.service-tile .cds--tag {
+  margin: 0;
+}
+
+.service-tile p {
+  font-size: var(--cds-body-01-font-size, 0.875rem);
+  font-weight: var(--cds-body-01-font-weight, 400);
+  line-height: var(--cds-body-01-line-height, 1.42857);
+  letter-spacing: var(--cds-body-01-letter-spacing, 0.16px);
+  margin-block-start: 0.5rem;
+  color: var(--cds-text-secondary);
+}
+
+@media (max-width: 65.98rem) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 41.98rem) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.site-footer {
+  padding-block-start: 4rem;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  border-block-start: 1px solid var(--cds-border-subtle-01);
+}
+
+.site-footer__groups .cds--grid {
+  row-gap: 3rem;
+}
+
+.site-footer__group-title {
+  font-size: var(--cds-heading-compact-01-font-size, 0.875rem);
+  font-weight: var(--cds-heading-compact-01-font-weight, 600);
+  line-height: var(--cds-heading-compact-01-line-height, 1.28572);
+  letter-spacing: var(--cds-heading-compact-01-letter-spacing, 0.16px);
+  margin-block-end: 0.75rem;
+}
+
+.site-footer__group-mobile {
+  display: none;
+}
+
+.site-footer__group-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__group-list li {
+  margin-block-end: 0.5rem;
+}
+
+.site-footer a,
+.site-footer a:visited {
+  font-size: var(--cds-body-compact-01-font-size, 0.875rem);
+  font-weight: var(--cds-body-compact-01-font-weight, 400);
+  line-height: var(--cds-body-compact-01-line-height, 1.28572);
+  letter-spacing: var(--cds-body-compact-01-letter-spacing, 0.16px);
+  display: inline-flex;
+  inline-size: fit-content;
+  color: var(--cds-text-secondary);
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--cds-link-primary);
+  text-decoration: underline;
+}
+
+.site-footer__socials {
+  display: flex;
+  align-items: center;
+}
+
+.site-footer__utility-inner {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-footer__social-inner,
+.site-footer__bottom {
+  gap: 1rem;
+}
+
+.site-footer__socials {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer__socials a,
+.site-footer__socials a:visited {
+  color: var(--cds-icon-primary);
+}
+
+/* Buttons whose hover already changes the background keep only that change: the border goes
+   transparent (same width, so nothing shifts). Disabled buttons have no hover change and keep
+   theirs; the keyboard focus ring is untouched. */
+.cds--btn:not(:disabled):not(.cds--btn--disabled):is(:hover, :active):not(:focus-visible) {
+  border-color: transparent;
+}
+
+@media (max-width: 41.98rem) {
+  .section {
+    padding-block: 3rem;
+  }
+  .site-footer {
+    padding-block-start: 2.5rem;
+  }
+  .site-footer__groups .cds--grid {
+    row-gap: 0;
+  }
+  .site-footer__group-desktop {
+    display: none;
+  }
+  .site-footer__group-mobile {
+    display: block;
+  }
+  .site-footer__group-mobile .cds--accordion__content {
+    padding-inline: 0;
+  }
+}
+.site-footer a {
+  transition: color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a {
+    transition: none;
+  }
+}

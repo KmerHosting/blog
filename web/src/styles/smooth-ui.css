@@ -1,0 +1,353 @@
+:root {
+  --kh-radius-sm: 0.5rem;
+  --kh-radius: 0.75rem;
+  --kh-radius-lg: 1rem;
+  --kh-ease: ease-out;
+  --kh-fast: 160ms;
+  --kh-slow: 260ms;
+}
+
+/* Buttons: rounded, smooth colour change and a light press. */
+.cds--btn {
+  align-items: center;
+  border-radius: var(--kh-radius);
+  transition: background-color var(--kh-fast) var(--kh-ease), border-color var(--kh-fast) var(--kh-ease), color var(--kh-fast) var(--kh-ease), transform var(--kh-fast) var(--kh-ease);
+}
+
+.cds--btn:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* Buttons glued to a container edge keep the container's shape. */
+.cds--modal-footer .cds--btn,
+.cds--btn-set .cds--btn,
+.cds--search .cds--btn,
+.cds--number__controls .cds--btn,
+.cds--tabs .cds--btn {
+  border-radius: 0;
+}
+
+/* Header: text buttons (Sign in, Dashboard, Get started) become rounded buttons that sit
+   inside the bar; icon actions and nav links get a rounded hover area. */
+.cds--header .cds--btn:not(.cds--header__action):not(.cds--header__menu-trigger) {
+  align-self: center;
+  block-size: 2.25rem;
+  min-block-size: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  margin-inline: 0.25rem;
+  padding-block: 0;
+  border-radius: var(--kh-radius);
+}
+
+/* :where() keeps this at zero specificity, so round avatars and other shapes keep theirs. */
+:where(.cds--header__action, .cds--header__menu-trigger, .cds--header__menu-item) {
+  border-radius: var(--kh-radius);
+  transition: background-color var(--kh-fast) var(--kh-ease), color var(--kh-fast) var(--kh-ease);
+}
+
+/* Contained tabs: rounded top corners. */
+.cds--tabs--contained .cds--tabs__nav-item {
+  border-start-start-radius: var(--kh-radius);
+  border-start-end-radius: var(--kh-radius);
+}
+
+.cds--btn-set {
+  overflow: hidden;
+  border-radius: var(--kh-radius);
+}
+
+/* Fields: full soft outline instead of a bottom line, rounded, with a clear focus ring. */
+.cds--text-input,
+.cds--password-input,
+.cds--text-area,
+.cds--select-input,
+.cds--date-picker__input,
+.cds--search-input,
+.cds--number input[type=number],
+.cds--list-box {
+  border: 1px solid var(--cds-border-subtle-01);
+  border-radius: var(--kh-radius);
+  transition: border-color var(--kh-fast) var(--kh-ease), background-color var(--kh-fast) var(--kh-ease), outline-color var(--kh-fast) var(--kh-ease);
+}
+
+.cds--text-input:hover,
+.cds--password-input:hover,
+.cds--text-area:hover,
+.cds--select-input:hover,
+.cds--list-box:hover {
+  border-color: var(--cds-border-strong-01);
+}
+
+.cds--text-input:focus,
+.cds--password-input:focus,
+.cds--text-area:focus,
+.cds--select-input:focus,
+.cds--date-picker__input:focus,
+.cds--search-input:focus,
+.cds--number input[type=number]:focus,
+.cds--list-box--expanded,
+.cds--list-box:focus-within {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.cds--list-box__menu {
+  border-radius: var(--kh-radius);
+  margin-block-start: 0.25rem;
+}
+
+.cds--checkbox-label::before {
+  border-radius: 0.25rem;
+}
+
+/* Cards and surfaces: rounded corners and a smooth hover. */
+.cds--tile,
+.cds--layer__with-background,
+.cds--data-table-container,
+.cds--accordion__item .cds--accordion__content,
+.cds--code-snippet {
+  border-radius: var(--kh-radius-lg);
+}
+
+.cds--inline-notification,
+.cds--toast-notification,
+.cds--actionable-notification {
+  overflow: hidden;
+  --kh-notice: var(--cds-support-info);
+}
+
+/* Notifications keep Carbon's square corners. Toasts are square on every side; inline notices
+   carry a coloured bar on their left edge, so that edge stays square and only the far side is
+   softened. */
+.cds--toast-notification {
+  border-radius: 0;
+}
+
+.cds--inline-notification,
+.cds--actionable-notification {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--kh-radius-lg);
+  border-end-end-radius: var(--kh-radius-lg);
+}
+
+/* Low-contrast notices: readable in both themes. A soft tint of the notice colour over the
+   surface, normal text colour, and no full-width top/bottom lines (Carbon's ::before frame). */
+.cds--inline-notification.cds--inline-notification--low-contrast.cds--inline-notification--low-contrast,
+.cds--actionable-notification.cds--actionable-notification--low-contrast.cds--actionable-notification--low-contrast {
+  background: color-mix(in srgb, var(--kh-notice) 12%, var(--cds-layer-01));
+  color: var(--cds-text-primary);
+  border-inline-start: 3px solid var(--kh-notice);
+}
+.cds--inline-notification.cds--inline-notification--low-contrast.cds--inline-notification--low-contrast::before,
+.cds--actionable-notification.cds--actionable-notification--low-contrast.cds--actionable-notification--low-contrast::before {
+  display: none;
+}
+.cds--inline-notification.cds--inline-notification--low-contrast.cds--inline-notification--low-contrast .cds--inline-notification__title,
+.cds--inline-notification.cds--inline-notification--low-contrast.cds--inline-notification--low-contrast .cds--inline-notification__subtitle,
+.cds--inline-notification.cds--inline-notification--low-contrast.cds--inline-notification--low-contrast .cds--actionable-notification__title,
+.cds--inline-notification.cds--inline-notification--low-contrast.cds--inline-notification--low-contrast .cds--actionable-notification__subtitle,
+.cds--actionable-notification.cds--actionable-notification--low-contrast.cds--actionable-notification--low-contrast .cds--inline-notification__title,
+.cds--actionable-notification.cds--actionable-notification--low-contrast.cds--actionable-notification--low-contrast .cds--inline-notification__subtitle,
+.cds--actionable-notification.cds--actionable-notification--low-contrast.cds--actionable-notification--low-contrast .cds--actionable-notification__title,
+.cds--actionable-notification.cds--actionable-notification--low-contrast.cds--actionable-notification--low-contrast .cds--actionable-notification__subtitle {
+  color: var(--cds-text-primary);
+}
+
+.cds--inline-notification--low-contrast.cds--inline-notification--success,
+.cds--actionable-notification--low-contrast.cds--actionable-notification--success {
+  --kh-notice: var(--cds-support-success);
+}
+
+.cds--inline-notification--low-contrast.cds--inline-notification--warning,
+.cds--inline-notification--low-contrast.cds--inline-notification--warning-alt,
+.cds--actionable-notification--low-contrast.cds--actionable-notification--warning {
+  --kh-notice: var(--cds-support-warning);
+}
+
+.cds--inline-notification--low-contrast.cds--inline-notification--error,
+.cds--actionable-notification--low-contrast.cds--actionable-notification--error {
+  --kh-notice: var(--cds-support-error);
+}
+
+.cds--tab-content {
+  border-end-start-radius: var(--kh-radius);
+  border-end-end-radius: var(--kh-radius);
+}
+
+/* Line tabs: no square focus box, a soft rounded one instead. */
+.cds--tabs .cds--tabs__nav-link {
+  border-start-start-radius: var(--kh-radius-sm);
+  border-start-end-radius: var(--kh-radius-sm);
+}
+
+.cds--tile,
+.cds--layer__with-background {
+  transition: background-color var(--kh-fast) var(--kh-ease), border-color var(--kh-fast) var(--kh-ease), transform var(--kh-slow) var(--kh-ease);
+}
+
+.cds--tile--clickable:hover,
+a:hover > .cds--tile {
+  transform: none;
+} /* cards never move on hover */
+/* Content always stays inside its card: buttons can shrink and wrap their label. */
+.cds--tile {
+  min-inline-size: 0;
+}
+
+.cds--tile .cds--btn {
+  max-inline-size: 100%;
+}
+
+/* Tables sit inside rounded containers. */
+.cds--data-table-container {
+  overflow: hidden;
+}
+
+/* Modals, menus and side panels. */
+.cds--modal-container {
+  overflow: hidden;
+  border-radius: var(--kh-radius-lg);
+}
+
+.cds--overflow-menu-options,
+.cds--menu,
+.cds--popover-content,
+.cds--tooltip-content {
+  border-radius: var(--kh-radius);
+}
+
+.cds--overflow-menu-options {
+  overflow: hidden;
+}
+
+.cds--header-panel {
+  border-end-start-radius: var(--kh-radius-lg);
+}
+
+/* Tags and progress bars: fully rounded. */
+.cds--tag {
+  border-radius: 999px;
+}
+
+.cds--progress-bar__track,
+.cds--progress-bar__bar {
+  border-radius: 999px;
+}
+
+/* Side navigation: rounded highlight inside the bar. */
+.cds--side-nav__link,
+.cds--side-nav__submenu {
+  transition: background-color var(--kh-fast) var(--kh-ease), color var(--kh-fast) var(--kh-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cds--btn,
+  .cds--tile,
+  .cds--layer__with-background,
+  .cds--text-input,
+  .cds--list-box {
+    transition: none;
+  }
+  .cds--btn:not(:disabled):active,
+  .cds--tile--clickable:hover,
+  a:hover > .cds--tile {
+    transform: none;
+  }
+}
+/* ---- Skeletons: same as the dash and LXC portal (rounded, soft shimmer) -------- */
+:root {
+  --kh-skel: #e0e0e0;
+  --kh-skel-shine: rgba(255, 255, 255, 0.55);
+}
+
+:root:is([data-carbon-theme=g90], [data-carbon-theme=g100]), :is(.cds--g90, .cds--g100) {
+  --kh-skel: #393939;
+  --kh-skel-shine: rgba(22, 22, 22, 0.45);
+}
+
+.cds--skeleton,
+.cds--skeleton__text,
+.cds--skeleton__heading,
+.cds--skeleton__placeholder,
+.cds--icon--skeleton,
+.cds--btn.cds--skeleton,
+.cds--btn.cds--skeleton:hover,
+.cds--btn.cds--skeleton:focus,
+.cds--btn.cds--skeleton:active {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--kh-radius, 0.75rem);
+  background: var(--kh-skel);
+}
+
+.cds--skeleton__text,
+.cds--skeleton__heading {
+  border-radius: 0.375rem;
+}
+
+.cds--skeleton::before,
+.cds--skeleton__text::before,
+.cds--skeleton__heading::before,
+.cds--skeleton__placeholder::before,
+.cds--icon--skeleton::before,
+.cds--btn.cds--skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--kh-skel-shine), transparent);
+  transform: translateX(-100%);
+  animation: kh-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes kh-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds--skeleton::before,
+  .cds--skeleton__text::before,
+  .cds--skeleton__heading::before,
+  .cds--skeleton__placeholder::before,
+  .cds--icon--skeleton::before,
+  .cds--btn.cds--skeleton::before {
+    animation: none;
+    display: none;
+  }
+}
+/* ---- Loading outlines -------------------------------------------------------------------------
+   A loading page draws plain grey shapes in the place of the real content. Its cards never carry
+   the blue accent line, the shadow or the hover lift of the live cards. */
+.page-loading .cds--tile {
+  border: 1px solid var(--cds-border-subtle-01);
+  border-block-start: 1px solid var(--cds-border-subtle-01);
+  box-shadow: none;
+  transform: none;
+}
+
+.page-loading__card {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-block-size: 11rem;
+}
+
+.page-loading__icon.cds--skeleton__placeholder {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.page-loading__rows {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.page-loading__row.cds--skeleton__placeholder {
+  inline-size: 100%;
+  block-size: 3rem;
+}
