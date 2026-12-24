@@ -1,120 +1,115 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
-import { Cloud, Code, DataBase, Security } from '@carbon/icons-react';
-import { ClickableTile, Column, Grid, Tag } from '@carbon/react';
+import { Cloud, DataBase, Meter, Security } from '@carbon/icons-react';
+import { Button, ClickableTile, Column, Grid } from '@carbon/react';
+import ArticleCard from '@/components/ArticleCard';
 import { getArticles } from '@/lib/strapi';
 
 const topics = [
-  { label: 'Infrastructure', icon: Cloud, description: 'Architecture, deployment and reliable operations.' },
-  { label: 'Performance', icon: Code, description: 'Benchmarking, tuning and practical speed improvements.' },
-  { label: 'Security', icon: Security, description: 'Hardening, threat awareness and safer defaults.' },
-  { label: 'Databases', icon: DataBase, description: 'Data design, backups, scaling and performance.' },
+  { label: 'Infrastructure', icon: Cloud, description: 'Architecture, deployment and daily operations.' },
+  { label: 'Performance', icon: Meter, description: 'Benchmarks, tuning and speed improvements.' },
+  { label: 'Security', icon: Security, description: 'Hardening, threats and safer defaults.' },
+  { label: 'Databases', icon: DataBase, description: 'Data design, scaling and performance.' },
 ] as const;
 
-function articleDate(value: string | null | undefined) {
-  if (!value) return 'New';
-  return new Date(value).toLocaleDateString('en-US', { dateStyle: 'medium' });
+// Same product screens as the hero of kmerhosting.com, twice in a row so the strip loops.
+const screens = ['lxc-overview', 'panel-dark', 'lxc-terminal', 'lxc-instance'] as const;
+
+function HeroBackdrop() {
+  return (
+    <div className="hero-backdrop" aria-hidden="true">
+      <div className="hero-backdrop__plane">
+        <div className="hero-backdrop__track">
+          {[0, 1].map((set) => (
+            <div className="hero-backdrop__group" key={set}>
+              {screens.map((name) => (
+                <img className="hero-backdrop__screen" src={`/product/${name}-960.webp`} alt="" width={960} height={460} loading="lazy" decoding="async" draggable={false} key={name} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const [{ topic }, articles] = await Promise.all([searchParams, getArticles()]);
   const filtered = topic ? articles.filter((article) => article.category === topic) : articles;
-  const featured = filtered.find((article) => article.featured) ?? filtered[0];
-  const recent = filtered.filter((article) => article.documentId !== featured?.documentId).slice(0, 8);
+  const featured = topic ? undefined : filtered.find((article) => article.featured) ?? filtered[0];
+  const rest = filtered.filter((article) => article.documentId !== featured?.documentId);
+  const listed = topic ? rest : rest.slice(0, 9);
 
   return (
     <>
-      <section className="blog-hero" aria-labelledby="blog-hero-title">
-        <Grid>
-          <Column sm={4} md={6} lg={10}>
-            <p className="section-label">KmerHosting Blog</p>
-            <h1 id="blog-hero-title">Practical infrastructure knowledge for the systems you run.</h1>
-            <p className="blog-hero__lede">
-              Guides and technical notes on hosting, infrastructure, security, performance and databases—written for people who build and operate online services.
-            </p>
-          </Column>
-          <Column sm={4} md={2} lg={6} className="blog-hero__index">
-            <span className="blog-hero__index-label">Browse by topic</span>
-            <nav aria-label="Blog topics">
-              {topics.map(({ label }) => <Link href={`/?topic=${label}`} key={label}>{label}</Link>)}
-            </nav>
-          </Column>
-        </Grid>
+      <section className="home-hero" aria-labelledby="blog-hero-title">
+        <HeroBackdrop />
+        <div className="home-hero__inner">
+          <h1 id="blog-hero-title" className="home-hero__title">Practical infrastructure knowledge for the systems you run.</h1>
+          <p className="home-hero__lead">Guides and technical notes on hosting, infrastructure, security, performance and databases.</p>
+          <nav aria-label="Blog topics">
+            <ul className="topic-pills">
+              <li><Link className="topic-pill" href="/" aria-current={topic ? undefined : 'true'}>All</Link></li>
+              {topics.map(({ label }) => (
+                <li key={label}>
+                  <Link className="topic-pill" href={`/?topic=${label}`} aria-current={topic === label ? 'true' : undefined}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </section>
 
-      <section className="blog-section" id="articles" aria-labelledby="featured-heading">
-        <Grid>
-          <Column sm={4} md={8} lg={4}>
-            <div className="section-intro">
-              <p className="section-label">Featured</p>
-              <h2 id="featured-heading">Start here.</h2>
-              <p>{topic ? `Showing the latest from ${topic}.` : 'One article selected from the current publication.'}</p>
-              {topic ? <Link className="inline-link" href="/">Clear topic filter</Link> : null}
-            </div>
-          </Column>
-          <Column sm={4} md={8} lg={12}>
-            {featured ? (
-              <ClickableTile href={`/articles/${featured.slug}`} className="featured-article-tile">
-                <div className="featured-article-tile__meta">
-                  <Tag type="blue" size="sm">{featured.category}</Tag>
-                  <span>{articleDate(featured.publishedAt)} · {featured.readingTime} min read</span>
-                </div>
-                <h3>{featured.title}</h3>
-                <p>{featured.excerpt}</p>
-              </ClickableTile>
-            ) : <p className="empty-copy">No articles are available in this topic yet.</p>}
-          </Column>
-        </Grid>
-      </section>
-
-      <section className="blog-section blog-section--layer" aria-labelledby="latest-heading">
-        <Grid>
-          <Column sm={4} md={8} lg={4}>
-            <div className="section-intro">
-              <p className="section-label">Latest</p>
-              <h2 id="latest-heading">Recent articles</h2>
-              <p>New guidance, operational notes and technical explainers.</p>
-            </div>
-          </Column>
-          <Column sm={4} md={8} lg={12}>
-            {recent.length ? (
-              <div className="article-index" role="list">
-                {recent.map((article) => (
-                  <Link className="article-index__row" href={`/articles/${article.slug}`} key={article.documentId ?? article.slug} role="listitem">
-                    <span className="article-index__date">{articleDate(article.publishedAt)}</span>
-                    <span className="article-index__category">{article.category}</span>
-                    <strong>{article.title}</strong>
-                    <span>{article.readingTime} min</span>
-                  </Link>
-                ))}
+      {featured ? (
+        <section className="section" aria-labelledby="featured-heading">
+          <Grid>
+            <Column sm={4} md={8} lg={16}>
+              <div className="section-head">
+                <h2 id="featured-heading" className="section__title">Featured</h2>
               </div>
-            ) : <p className="empty-copy">No additional articles in this topic yet.</p>}
+              <ArticleCard article={featured} featured heading="h3" />
+            </Column>
+          </Grid>
+        </section>
+      ) : null}
+
+      <section className="section" id="articles" aria-labelledby="latest-heading">
+        <Grid>
+          <Column sm={4} md={8} lg={16}>
+            <div className="section-head">
+              <h2 id="latest-heading" className="section__title">{topic ?? 'Recent articles'}</h2>
+              <Button href="/guides" kind="tertiary" size="md">All guides</Button>
+            </div>
+            {listed.length ? (
+              <ul className="article-grid">
+                {listed.map((article) => (
+                  <li key={article.documentId ?? article.slug}><ArticleCard article={article} heading="h3" /></li>
+                ))}
+              </ul>
+            ) : <p className="empty-copy">{topic ? 'No articles in this topic yet.' : 'No articles yet.'}</p>}
           </Column>
         </Grid>
       </section>
 
-      <section className="blog-section" aria-labelledby="topics-heading">
+      <section className="section" aria-labelledby="topics-heading">
         <Grid>
-          <Column sm={4} md={8} lg={4}>
-            <div className="section-intro">
-              <p className="section-label">Topics</p>
-              <h2 id="topics-heading">Explore the library</h2>
-              <p>Use a topic to narrow the publication without leaving the article index.</p>
+          <Column sm={4} md={8} lg={16}>
+            <div className="section-head">
+              <h2 id="topics-heading" className="section__title">Topics</h2>
             </div>
-          </Column>
-          <Column sm={4} md={8} lg={12}>
-            <Grid narrow className="topic-grid">
+            <ul className="service-grid">
               {topics.map(({ label, icon: Icon, description }) => (
-                <Column sm={4} md={4} lg={8} key={label}>
-                  <ClickableTile className="topic-tile" href={`/?topic=${label}`}>
-                    <Icon size={32} aria-hidden="true" />
-                    <div>
+                <li className="service-grid__item" key={label}>
+                  <ClickableTile className="service-tile topic-tile" href={`/?topic=${label}`}>
+                    <span className="service-tile__visual"><Icon size={24} aria-hidden="true" /></span>
+                    <div className="service-tile__content">
                       <h3>{label}</h3>
                       <p>{description}</p>
                     </div>
                   </ClickableTile>
-                </Column>
+                </li>
               ))}
-            </Grid>
+            </ul>
           </Column>
         </Grid>
       </section>
