@@ -66,6 +66,8 @@ html.kh-nav-hidden .np-header:not(:focus-within) { transform: translateY(calc(-1
 
 .page-main :is(.np-grid, .np-list) { margin: 0; padding: 0; list-style: none; }
 .np-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; }
+/* One or two articles fill the line. */
+.np-grid--few { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .np-grid--ruled { margin-block-start: 3rem !important; padding-block-start: 3rem !important; border-block-start: 1px solid var(--cds-border-subtle-01); }
 .np-latest { display: grid; gap: 2.5rem; padding-block-start: 3.5rem; }
 .np-list { display: grid; align-content: start; }
