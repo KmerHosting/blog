@@ -24,7 +24,13 @@ Create the first Strapi administrator at https://blog.kmerhosting.com/admin/.
 
 ## Content
 
-Articles are managed in Strapi under Content Manager. The initial seed demonstrates hosting, LXC/KVM VPS, email, and database topics. Public content is consumed through /api/public-articles.
+Everything a reader sees is edited in Strapi, under Content Manager, and appears on the site about a minute later:
+
+- **Article**: title, address, summary, section (News, Guides or Stories), big photo, text with photos inside. "Featured" puts the article at the top of the first page.
+- **About page**: title, introduction, photo and text.
+- **Page texts**: titles and introductions of the first page, News, Guides and Stories, and the footer sentence.
+
+A photo caption is the "caption" of the file in the Media Library. Strapi makes the smaller sizes, and nginx serves them under `/blog/media/`. Nothing is created or published when the CMS starts.
 
 ## Design
 

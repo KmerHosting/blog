@@ -1,21 +1,31 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronRight } from '@carbon/icons-react';
-import { Column, Grid, Tag } from '@carbon/react';
 import { articleHeadings } from '@/components/ArticleBlocks';
 import ArticleBody from '@/components/ArticleBody';
-import ArticleBreadcrumb from '@/components/ArticleBreadcrumb';
-import ArticleCard from '@/components/ArticleCard';
-import ArticleService from '@/components/ArticleService';
-import ArticleToc, { ArticleTocCompact } from '@/components/ArticleToc';
+import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
+import ArticleTocCompact from '@/components/ArticleToc';
+import Photo from '@/components/Photo';
+import { mediaSources, mediaUrl } from '@/lib/media';
 import { SITE } from '@/lib/site';
-import { getArticle, getArticles, type Article } from '@/lib/strapi';
+import { getArticle, getArticles, sectionOf, type Article } from '@/lib/strapi';
 import '@/styles/article.css';
 
-/** The public API also returns the last change, which the shared type does not list. */
-function modifiedAt(article: Article) {
-  return (article as Article & { updatedAt?: string }).updatedAt ?? article.publishedAt;
+const VPS = { name: 'VPS Hosting (LXC)', href: '/services/lxc-vps-hosting' };
+const SERVICES: Record<string, { name: string; href: string }> = {
+  Infrastructure: VPS,
+  Performance: VPS,
+  Security: VPS,
+  DevOps: VPS,
+  Databases: { name: 'Database Hosting', href: '/services/database-hosting' },
+  Email: { name: 'Email Hosting', href: '/services/email-hosting' },
+  Domains: { name: 'Domain Registration', href: '/services/domain-registration' },
+};
+
+/** Full address of the cover, about 1,600 pixels wide, for shared links and search engines. */
+function shareImage(article: Article) {
+  const sources = article.cover ? mediaSources(article.cover) : [];
+  const url = (sources.find((source) => source.width >= 1200) ?? sources.at(-1))?.url;
+  return url?.startsWith('/') ? `https://kmerhosting.com${url}` : url;
 }
 
 export async function generateStaticParams() {
@@ -29,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!article) return { title: 'Not Found', alternates: { canonical: null } };
   const title = article.seoTitle || article.title;
   const description = article.seoDescription || article.excerpt;
+  const image = shareImage(article);
   return {
     // Some SEO titles already end with the brand: do not add it twice.
     title: title.includes('KmerHosting') ? { absolute: title } : title,
@@ -41,10 +52,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: article.excerpt,
       url: `/blog/articles/${article.slug}`,
       publishedTime: article.publishedAt,
-      modifiedTime: modifiedAt(article),
-      section: article.category,
+      modifiedTime: article.updatedAt ?? article.publishedAt,
+      section: sectionOf(article),
+      images: image ? [{ url: image, alt: article.cover?.alternativeText ?? '' }] : undefined,
     },
-    twitter: { card: 'summary', title: article.title, description: article.excerpt },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title: article.title, description: article.excerpt },
   };
 }
 
@@ -54,13 +66,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound();
 
   const others = all.filter((item) => item.slug !== article.slug);
-  const sameCategory = others.filter((item) => item.category === article.category);
-  const related = [...sameCategory, ...others.filter((item) => item.category !== article.category)].slice(0, 3);
+  // Same subject first, then the same section, then the newest.
+  const score = (item: Article) => (item.category === article.category ? 2 : 0) + (sectionOf(item) === sectionOf(article) ? 1 : 0);
+  const related = [...others].sort((a, b) => score(b) - score(a)).slice(0, 3);
   const content = Array.isArray(article.content) ? article.content : [];
-  const headings = [...articleHeadings(content).values()].filter((heading) => heading.level <= 3);
-  const showToc = headings.length >= 3;
+  const headings = [...articleHeadings(content).values()].filter((heading) => heading.level === 2);
   const url = `${SITE}/articles/${article.slug}`;
-  const topic = `/?topic=${encodeURIComponent(article.category)}`;
+  const section = sectionOf(article);
 
   const jsonLd = [
     {
@@ -68,10 +80,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       '@type': 'Article',
       headline: article.title,
       description: article.excerpt,
-      articleSection: article.category,
+      image: shareImage(article),
+      articleSection: section,
       inLanguage: 'en',
       datePublished: article.publishedAt,
-      dateModified: modifiedAt(article),
+      dateModified: article.updatedAt ?? article.publishedAt,
       author: { '@type': 'Organization', name: article.author, url: `${SITE}/about` },
       publisher: { '@type': 'Organization', '@id': 'https://kmerhosting.com/#organization', name: 'KmerHosting', url: 'https://kmerhosting.com/' },
       mainEntityOfPage: url,
@@ -82,64 +95,45 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
-        { '@type': 'ListItem', position: 2, name: article.category, item: `${SITE}${topic.slice(1)}` },
+        { '@type': 'ListItem', position: 2, name: section, item: `${SITE}/${section.toLowerCase()}` },
         { '@type': 'ListItem', position: 3, name: article.title, item: url },
       ],
     },
   ];
 
+  const service = SERVICES[article.category];
+
   return (
     <article className="kh-article" aria-labelledby="article-title">
-      <Grid>
-        <Column sm={4} md={8} lg={16}>
-          <ArticleBreadcrumb
-            items={[{ label: 'Home', href: '/' }, { label: article.category, href: topic }]}
-            current={article.title}
-          />
-        </Column>
-        <Column sm={4} md={8} lg={10}>
-          <header className="kh-article__header">
-            <Tag type="blue" size="sm">{article.category}</Tag>
-            <h1 id="article-title">{article.title}</h1>
-            <p className="kh-article__excerpt">{article.excerpt}</p>
-            <dl className="kh-article__meta">
-              <div><dt>Author</dt><dd>{article.author}</dd></div>
-              {article.publishedAt ? (
-                <div>
-                  <dt>Published</dt>
-                  <dd>
-                    <time dateTime={article.publishedAt}>
-                      {new Date(article.publishedAt).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}
-                    </time>
-                  </dd>
-                </div>
-              ) : null}
-              <div><dt>Reading time</dt><dd>{article.readingTime} min read</dd></div>
-            </dl>
-          </header>
-          {showToc ? <ArticleTocCompact headings={headings} /> : null}
-          <ArticleBody blocks={content} />
-        </Column>
-        <Column sm={4} md={8} lg={{ span: 5, offset: 11 }}>
-          <div className="kh-article__aside">
-            {showToc ? <ArticleToc headings={headings} /> : null}
-            <ArticleService category={article.category} />
-          </div>
-        </Column>
-        {related.length > 0 ? (
-          <Column sm={4} md={8} lg={16}>
-            <section className="kh-article-related" aria-labelledby="related-heading">
-              <div className="kh-article-related__head">
-                <h2 id="related-heading">{sameCategory.length ? 'Related articles' : 'More articles'}</h2>
-                <Link href="/guides">All guides<ChevronRight size={16} aria-hidden="true" /></Link>
-              </div>
-              <ul>
-                {related.map((item) => <li key={item.slug}><ArticleCard heading="h3" article={item} /></li>)}
-              </ul>
-            </section>
-          </Column>
+      <header className={mediaUrl(article.cover?.url) ? 'np-hero' : 'np-hero np-hero--plain'}>
+        <Photo image={article.cover} sizes="100vw" priority />
+        <div className="np-hero__text">
+          <h1 id="article-title" className="np-hero__title">{article.title}</h1>
+          <p className="np-hero__excerpt">{article.excerpt}</p>
+        </div>
+      </header>
+      {article.coverCredit ? <p className="np-credit">{article.coverCredit}</p> : null}
+      <div className="np-read">
+        <div className="np-byline">
+          <p>By {article.author}</p>
+          <ArticleDate article={article} />
+        </div>
+        {headings.length >= 3 ? <ArticleTocCompact headings={headings} /> : null}
+        <ArticleBody blocks={content} />
+        {service ? (
+          <p className="np-service">
+            On KmerHosting: <a href={`https://kmerhosting.com${service.href}`}>{service.name}</a>
+          </p>
         ) : null}
-      </Grid>
+      </div>
+      {related.length ? (
+        <section className="np-page np-strip" aria-labelledby="related-heading">
+          <div className="np-strip__head"><h2 id="related-heading">Keep reading</h2></div>
+          <ul className="np-grid">
+            {related.map((item) => <li key={item.slug}><ArticleCard article={item} /></li>)}
+          </ul>
+        </section>
+      ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </article>
   );

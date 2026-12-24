@@ -33,6 +33,8 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
   },
   upload: {
     config: {
+      // Sizes made from each picture; the blog picks the right one for the screen.
+      breakpoints: { xlarge: 1600, large: 1000, medium: 750, small: 500 },
       security: {
         allowedTypes: allowedMediaTypes,
         deniedTypes: deniedExecutableTypes,

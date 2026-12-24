@@ -1,42 +1,48 @@
 import type { Metadata } from 'next';
-import { Column, Grid, Tile } from '@carbon/react';
-import ArticleAboutLink from '@/components/ArticleAboutLink';
-import ArticleBreadcrumb from '@/components/ArticleBreadcrumb';
+import Link from 'next/link';
+import ArticleBody from '@/components/ArticleBody';
+import Photo from '@/components/Photo';
+import { getAbout, getPageTexts } from '@/lib/strapi';
 import '@/styles/article.css';
 
-const description = 'The KmerHosting Blog documents practical patterns for hosting, infrastructure, security and service operations.';
+const TITLE = 'About this blog';
 
-export const metadata: Metadata = {
-  title: 'About',
-  description,
-  alternates: { canonical: '/blog/about' },
-  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'About the KmerHosting Blog', description, url: '/blog/about' },
-  twitter: { card: 'summary', title: 'About the KmerHosting Blog', description },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [about, texts] = await Promise.all([getAbout(), getPageTexts()]);
+  const description = about?.intro || texts.homeIntro;
+  return {
+    title: 'About',
+    description,
+    alternates: { canonical: '/blog/about' },
+    openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'About the KmerHosting Blog', description, url: '/blog/about' },
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [about, texts] = await Promise.all([getAbout(), getPageTexts()]);
+  const sections = [
+    { href: '/news', title: texts.newsTitle, text: texts.newsIntro },
+    { href: '/guides', title: texts.guidesTitle, text: texts.guidesIntro },
+    { href: '/stories', title: texts.storiesTitle, text: texts.storiesIntro },
+  ];
   return (
-    <section className="kh-blog-page" aria-labelledby="about-title">
-      <Grid>
-        <Column sm={4} md={8} lg={16}>
-          <ArticleBreadcrumb items={[{ label: 'Home', href: '/' }]} current="About" />
-          <header className="kh-blog-page__header">
-            <h1 id="about-title">Technical writing grounded in real operations.</h1>
-            <p>{description}</p>
-          </header>
-          <div className="kh-blog-page__panels">
-            <Tile>
-              <h2>Practical by design</h2>
-              <p>Articles focus on decisions, configuration and operating context rather than generic marketing copy.</p>
-            </Tile>
-            <Tile>
-              <h2>Connected to the platform</h2>
-              <p>Service-specific information links back to the current KmerHosting website and dedicated service portals.</p>
-            </Tile>
-          </div>
-          <ArticleAboutLink />
-        </Column>
-      </Grid>
-    </section>
+    <article className="kh-article" aria-labelledby="about-title">
+      <header className={about?.cover?.url ? 'np-hero' : 'np-hero np-hero--plain'}>
+        <Photo image={about?.cover} sizes="100vw" priority />
+        <div className="np-hero__text">
+          <h1 id="about-title" className="np-hero__title">{about?.title || TITLE}</h1>
+          <p className="np-hero__excerpt">{about?.intro || texts.homeIntro}</p>
+        </div>
+      </header>
+      {about?.coverCredit ? <p className="np-credit">{about.coverCredit}</p> : null}
+      <div className="np-read">
+        {about?.content?.length ? <ArticleBody blocks={about.content} /> : null}
+        <nav className="np-index" aria-label="Sections">
+          {sections.map(({ href, title, text }) => (
+            <Link prefetch={false} key={href} href={href}><strong>{title}</strong><span>{text}</span></Link>
+          ))}
+        </nav>
+      </div>
+    </article>
   );
 }
