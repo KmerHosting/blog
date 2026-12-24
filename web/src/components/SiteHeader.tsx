@@ -24,9 +24,8 @@ export default function SiteHeader() {
       <SkipToContent href="#main-content" />
       <div className="np-header__inner">
         <Link prefetch={false} href="/" className="np-header__brand" aria-label="KmerHosting Blog, first page">
-          <img className="kh-dark-only" src={at('/brand/logo-white-transparent.png')} alt="" width="28" height="28" />
-          <img className="kh-light-only" src={at('/brand/logo-blue-transparent.png')} alt="" width="28" height="28" />
-          <span>KmerHosting Blog</span>
+          <img className="kh-dark-only" src={at('/brand/logo-white-transparent.png')} alt="" width="32" height="32" />
+          <img className="kh-light-only" src={at('/brand/logo-blue-transparent.png')} alt="" width="32" height="32" />
         </Link>
         <nav className="np-header__nav" aria-label="Blog">
           <ul>
