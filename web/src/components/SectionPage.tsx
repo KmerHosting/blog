@@ -31,8 +31,8 @@ export default async function SectionPage({ section }: { section: Section }) {
       </header>
       {first ? <ArticleCard article={first} shape="wide" heading="h2" /> : <p className="np-empty">No articles yet.</p>}
       {rest.length ? (
-        <ul className="np-grid np-grid--ruled">
-          {rest.map((article) => <li key={article.slug}><ArticleCard article={article} heading="h2" /></li>)}
+        <ul className={rest.length < 3 ? 'np-grid np-grid--ruled np-grid--few' : 'np-grid np-grid--ruled'}>
+          {rest.map((article) => <li key={article.slug}><ArticleCard article={article} shape={rest.length === 1 ? 'wide' : 'card'} heading="h2" /></li>)}
         </ul>
       ) : null}
     </section>

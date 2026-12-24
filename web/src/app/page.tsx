@@ -29,8 +29,8 @@ function Strip({ title, href, articles }: { title: string; href: string; article
         <h2 id={id}>{title}</h2>
         <Link prefetch={false} href={href} aria-label={`See all: ${title}`}>See all<ChevronRight size={16} aria-hidden="true" /></Link>
       </div>
-      <ul className="np-grid">
-        {articles.map((article) => <li key={article.slug}><ArticleCard article={article} /></li>)}
+      <ul className={articles.length < 3 ? 'np-grid np-grid--few' : 'np-grid'}>
+        {articles.map((article) => <li key={article.slug}><ArticleCard article={article} shape={articles.length === 1 ? 'wide' : 'card'} /></li>)}
       </ul>
     </section>
   );
