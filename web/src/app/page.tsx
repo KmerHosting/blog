@@ -3,9 +3,18 @@ import Link from 'next/link';
 import { ChevronRight } from '@carbon/icons-react';
 import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
 import Photo from '@/components/Photo';
+import { shareMetadata } from '@/lib/share';
 import { getArticles, getPageTexts, sectionOf, type Article, type Section } from '@/lib/strapi';
 
-export const metadata: Metadata = { alternates: { canonical: '/blog' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { homeTitle, homeIntro } = await getPageTexts();
+  return {
+    title: { absolute: `${homeTitle} | Hosting and server guides` },
+    description: homeIntro,
+    alternates: { canonical: '/blog' },
+    ...shareMetadata({ name: 'home', title: homeTitle, description: homeIntro, path: '' }),
+  };
+}
 
 function Lead({ article }: { article: Article }) {
   return (

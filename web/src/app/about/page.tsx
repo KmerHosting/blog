@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArticleBody from '@/components/ArticleBody';
 import Photo from '@/components/Photo';
+import { shareMetadata } from '@/lib/share';
 import { getAbout, getPageTexts } from '@/lib/strapi';
 import '@/styles/article.css';
 
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'About',
     description,
     alternates: { canonical: '/blog/about' },
-    openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'About the KmerHosting Blog', description, url: '/blog/about' },
+    ...shareMetadata({ name: 'about', title: about?.title || 'About the KmerHosting Blog', description, path: '/about' }),
   };
 }
 

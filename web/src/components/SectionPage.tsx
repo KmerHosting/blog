@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ArticleCard from '@/components/ArticleCard';
+import { shareMetadata } from '@/lib/share';
 import { getArticles, getPageTexts, sectionOf, type Section } from '@/lib/strapi';
 
 const KEYS = {
@@ -15,7 +16,7 @@ export async function sectionMetadata(section: Section): Promise<Metadata> {
     title: texts[title],
     description: texts[intro],
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: `${texts[title]} | KmerHosting Blog`, description: texts[intro], url: path },
+    ...shareMetadata({ name: path.slice('/blog/'.length), title: `${texts[title]} | KmerHosting Blog`, description: texts[intro], path: path.slice('/blog'.length) }),
   };
 }
 
