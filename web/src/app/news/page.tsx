@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Breadcrumb, BreadcrumbItem, Column, Grid } from '@carbon/react';
 import ArticleCard from '@/components/ArticleCard';
+import { at } from '@/lib/site';
 import { getArticles } from '@/lib/strapi';
 
 export const metadata: Metadata = {
   title: 'News',
   description: 'Recent articles and updates for people who run websites and servers.',
-  alternates: { canonical: '/news' },
-  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'News | KmerHosting Blog', description: 'Recent articles and updates for people who run websites and servers.', url: '/news' },
+  alternates: { canonical: '/blog/news' },
+  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'News | KmerHosting Blog', description: 'Recent articles and updates for people who run websites and servers.', url: '/blog/news' },
 };
 
 export default async function NewsPage() {
@@ -19,7 +20,7 @@ export default async function NewsPage() {
         <Grid>
           <Column sm={4} md={8} lg={16}>
             <Breadcrumb noTrailingSlash className="page-breadcrumb">
-              <BreadcrumbItem href="/">Home</BreadcrumbItem>
+              <BreadcrumbItem href={at('/')}>Home</BreadcrumbItem>
               <BreadcrumbItem isCurrentPage>News</BreadcrumbItem>
             </Breadcrumb>
             <h1 id="news-title" className="page-header__title">Updates from KmerHosting.</h1>

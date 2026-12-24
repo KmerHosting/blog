@@ -35,6 +35,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { at } from '@/lib/site';
 import { useCarbonTheme } from '@/components/CarbonExperience';
 
 const site = (path: string) => `https://kmerhosting.com${path}`;
@@ -139,8 +140,8 @@ export default function SiteHeader() {
                 onClick={onClickSideNavExpand}
               />
               <HeaderName href={site('/')} prefix="" className="site-header__brand" aria-label="KmerHosting home">
-                <img className="site-header__brand-image kh-dark-only" src="/brand/logo-white-transparent.png" alt="" width="32" height="32" />
-                <img className="site-header__brand-image kh-light-only" src="/brand/logo-blue-transparent.png" alt="" width="32" height="32" />
+                <img className="site-header__brand-image kh-dark-only" src={at('/brand/logo-white-transparent.png')} alt="" width="32" height="32" />
+                <img className="site-header__brand-image kh-light-only" src={at('/brand/logo-blue-transparent.png')} alt="" width="32" height="32" />
               </HeaderName>
               <HeaderNavigation aria-label="KmerHosting primary navigation">
                 {siteLinks.map(({ label, href }) => <HeaderMenuItem key={href} href={href}>{label}</HeaderMenuItem>)}

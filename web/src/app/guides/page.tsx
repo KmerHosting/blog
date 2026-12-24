@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Breadcrumb, BreadcrumbItem, Column, Grid } from '@carbon/react';
 import ArticleCard from '@/components/ArticleCard';
+import { at } from '@/lib/site';
 import { getArticles } from '@/lib/strapi';
 
 export const metadata: Metadata = {
   title: 'Guides',
   description: 'Hosting, infrastructure, security, email and database guides from the KmerHosting team.',
-  alternates: { canonical: '/guides' },
-  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'Guides | KmerHosting Blog', description: 'Hosting, infrastructure, security, email and database guides from the KmerHosting team.', url: '/guides' },
+  alternates: { canonical: '/blog/guides' },
+  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'Guides | KmerHosting Blog', description: 'Hosting, infrastructure, security, email and database guides from the KmerHosting team.', url: '/blog/guides' },
 };
 
 export default async function GuidesPage() {
@@ -19,7 +20,7 @@ export default async function GuidesPage() {
         <Grid>
           <Column sm={4} md={8} lg={16}>
             <Breadcrumb noTrailingSlash className="page-breadcrumb">
-              <BreadcrumbItem href="/">Home</BreadcrumbItem>
+              <BreadcrumbItem href={at('/')}>Home</BreadcrumbItem>
               <BreadcrumbItem isCurrentPage>Guides</BreadcrumbItem>
             </Breadcrumb>
             <h1 id="guides-title" className="page-header__title">Practical guides for your next build.</h1>

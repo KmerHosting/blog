@@ -1,4 +1,5 @@
 import { ClickableTile, Tag } from '@carbon/react';
+import { at } from '@/lib/site';
 import type { Article } from '@/lib/strapi';
 
 function publishedLabel(value: string | null | undefined) {
@@ -16,7 +17,7 @@ type ArticleCardProps = {
 export default function ArticleCard({ article, featured = false, heading: Heading = 'h2' }: ArticleCardProps) {
   return (
     <ClickableTile
-      href={`/articles/${article.slug}`}
+      href={at(`/articles/${article.slug}`)}
       className={featured ? 'article-card article-card--featured' : 'article-card'}
     >
       <div className="article-card__top">

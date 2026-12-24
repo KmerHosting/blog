@@ -52,7 +52,7 @@
   .site-header__brand {
     inset-inline-start: 3rem;
     inline-size: 3rem;
-    background-image: url("/brand/logo-blue-transparent.png");
+    background-image: url("/blog/brand/logo-blue-transparent.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: 2rem 2rem;
@@ -62,7 +62,7 @@
      g100. Keep the supplied white mark as a real asset instead of applying a
      filter that would also affect anti-aliased brand pixels. */
   :root[data-carbon-theme=g100] .site-header__brand {
-    background-image: url("/brand/logo-white-transparent.png");
+    background-image: url("/blog/brand/logo-white-transparent.png");
   }
   .site-header__brand-image {
     display: none;

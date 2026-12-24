@@ -1,6 +1,6 @@
 # KmerHosting Blog
 
-A separate Strapi 5 CMS and Next.js frontend for blog.kmerhosting.com.
+A separate Strapi 5 CMS and Next.js frontend for kmerhosting.com/blog.
 
 ## Architecture
 
@@ -18,7 +18,7 @@ Run the CMS and frontend independently with Node 24. The frontend reads STRAPI_I
 The VPS uses:
 - blog.kmerhosting.com-cms.service on 127.0.0.1:1337
 - blog.kmerhosting.com-web.service on 127.0.0.1:3000
-- Nginx and Let's Encrypt for https://blog.kmerhosting.com
+- Nginx: kmerhosting.com/blog goes to the web service. blog.kmerhosting.com keeps the CMS and redirects every other address to kmerhosting.com/blog
 
 Create the first Strapi administrator at https://blog.kmerhosting.com/admin/.
 

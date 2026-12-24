@@ -9,8 +9,8 @@ const description = 'The KmerHosting Blog documents practical patterns for hosti
 export const metadata: Metadata = {
   title: 'About',
   description,
-  alternates: { canonical: '/about' },
-  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'About the KmerHosting Blog', description, url: '/about' },
+  alternates: { canonical: '/blog/about' },
+  openGraph: { type: 'website', siteName: 'KmerHosting Blog', title: 'About the KmerHosting Blog', description, url: '/blog/about' },
   twitter: { card: 'summary', title: 'About the KmerHosting Blog', description },
 };
 

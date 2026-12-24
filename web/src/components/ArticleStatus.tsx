@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button, ComposedModal, ModalBody, ModalHeader } from '@carbon/react';
 import { Chat, ChevronRight, Email, Headset, Home, Launch, Phone, Renew } from '@carbon/icons-react';
+import { at } from '@/lib/site';
 import '@/styles/article.css';
 
 type IconType = ComponentType<{ size?: number; className?: string; 'aria-hidden'?: 'true' }>;
@@ -79,13 +80,13 @@ export default function ArticleStatus({ kind }: { kind: 'notFound' | 'error' }) 
         <div className="kh-blog-page-status__actions">
           {notFound ? (
             <>
-              <Button href="/" renderIcon={Home}>Go to home</Button>
+              <Button href={at('/')} renderIcon={Home}>Go to home</Button>
               <SupportButton />
             </>
           ) : (
             <>
               <Button type="button" renderIcon={Renew} onClick={() => window.location.reload()}>Try again</Button>
-              <Button kind="tertiary" href="/" renderIcon={Home}>Go to home</Button>
+              <Button kind="tertiary" href={at('/')} renderIcon={Home}>Go to home</Button>
             </>
           )}
         </div>

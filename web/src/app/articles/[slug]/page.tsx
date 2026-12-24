@@ -9,10 +9,9 @@ import ArticleBreadcrumb from '@/components/ArticleBreadcrumb';
 import ArticleCard from '@/components/ArticleCard';
 import ArticleService from '@/components/ArticleService';
 import ArticleToc, { ArticleTocCompact } from '@/components/ArticleToc';
+import { SITE } from '@/lib/site';
 import { getArticle, getArticles, type Article } from '@/lib/strapi';
 import '@/styles/article.css';
-
-const SITE = 'https://blog.kmerhosting.com';
 
 /** The public API also returns the last change, which the shared type does not list. */
 function modifiedAt(article: Article) {
@@ -34,13 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // Some SEO titles already end with the brand: do not add it twice.
     title: title.includes('KmerHosting') ? { absolute: title } : title,
     description,
-    alternates: { canonical: `/articles/${article.slug}` },
+    alternates: { canonical: `/blog/articles/${article.slug}` },
     openGraph: {
       type: 'article',
       siteName: 'KmerHosting Blog',
       title: article.title,
       description: article.excerpt,
-      url: `/articles/${article.slug}`,
+      url: `/blog/articles/${article.slug}`,
       publishedTime: article.publishedAt,
       modifiedTime: modifiedAt(article),
       section: article.category,
@@ -82,8 +81,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: article.category, item: `${SITE}${topic}` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: article.category, item: `${SITE}${topic.slice(1)}` },
         { '@type': 'ListItem', position: 3, name: article.title, item: url },
       ],
     },
