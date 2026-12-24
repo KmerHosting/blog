@@ -135,7 +135,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <Link href="/guides">All guides<ChevronRight size={16} aria-hidden="true" /></Link>
               </div>
               <ul>
-                {related.map((item) => <li key={item.slug}><ArticleCard article={item} /></li>)}
+                {related.map((item) => <li key={item.slug}><ArticleCard heading="h3" article={item} /></li>)}
               </ul>
             </section>
           </Column>
