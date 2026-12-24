@@ -5,7 +5,8 @@ import ArticleBody from '@/components/ArticleBody';
 import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
 import ArticleTocCompact from '@/components/ArticleToc';
 import Photo from '@/components/Photo';
-import { mediaSources, mediaUrl } from '@/lib/media';
+import { mediaUrl } from '@/lib/media';
+import { shareImage, shareMetadata } from '@/lib/share';
 import { SITE } from '@/lib/site';
 import { getArticle, getArticles, sectionOf, type Article } from '@/lib/strapi';
 import '@/styles/article.css';
@@ -21,13 +22,6 @@ const SERVICES: Record<string, { name: string; href: string }> = {
   Domains: { name: 'Domain Registration', href: '/services/domain-registration' },
 };
 
-/** Full address of the cover, about 1,600 pixels wide, for shared links and search engines. */
-function shareImage(article: Article) {
-  const sources = article.cover ? mediaSources(article.cover) : [];
-  const url = (sources.find((source) => source.width >= 1200) ?? sources.at(-1))?.url;
-  return url?.startsWith('/') ? `https://kmerhosting.com${url}` : url;
-}
-
 export async function generateStaticParams() {
   const articles = await getArticles().catch(() => []);
   return articles.map((article) => ({ slug: article.slug }));
@@ -39,24 +33,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!article) return { title: 'Not Found', alternates: { canonical: null } };
   const title = article.seoTitle || article.title;
   const description = article.seoDescription || article.excerpt;
-  const image = shareImage(article);
   return {
     // Some SEO titles already end with the brand: do not add it twice.
     title: title.includes('KmerHosting') ? { absolute: title } : title,
     description,
     alternates: { canonical: `/blog/articles/${article.slug}` },
-    openGraph: {
-      type: 'article',
-      siteName: 'KmerHosting Blog',
+    ...shareMetadata({
+      name: article.slug,
       title: article.title,
       description: article.excerpt,
-      url: `/blog/articles/${article.slug}`,
-      publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt ?? article.publishedAt,
-      section: sectionOf(article),
-      images: image ? [{ url: image, alt: article.cover?.alternativeText ?? '' }] : undefined,
-    },
-    twitter: { card: image ? 'summary_large_image' : 'summary', title: article.title, description: article.excerpt },
+      path: `/articles/${article.slug}`,
+      version: article.updatedAt ?? article.publishedAt,
+      article: { publishedTime: article.publishedAt, modifiedTime: article.updatedAt ?? article.publishedAt, section: sectionOf(article) },
+    }),
   };
 }
 
@@ -80,7 +69,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       '@type': 'Article',
       headline: article.title,
       description: article.excerpt,
-      image: shareImage(article),
+      image: shareImage(article.slug, article.updatedAt ?? article.publishedAt),
       articleSection: section,
       inLanguage: 'en',
       datePublished: article.publishedAt,
