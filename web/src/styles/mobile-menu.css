@@ -111,3 +111,9 @@
   overflow-wrap: anywhere;
   line-height: 1.25;
 }
+/* On wide screens the closed menu has no width, but its links could still be reached with Tab. */
+@media (min-width: 66rem) {
+  .site-header .cds--side-nav.cds--side-nav--ux:not(.cds--side-nav--expanded) {
+    visibility: hidden;
+  }
+}
