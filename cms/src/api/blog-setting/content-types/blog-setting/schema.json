@@ -1,0 +1,43 @@
+{
+  "kind": "singleType",
+  "collectionName": "blog_settings",
+  "info": {
+    "singularName": "blog-setting",
+    "pluralName": "blog-settings",
+    "displayName": "Page texts",
+    "description": "Titles and introductions of the home page, News, Guides, Stories and the footer"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "homeTitle": {
+      "type": "string"
+    },
+    "homeIntro": {
+      "type": "text"
+    },
+    "newsTitle": {
+      "type": "string"
+    },
+    "newsIntro": {
+      "type": "text"
+    },
+    "guidesTitle": {
+      "type": "string"
+    },
+    "guidesIntro": {
+      "type": "text"
+    },
+    "storiesTitle": {
+      "type": "string"
+    },
+    "storiesIntro": {
+      "type": "text"
+    },
+    "footerText": {
+      "type": "text"
+    }
+  }
+}

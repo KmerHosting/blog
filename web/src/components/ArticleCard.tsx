@@ -1,35 +1,43 @@
-import { ClickableTile, Tag } from '@carbon/react';
-import { at } from '@/lib/site';
+import Link from 'next/link';
+import Photo from '@/components/Photo';
+import { mediaUrl } from '@/lib/media';
 import type { Article } from '@/lib/strapi';
 
-function publishedLabel(value: string | null | undefined) {
-  if (!value) return 'New';
-  return new Date(value).toLocaleDateString('en-US', { dateStyle: 'medium' });
+export function ArticleDate({ article }: { article: Article }) {
+  return (
+    <span className="np-date">
+      {article.publishedAt ? (
+        <time dateTime={article.publishedAt}>
+          {new Date(article.publishedAt).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+        </time>
+      ) : null}
+      <span>{article.readingTime} min read</span>
+    </span>
+  );
 }
 
 type ArticleCardProps = {
   article: Article;
-  featured?: boolean;
-  /** Heading level of the title: h3 when the card sits under a section title. */
+  /** card: picture on top. wide: picture beside a bigger title. row: small picture and title only. */
+  shape?: 'card' | 'wide' | 'row';
   heading?: 'h2' | 'h3';
 };
 
-export default function ArticleCard({ article, featured = false, heading: Heading = 'h2' }: ArticleCardProps) {
+const SIZES = {
+  card: '(min-width: 66rem) 30vw, (min-width: 42rem) 50vw, 100vw',
+  wide: '(min-width: 66rem) 55vw, 100vw',
+  row: '10rem',
+};
+
+export default function ArticleCard({ article, shape = 'card', heading: Heading = 'h3' }: ArticleCardProps) {
   return (
-    <ClickableTile
-      href={at(`/articles/${article.slug}`)}
-      className={featured ? 'article-card article-card--featured' : 'article-card'}
-    >
-      <div className="article-card__top">
-        <Tag type="blue" size="sm">{article.category}</Tag>
-        <span>{publishedLabel(article.publishedAt)}</span>
-      </div>
-      <Heading className="article-card__title">{article.title}</Heading>
-      <p className="article-card__excerpt">{article.excerpt}</p>
-      <div className="article-card__meta">
-        <span>{article.author}</span>
-        <span>{article.readingTime} min read</span>
-      </div>
-    </ClickableTile>
+    <Link prefetch={false} href={`/articles/${article.slug}`} className={`np-card np-card--${shape}`}>
+      {mediaUrl(article.cover?.url) ? <span className="np-card__photo"><Photo image={article.cover} sizes={SIZES[shape]} decorative /></span> : null}
+      <span className="np-card__text">
+        <Heading className="np-card__title">{article.title}</Heading>
+        {shape === 'row' ? null : <span className="np-card__excerpt">{article.excerpt}</span>}
+        <ArticleDate article={article} />
+      </span>
+    </Link>
   );
 }

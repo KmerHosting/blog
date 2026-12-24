@@ -7,6 +7,10 @@ const server = http.createServer((request, response) => {
     response.end(JSON.stringify({ data: [] }));
     return;
   }
+  if (request.url === '/api/public-blog-setting' || request.url === '/api/public-about-page') {
+    response.end(JSON.stringify({ data: null }));
+    return;
+  }
   response.statusCode = 404;
   response.end(JSON.stringify({ data: null }));
 });

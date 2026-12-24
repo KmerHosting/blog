@@ -1,14 +1,8 @@
-import type { ContentBlock } from '@/lib/strapi';
+import type { ContentBlock, MediaFile } from '@/lib/strapi';
 
 // Everything Strapi's block editor can produce. The API is JSON without a schema, so every
 // field is optional and the renderer checks what it uses.
-export type ArticleImage = {
-  url?: string;
-  alternativeText?: string | null;
-  caption?: string | null;
-  width?: number;
-  height?: number;
-};
+export type ArticleImage = MediaFile;
 
 export type ArticleNode = Omit<ContentBlock, 'children'> & {
   children?: ArticleNode[];

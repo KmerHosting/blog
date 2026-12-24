@@ -10,6 +10,8 @@ import {
   type ArticleNode,
 } from '@/components/ArticleBlocks';
 import ArticleCode from '@/components/ArticleCode';
+import Photo from '@/components/Photo';
+import { mediaUrl } from '@/lib/media';
 import type { ContentBlock } from '@/lib/strapi';
 
 function Inline({ nodes }: { nodes: ArticleNode[] }): ReactNode {
@@ -52,20 +54,10 @@ function List({ node }: { node: ArticleNode }) {
 }
 
 function Picture({ image }: { image: ArticleImage }) {
-  const src = safeUrl(image.url);
-  if (!src) return null;
+  if (!mediaUrl(image.url)) return null;
   return (
     <figure className="kh-article-body__figure">
-      {/* The file comes from the CMS at its own size: next/image would need every media host listed. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={image.alternativeText ?? ''}
-        width={image.width || undefined}
-        height={image.height || undefined}
-        loading="lazy"
-        decoding="async"
-      />
+      <Photo image={image} sizes="(min-width: 66rem) 60rem, 100vw" />
       {image.caption ? <figcaption>{image.caption}</figcaption> : null}
     </figure>
   );

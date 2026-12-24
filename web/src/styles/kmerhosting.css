@@ -1,15 +1,11 @@
 /* The KmerHosting look, the same as kmerhosting.com. Plain CSS built from web/src/styles of the
    KmerHosting/website repo, without the parts the blog does not use, in the same order.
-   blog.css holds what only the blog has. no-click-focus.css stays last. */
+   newspaper.css holds what only the blog has. no-click-focus.css stays last. */
 @import './theme.css';
 @import './base.css';
-@import './header.css';
-@import './mobile-menu.css';
-@import './footer-alignment.css';
 @import './motion.css';
-@import './hero.css';
 @import './smooth-ui.css';
 @import './look.css';
-@import './blog.css';
 @import './dash-density.css';
+@import './newspaper.css';
 @import './no-click-focus.css';

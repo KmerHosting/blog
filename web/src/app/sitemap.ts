@@ -1,1 +1,18 @@
-import type{MetadataRoute}from'next';import{getArticles}from'@/lib/strapi';import{SITE}from'@/lib/site';export default async function sitemap():Promise<MetadataRoute.Sitemap>{const a=await getArticles().catch(()=>[]);return[{url:SITE,lastModified:new Date(),changeFrequency:'weekly',priority:1},...a.map(x=>({url:`${SITE}/articles/${x.slug}`,lastModified:x.publishedAt?new Date(x.publishedAt):new Date(),changeFrequency:'monthly' as const,priority:.8}))];}
+import type { MetadataRoute } from 'next';
+import { SITE } from '@/lib/site';
+import { getArticles } from '@/lib/strapi';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getArticles().catch(() => []);
+  const newest = articles[0]?.publishedAt ? new Date(articles[0].publishedAt) : undefined;
+  return [
+    { url: SITE, lastModified: newest, changeFrequency: 'weekly', priority: 1 },
+    ...['news', 'guides', 'stories', 'about'].map((page) => ({ url: `${SITE}/${page}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
+    ...articles.map((article) => ({
+      url: `${SITE}/articles/${article.slug}`,
+      lastModified: new Date(article.updatedAt ?? article.publishedAt ?? Date.now()),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+  ];
+}

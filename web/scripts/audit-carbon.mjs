@@ -11,8 +11,9 @@ const files = {
   footer: await readFile('src/components/SiteFooter.tsx', 'utf8'),
   articleCard: await readFile('src/components/ArticleCard.tsx', 'utf8'),
   styles: `${await readFile('src/app/globals.css', 'utf8')}\n${look}`,
-  news: await readFile('src/app/news/page.tsx', 'utf8'),
-  guides: await readFile('src/app/guides/page.tsx', 'utf8'),
+  section: await readFile('src/components/SectionPage.tsx', 'utf8'),
+  article: await readFile('src/app/articles/[slug]/page.tsx', 'utf8'),
+  about: await readFile('src/app/about/page.tsx', 'utf8'),
 };
 const violations = [];
 
@@ -25,22 +26,15 @@ for (const dependency of ['tailwindcss', 'bootstrap', '@mui/material', 'antd', '
 for (const required of ['@/styles/kmerhosting.css', '@carbon/styles/css/styles.css', 'CarbonExperienceProvider', 'CarbonRouteMotion', 'data-carbon-theme="g100"', 'kmerhosting-website-theme']) {
   if (!files.layout.includes(required)) violations.push(`Public layout is missing ${required}.`);
 }
-for (const required of ['HeaderContainer', 'HeaderMenuButton', 'HeaderName', 'HeaderNavigation', 'HeaderGlobalAction', 'SideNav', 'SkipToContent']) {
-  if (!files.header.includes(required)) violations.push(`Public header is missing Carbon UI Shell primitive ${required}.`);
+for (const required of ['SkipToContent', "'/news'", "'/guides'", "'/stories'", "'/about'"]) {
+  if (!files.header.includes(required)) violations.push(`Blog header is missing ${required}.`);
 }
-for (const required of ['Grid', 'Column', 'ClickableTile', 'ArticleCard']) {
-  if (!files.home.includes(required)) violations.push(`Public homepage is missing Carbon primitive ${required}.`);
+for (const required of ['System status', "site('/support')", "site('/privacy')", "site('/terms')"]) {
+  if (!files.footer.includes(required)) violations.push(`Blog footer is missing ${required}.`);
 }
-for (const required of ['ClickableTile', 'Tag']) {
-  if (!files.articleCard.includes(required)) violations.push(`Article cards are missing Carbon primitive ${required}.`);
-}
-// Footer = the kmerhosting.com footer: prices in USD (no fixed XAF rate), Partners and the
-// /affiliates page instead of a direct Dashboard link, no Roadmap.
-for (const required of ['Theme', 'Accordion', 'TextInput', 'Button', 'System status', 'Partners', "site('/affiliates')", 'Trademark guidelines']) {
-  if (!files.footer.includes(required)) violations.push(`Canonical footer is missing ${required}.`);
-}
-for (const outdated of ['570 XAF', '?view=affiliate', '/roadmap']) {
-  if (files.footer.includes(outdated)) violations.push(`Canonical footer must not contain outdated link or text ${outdated}.`);
+// No label chips on articles: the owner does not want them.
+for (const page of ['home', 'section', 'articleCard', 'article']) {
+  if (/\bTag\b/.test(files[page])) violations.push(`No label chips: ${page}.`);
 }
 for (const token of ['var(--cds-background)', 'var(--cds-text-primary)', 'var(--cds-layer-01)', 'var(--cds-border-subtle-01)', 'prefers-reduced-motion']) {
   if (!files.styles.includes(token)) violations.push(`Public styles are missing Carbon token or accessibility rule ${token}.`);
@@ -63,7 +57,7 @@ for (const [name, source] of Object.entries(files)) {
   if (/\bArrow[A-Z]\w*/.test(source)) violations.push(`Use chevrons, not arrows: ${name}.`);
   if (/\p{Extended_Pictographic}/u.test(source.replace(/[©®™]/g, ''))) violations.push(`No emoji: ${name}.`);
 }
-for (const page of ['home', 'news', 'guides']) {
+for (const page of ['home', 'section', 'article', 'about']) {
   if ((files[page].match(/<h1/g) ?? []).length !== 1) violations.push(`Exactly one h1 is expected: ${page}.`);
 }
 
