@@ -6,7 +6,7 @@ WEB_DIR="${WEB_DIR:-$APP_DIR/web}"
 CMS_DIR="${CMS_DIR:-$APP_DIR/cms}"
 WEB_SERVICE="${WEB_SERVICE:-blog.kmerhosting.com-web.service}"
 CMS_SERVICE="${CMS_SERVICE:-blog.kmerhosting.com-cms.service}"
-HEALTH_URL="${HEALTH_URL:-https://blog.kmerhosting.com/}"
+HEALTH_URL="${HEALTH_URL:-https://kmerhosting.com/blog}"
 BRANCH="${BRANCH:-main}"
 STATE_DIR="${STATE_DIR:-/var/lib/kmerhosting-blog}"
 DEPLOYED_SHA_FILE="$STATE_DIR/deployed-sha"
@@ -48,7 +48,7 @@ target_sha="$(git rev-parse "origin/$BRANCH")"
 check_only=0
 if [[ "${1:-}" == "--check" ]]; then check_only=1; fi
 
-LOCAL_WEB_URL="${LOCAL_WEB_URL:-http://127.0.0.1:3000/}"
+LOCAL_WEB_URL="${LOCAL_WEB_URL:-http://127.0.0.1:3000/blog}"
 healthy() {
   curl --fail --silent --max-time 5 "$LOCAL_WEB_URL" >/dev/null && \
   systemctl is-active --quiet "$WEB_SERVICE" && systemctl is-active --quiet "$CMS_SERVICE" && \

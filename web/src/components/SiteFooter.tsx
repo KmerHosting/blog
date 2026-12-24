@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
+import { at } from '@/lib/site';
 import {
   Accordion,
   AccordionItem,
@@ -58,7 +59,7 @@ const resources: FooterLink[] = [
   { label: 'Pricing', href: site('/pricing') },
   { label: 'Compare hosting', href: site('/compare') },
   { label: 'Forum', href: 'https://forum.kmerhosting.com', external: true },
-  { label: 'Blog', href: 'https://blog.kmerhosting.com' },
+  { label: 'Blog', href: 'https://kmerhosting.com/blog' },
 ];
 const help: FooterLink[] = [
   { label: 'FAQ', href: site('/faq') },
@@ -203,7 +204,7 @@ export default function SiteFooter() {
           <Grid>
             <Column sm={4} md={8} lg={4} className="site-footer__brand-column">
               <CarbonLink className="site-footer__brand-link" href="https://kmerhosting.com" aria-label="KmerHosting home">
-                <img className="site-footer__brand-image" src="/brand/logo-white-transparent.png" alt="" loading="lazy" decoding="async" width="36" height="36" />
+                <img className="site-footer__brand-image" src={at('/brand/logo-white-transparent.png')} alt="" loading="lazy" decoding="async" width="36" height="36" />
               </CarbonLink>
               <NewsletterSignup />
               <div className="site-footer__brand-meta">
