@@ -3,11 +3,9 @@
    selector starts with a .kh-article or .kh-blog-page class: nothing here reaches other pages. */
 
 /* ---- Text ---- */
-:is(.kh-article-body :is(p, li, h2, h3, h4, blockquote)) { font-family: var(--font-serif) !important; }
 .kh-article-body :is(.kh-article-code, table) * { letter-spacing: normal; }
-/* The first letter opens the article, as in print. */
-.kh-article .kh-article-body > p:first-child::first-letter { float: left; margin: 0.13em 0.07em 0 0; font-size: 5.9em; font-weight: 500; line-height: 0.72; }
-.kh-article-body { color: var(--cds-text-primary); font-size: 1.1875rem; line-height: 1.65; word-spacing: 0.03em; overflow-wrap: break-word; }
+/* The font has no italic file: the browser slants the letters of <em>. */
+.kh-article-body { color: var(--cds-text-primary); font-size: 1.0625rem; font-synthesis: style; line-height: 1.7; overflow-wrap: break-word; }
 .kh-article-body > :first-child { margin-block-start: 0; }
 .kh-article-body > :last-child { margin-block-end: 0; }
 
@@ -15,9 +13,9 @@
 .kh-article .kh-article-body p { margin: 0 0 1.25rem; white-space: pre-line; }
 
 .kh-article .kh-article-body :is(h2, h3, h4, h5, h6) { margin: 2rem 0 0.75rem; font-weight: 600; line-height: 1.35; scroll-margin-block-start: 6rem; }
-.kh-article .kh-article-body h2 { margin-block-start: 3.25rem; font-size: clamp(1.75rem, 3.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; text-wrap: balance; }
-.kh-article .kh-article-body h3 { font-size: 1.4375rem; }
-.kh-article .kh-article-body h4 { font-size: 1rem; }
+.kh-article .kh-article-body h2 { margin-block-start: 3rem; font-size: clamp(1.5rem, 2.4vw, 1.875rem); letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; }
+.kh-article .kh-article-body h3 { font-size: 1.25rem; letter-spacing: -0.005em; }
+.kh-article .kh-article-body h4 { font-size: 1.0625rem; }
 .kh-article .kh-article-body :is(h5, h6) { font-size: 0.875rem; }
 .kh-article .kh-article-body h6 { color: var(--cds-text-secondary); }
 .kh-article .kh-article-body :is(h2, h3, h4, h5, h6):first-child { margin-block-start: 0; }
@@ -46,7 +44,7 @@
 }
 .kh-article .kh-article-body .cds--link:hover { color: var(--cds-link-primary-hover); }
 
-.kh-article .kh-article-body blockquote { margin: 2.75rem 0; padding: 0; border: 0; color: var(--cds-text-primary); font-size: clamp(1.625rem, 3.4vw, 2.25rem); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.kh-article .kh-article-body blockquote { margin: 2.75rem 0; padding: 0; border: 0; color: var(--cds-text-primary); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; text-wrap: pretty; }
 .kh-article .kh-article-body blockquote::before { display: block; inline-size: 3rem; block-size: 3px; margin-block-end: 1.25rem; background: var(--cds-interactive); content: ""; }
 .kh-article .kh-article-body blockquote p { margin: 0; }
 
@@ -199,9 +197,13 @@
 .kh-blog-page-support__row strong { font-size: 0.875rem; font-weight: 400; line-height: 1.29; }
 .kh-blog-page-support__row small { color: var(--cds-text-secondary); font-size: 0.75rem; line-height: 1.33; }
 
+@media (min-width: 42rem) {
+  .kh-article-body { font-size: max(1.125rem, 17px); }
+}
+
 @media (min-width: 66rem) {
-  /* Pictures are wider than the text. */
-  .kh-article-body__figure { inline-size: 60rem; margin-inline: calc(50% - 30rem); }
+  /* The outline is beside the text there: see .np-aside. */
+  .np-article--aside .kh-article-toc { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
