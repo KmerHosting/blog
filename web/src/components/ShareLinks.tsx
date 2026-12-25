@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
-import { Checkmark, Email, Link as LinkIcon, LogoFacebook, LogoLinkedin, LogoX } from '@carbon/icons-react';
+import { useId, useRef, useState, type ReactNode } from 'react';
+import { Checkmark, Email, Link as LinkIcon, LogoFacebook, LogoLinkedin, LogoX, Share } from '@carbon/icons-react';
 
 // Carbon has no logo for these three (paths: Simple Icons, CC0).
 const Logo = ({ path }: { path: string }) => <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>;
@@ -22,10 +22,13 @@ function links(title: string, url: string): { name: string; href: string; icon: 
   ];
 }
 
-/** Plain links to the share page of each network, and a button that copies the address. No outside script. */
+/** One icon. A click opens plain links to each network and a button that copies the address. No outside script. */
 export default function ShareLinks({ title, url, end = false }: { title: string; url: string; end?: boolean }) {
   const [state, setState] = useState<'idle' | 'copied' | 'refused'>('idle');
+  const [open, setOpen] = useState(false);
   const timer = useRef<number>(undefined);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const id = useId();
 
   async function copy() {
     window.clearTimeout(timer.current);
@@ -38,21 +41,34 @@ export default function ShareLinks({ title, url, end = false }: { title: string;
     }
   }
 
+  const copyLabel = state === 'copied' ? 'Link copied' : 'Copy link';
   return (
-    <div className={end ? 'np-share np-share--end' : 'np-share'} role="group" aria-label="Share this article">
-      <span className="np-share__label">{end ? 'Share this article' : 'Share'}</span>
-      {links(title, url).map(({ name, href, icon }) => (
-        <a key={name} className="np-share__item" href={href} target="_blank" rel="noopener noreferrer" title={`Share on ${name}`} aria-label={`Share on ${name}`}>{icon}</a>
-      ))}
-      <a className="np-share__item" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`} title="Share by email" aria-label="Share by email"><Email size={20} /></a>
-      <button type="button" className="np-share__item np-share__copy" onClick={copy} title="Copy the address of this article">
-        {state === 'copied' ? <Checkmark size={20} /> : <LinkIcon size={20} />}
-        {state === 'copied' ? 'Link copied' : 'Copy link'}
+    <div
+      className={end ? 'np-share np-share--end' : 'np-share'}
+      role="group"
+      aria-label="Share this article"
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !open) return;
+        setOpen(false);
+        toggle.current?.focus();
+      }}
+    >
+      <button ref={toggle} type="button" className="np-share__item np-share__toggle" aria-expanded={open} aria-controls={id} title="Share" aria-label="Share" onClick={() => setOpen(!open)}>
+        <Share size={20} />
       </button>
+      <div id={id} className="np-share__links" hidden={!open}>
+        {links(title, url).map(({ name, href, icon }) => (
+          <a key={name} className="np-share__item" href={href} target="_blank" rel="noopener noreferrer" title={`Share on ${name}`} aria-label={`Share on ${name}`}>{icon}</a>
+        ))}
+        <a className="np-share__item" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`} title="Share by email" aria-label="Share by email"><Email size={20} /></a>
+        <button type="button" className="np-share__item" onClick={copy} title={copyLabel} aria-label={copyLabel}>
+          {state === 'copied' ? <Checkmark size={20} /> : <LinkIcon size={20} />}
+        </button>
+      </div>
       <span className="sr-only" role="status">
         {state === 'copied' ? 'Link copied' : state === 'refused' ? 'Your browser did not allow the copy. The address is selected: copy it from the field.' : ''}
       </span>
-      {state === 'refused' ? (
+      {open && state === 'refused' ? (
         <input className="np-share__address" readOnly value={url} aria-label="Address of this article" autoFocus onFocus={(event) => event.target.select()} />
       ) : null}
     </div>

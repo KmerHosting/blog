@@ -90,12 +90,15 @@ html.kh-nav-hidden .np-header:not(:focus-within) { transform: translateY(calc(-1
 .np-service a { color: var(--cds-link-primary); }
 .np-share { display: flex; flex-wrap: wrap; align-items: center; }
 .np-share--end { margin-block-start: 2.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--cds-border-subtle-01); }
-.np-share__label { margin-inline-end: 0.5rem; color: var(--cds-text-secondary); font-size: 0.875rem; }
+.np-share__links { display: flex; flex-wrap: wrap; align-items: center; }
+.np-share__links[hidden] { display: none; }
+.np-share__toggle[aria-expanded='true'] { background: var(--cds-layer-01); }
 .np-share__item { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-inline-size: 40px; block-size: 40px; padding: 0; border: 0; border-radius: var(--kh-radius, 0.75rem); background: transparent; color: var(--cds-text-primary); font-size: 0.875rem; cursor: pointer; }
 .np-share__item svg { flex: none; fill: currentColor; }
 .np-share__item:hover { background: var(--cds-layer-hover-01); }
-.np-share__copy { justify-content: flex-start; min-inline-size: 8rem; padding-inline: 0.75rem; }
-@media (max-width: 31rem) { .np-share__copy { margin-inline-start: -0.75rem; } }
+/* Under the title, the icon stays where it is: the buttons open beside it, or on their own row on phones. */
+@media (min-width: 42rem) { .np-byline .np-share { flex-direction: row-reverse; } }
+@media (max-width: 41.99rem) { .np-byline .np-share { display: contents; } .np-byline .np-share__links { flex: 1 1 100%; margin-inline-start: -0.625rem; } }
 .np-share__address { flex: 1 1 100%; min-inline-size: 0; block-size: 40px; margin-block-start: 0.5rem; padding-inline: 0.75rem; border: 1px solid var(--cds-border-strong-01); border-radius: var(--kh-radius, 0.75rem); background: var(--cds-field-01); color: var(--cds-text-primary); font-size: 0.875rem; }
 .np-aside, .np-wide-only { display: none; }
 .page-main .np-aside h2 { margin: 0 0 0.5rem; padding-inline: 0.625rem; font-size: 1rem; font-weight: 600; line-height: 1.4; }
