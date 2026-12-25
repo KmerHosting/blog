@@ -9,7 +9,8 @@ import { getAbout, getArticle, getArticles, getPageTexts, sectionOf, type MediaF
 const SIZE = { width: 1200, height: 630 };
 const STRAPI_URL = process.env.STRAPI_INTERNAL_URL ?? 'http://127.0.0.1:1337';
 const root = process.cwd();
-const font = (weight: 400 | 500) => readFile(path.join(root, `src/styles/fonts/newsreader-latin-${weight}-normal.woff`));
+// Fixed weights made from google-sans-flex-latin-wght-normal.woff2: the renderer reads neither woff2 nor variable fonts.
+const font = (weight: 500 | 600) => readFile(path.join(root, `src/styles/fonts/google-sans-flex-latin-${weight}-normal.woff`));
 
 async function page(name: string): Promise<{ title: string; cover?: MediaFile | null } | null> {
   const section = { news: 'News', guides: 'Guides', stories: 'Stories' }[name];
@@ -46,11 +47,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ nam
   const long = content.title.length;
   const text = new ImageResponse(
     (
-      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '56px 64px', color: '#fff', fontFamily: 'Newsreader' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '56px 64px', color: '#fff', fontFamily: 'Google Sans Flex', fontWeight: 500 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`data:image/png;base64,${logo.toString('base64')}`} alt="" height={56} style={{ alignSelf: 'flex-start' }} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: long > 55 ? 72 : long > 32 ? 84 : 100, fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.04, textWrap: 'balance' }}>{content.title}</div>
+          <div style={{ display: 'flex', fontSize: long > 55 ? 60 : long > 32 ? 72 : 88, fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.12, textWrap: 'balance' }}>{content.title}</div>
           <div style={{ display: 'flex', marginTop: 28, fontSize: 32, color: 'rgba(255,255,255,0.86)' }}>kmerhosting.com/blog</div>
         </div>
       </div>
@@ -58,8 +59,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ nam
     {
       ...SIZE,
       fonts: [
-        { name: 'Newsreader', data: await font(500), weight: 500 },
-        { name: 'Newsreader', data: await font(400), weight: 400 },
+        { name: 'Google Sans Flex', data: await font(500), weight: 500 },
+        { name: 'Google Sans Flex', data: await font(600), weight: 600 },
       ],
     },
   );

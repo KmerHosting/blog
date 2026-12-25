@@ -57,7 +57,7 @@ function Picture({ image }: { image: ArticleImage }) {
   if (!mediaUrl(image.url)) return null;
   return (
     <figure className="kh-article-body__figure">
-      <Photo image={image} sizes="(min-width: 66rem) 60rem, 100vw" />
+      <Photo image={image} sizes="(min-width: 84rem) 56rem, (min-width: 66rem) calc(100vw - 26rem), 100vw" />
       {image.caption ? <figcaption>{image.caption}</figcaption> : null}
     </figure>
   );

@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import { articleHeadings } from '@/components/ArticleBlocks';
 import ArticleBody from '@/components/ArticleBody';
 import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
-import ArticleTocCompact from '@/components/ArticleToc';
+import ArticleTocCompact, { ArticleOutline } from '@/components/ArticleToc';
 import Photo from '@/components/Photo';
+import ShareLinks from '@/components/ShareLinks';
 import { mediaUrl } from '@/lib/media';
 import { shareImage, shareMetadata } from '@/lib/share';
 import { SITE } from '@/lib/site';
@@ -57,9 +58,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const others = all.filter((item) => item.slug !== article.slug);
   // Same subject first, then the same section, then the newest.
   const score = (item: Article) => (item.category === article.category ? 2 : 0) + (sectionOf(item) === sectionOf(article) ? 1 : 0);
-  const related = [...others].sort((a, b) => score(b) - score(a)).slice(0, 3);
+  const related = [...others].sort((a, b) => score(b) - score(a));
+  // Computers: four beside the text, the next three under it. Smaller screens: the first three under it.
+  const beside = related.slice(0, 4);
+  const next = related.slice(4, 7);
   const content = Array.isArray(article.content) ? article.content : [];
   const headings = [...articleHeadings(content).values()].filter((heading) => heading.level === 2);
+  const outline = headings.length >= 2 ? headings : [];
+  const hasAside = outline.length > 0 || beside.length > 0;
   const url = `${SITE}/articles/${article.slug}`;
   const section = sectionOf(article);
 
@@ -102,24 +108,42 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
       {article.coverCredit ? <p className="np-credit">{article.coverCredit}</p> : null}
-      <div className="np-read">
-        <div className="np-byline">
-          <p>By {article.author}</p>
-          <ArticleDate article={article} />
+      <div className={hasAside ? 'np-article--aside' : undefined}>
+        <div className="np-read">
+          <div className="np-byline">
+            <div>
+              <p>By {article.author}</p>
+              <ArticleDate article={article} />
+            </div>
+            <ShareLinks title={article.title} url={url} />
+          </div>
+          {outline.length ? <ArticleTocCompact headings={outline} /> : null}
+          <ArticleBody blocks={content} />
+          {service ? (
+            <p className="np-service">
+              On KmerHosting: <a href={`https://kmerhosting.com${service.href}`}>{service.name}</a>
+            </p>
+          ) : null}
+          <ShareLinks title={article.title} url={url} end />
         </div>
-        {headings.length >= 3 ? <ArticleTocCompact headings={headings} /> : null}
-        <ArticleBody blocks={content} />
-        {service ? (
-          <p className="np-service">
-            On KmerHosting: <a href={`https://kmerhosting.com${service.href}`}>{service.name}</a>
-          </p>
+        {hasAside ? (
+          <aside className="np-aside" aria-label="Beside the article">
+            {outline.length ? <ArticleOutline headings={outline} /> : null}
+            {beside.length ? (
+              <section aria-labelledby="more-heading">
+                <h2 id="more-heading">More articles</h2>
+                <ul>{beside.map((item) => <li key={item.slug}><ArticleCard article={item} shape="small" /></li>)}</ul>
+              </section>
+            ) : null}
+          </aside>
         ) : null}
       </div>
       {related.length ? (
-        <section className="np-page np-strip" aria-labelledby="related-heading">
+        <section className={next.length ? 'np-page np-strip' : 'np-page np-strip np-narrow-only'} aria-labelledby="related-heading">
           <div className="np-strip__head"><h2 id="related-heading">Keep reading</h2></div>
           <ul className="np-grid">
-            {related.map((item) => <li key={item.slug}><ArticleCard article={item} /></li>)}
+            {beside.slice(0, 3).map((item) => <li key={item.slug} className="np-narrow-only"><ArticleCard article={item} /></li>)}
+            {next.map((item) => <li key={item.slug} className="np-wide-only"><ArticleCard article={item} /></li>)}
           </ul>
         </section>
       ) : null}
