@@ -14,6 +14,7 @@
   "dependencies": {
     "@carbon/icons-react": "^11.92.0",
     "@carbon/react": "^1.120.0",
+    "flag-icons": "^7.8.0",
     "next": "16.4.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",

@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from 'next';
 import '@carbon/styles/css/styles.css';
+import 'flag-icons/css/flag-icons.min.css';
 import '@/styles/fonts.css';
 import '@/styles/kmerhosting.css';
 import '@/styles/globals.css';
 import { CarbonExperienceProvider, CarbonRouteMotion } from '@/components/CarbonExperience';
 import { I18nProvider } from '@/components/I18n';
 import SiteFooter from '@/components/SiteFooter';
+import LanguageSuggestion from '@/components/LanguageSuggestion';
 import SiteHeader from '@/components/SiteHeader';
 import { isRtl, type Locale } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { at, blogUrl } from '@/lib/site';
+import { getLiveLocales } from '@/lib/strapi';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -42,7 +45,9 @@ export function shellMetadata(locale: Locale): Metadata {
 const themeScript = `try{var t=localStorage.getItem('kmerhosting-website-theme');if(t==='white'||t==='g10')document.documentElement.dataset.carbonTheme='white'}catch(e){}`;
 
 /** The page around every view, in one language: <html lang dir>, header, footer. */
-export default function BlogShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+export default async function BlogShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  // Languages in which the blog is online: the language menu and the language card offer only these.
+  const live = await getLiveLocales();
   return (
     <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} data-carbon-theme="g100" data-density="compact" data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- this is the root layout's <head>, shared by both language layouts */}
@@ -54,11 +59,12 @@ export default function BlogShell({ locale, children }: { locale: Locale; childr
       <body>
         <I18nProvider locale={locale} t={messages(locale)}>
           <CarbonExperienceProvider>
-            <SiteHeader />
+            <SiteHeader languages={live} />
             <main id="main-content" className="page-main site-main">
               <CarbonRouteMotion>{children}</CarbonRouteMotion>
             </main>
             <SiteFooter locale={locale} />
+            <LanguageSuggestion languages={live} />
           </CarbonExperienceProvider>
         </I18nProvider>
       </body>

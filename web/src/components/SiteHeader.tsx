@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCarbonTheme } from '@/components/CarbonExperience';
 import { useI18n } from '@/components/I18n';
+import type { Locale } from '@/lib/i18n';
 import { at, blogPath, mainSite } from '@/lib/site';
 
 const LINKS = [
@@ -17,7 +18,8 @@ const LINKS = [
 ] as const;
 
 /** The blog has its own short header: its name, its four pages, the theme and a way back to the main site. */
-export default function SiteHeader() {
+export default function SiteHeader({ languages }: { languages: Locale[] }) {
+  void languages;
   const pathname = usePathname();
   const { theme, toggleTheme } = useCarbonTheme();
   const { locale, t } = useI18n();
