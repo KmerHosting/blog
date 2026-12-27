@@ -33,7 +33,8 @@ What changes in production when this version of the blog is deployed, in order, 
 
    `nginx -t`, reload, then `curl -I https://kmerhosting.com/fr/blog` answers 307 to `/blog` until
    a French article is published.
-5. **Main site** (`KmerHosting/website`): deploy the version that no longer redirects
+5. **Draft preview (optional)**: set `CLIENT_URL=https://kmerhosting.com` and `PREVIEW_SECRET` on the CMS service and the same `PREVIEW_SECRET` on the web service, then restart both (docs/ADMIN.md). Without them the admin simply has no preview button.
+6. **Main site** (`KmerHosting/website`): deploy the version that no longer redirects
    `/<language>/blog` to `/blog`. With step 4 in place it no longer receives those addresses.
 
 ## Going back
