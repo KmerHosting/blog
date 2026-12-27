@@ -191,8 +191,6 @@ export default function SiteHeader({ languages }: { languages: Locale[] }) {
       <HeaderName as={Link} prefetch={false} href={blogPath(locale)} prefix="" aria-label={t.firstPage} className="np-brand">
         <img className="np-brand__logo kh-dark-only" src={at('/brand/logo-white-transparent.png')} alt="" width="32" height="32" />
         <img className="np-brand__logo kh-light-only" src={at('/brand/logo-blue-transparent.png')} alt="" width="32" height="32" />
-        <span className="np-brand__name">KmerHosting</span>
-        <span className="np-brand__blog">Blog</span>
       </HeaderName>
       <HeaderNavigation aria-label={t.blogNav}>{links()}</HeaderNavigation>
       <HeaderGlobalBar>

@@ -16,7 +16,7 @@ What changes in production when this version of the blog is deployed, in order, 
 
 ## Order
 
-1. **Back up the CMS database** (the SQLite file named by `DATABASE_FILENAME` in the CMS service).
+1. **Back up the CMS database**: on host84 it is `/opt/blog.kmerhosting.com/cms/var/lib/kmerhosting-blog/data.db` (`DATABASE_FILENAME=var/lib/kmerhosting-blog/data.db`, relative to `cms/`). Use `sqlite3 <db> ".backup '<file>'"` to a new file name, then `PRAGMA integrity_check;` on the copy.
 2. **Check the default locale** in Strapi (Settings > Internationalization): it must be
    **English (en)**. The migration puts every existing entry in the default locale.
 3. **Deploy the blog** (merge, release, auto-deploy as usual). Check: `/blog`, an article,
