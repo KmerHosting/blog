@@ -114,13 +114,9 @@
 .kh-article-toc__list a { display: block; padding: 0.5rem 0.75rem; border-radius: var(--kh-radius-sm, 0.5rem); color: var(--cds-text-secondary); font-size: 0.9375rem; line-height: 1.4; text-decoration: none; }
 .kh-article-toc__list a:hover { background: var(--cds-layer-hover-01); color: var(--cds-text-primary); }
 
-/* ---- Loading ---- */
+/* ---- Loading: see the end of newspaper.css ---- */
 .kh-blog-page { max-inline-size: 84rem; margin-inline: auto; padding: 3rem var(--kh-page-gutter) 4rem; }
 .kh-blog-page .cds--btn { align-items: center; border-radius: var(--kh-radius, 0.75rem); }
-.kh-blog-page--loading { min-block-size: 40rem; }
-.kh-blog-page--loading .kh-blog-page__loading-breadcrumb { margin-block-end: 1.5rem; }
-.kh-blog-page__loading-text { max-inline-size: 44rem; margin-block-start: 2.5rem; }
-.kh-blog-page__loading-text .cds--skeleton__heading { margin-block-start: 2rem; }
 
 /* ---- 404 and error screens (status-screens.css of the main site) ---- */
 .kh-blog-page-status {
