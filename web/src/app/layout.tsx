@@ -40,6 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-carbon-theme="g100" data-density="compact" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Visit statistics, served by the main website at the root of kmerhosting.com (not under /blog). */}
+        {process.env.NODE_ENV === 'production' && <script src="/visits.js" defer />}
       </head>
       <body>
         <CarbonExperienceProvider>
