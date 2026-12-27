@@ -73,5 +73,7 @@
   "copied": "Gekopieerd",
   "codeExample": "{label}-voorbeeld",
   "language": "Taal",
-  "open": "Openen"
+  "open": "Openen",
+  "openMenu": "Menu openen",
+  "closeMenu": "Menu sluiten"
 }

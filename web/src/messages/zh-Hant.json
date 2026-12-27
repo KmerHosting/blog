@@ -73,5 +73,7 @@
   "copied": "已複製",
   "codeExample": "{label} 範例",
   "language": "語言",
-  "open": "開啟"
+  "open": "開啟",
+  "openMenu": "開啟選單",
+  "closeMenu": "關閉選單"
 }

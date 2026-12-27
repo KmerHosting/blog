@@ -73,5 +73,7 @@
   "copied": "Đã sao chép",
   "codeExample": "Ví dụ {label}",
   "language": "Ngôn ngữ",
-  "open": "Mở"
+  "open": "Mở",
+  "openMenu": "Mở menu",
+  "closeMenu": "Đóng menu"
 }

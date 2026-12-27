@@ -73,5 +73,7 @@
   "copied": "کاپی ہو گیا",
   "codeExample": "{label} کی مثال",
   "language": "زبان",
-  "open": "کھولیں"
+  "open": "کھولیں",
+  "openMenu": "مینو کھولیں",
+  "closeMenu": "مینو بند کریں"
 }

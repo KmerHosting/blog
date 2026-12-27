@@ -73,5 +73,7 @@
   "copied": "Disalin",
   "codeExample": "Contoh {label}",
   "language": "Bahasa",
-  "open": "Buka"
+  "open": "Buka",
+  "openMenu": "Buka menu",
+  "closeMenu": "Tutup menu"
 }

@@ -1,0 +1,110 @@
+/*
+ * Language suggestion card (components/LanguageSuggestion.tsx), the same as kmerhosting.com
+ * (web/src/styles/language-suggestion.scss of the main site), with Carbon's spacing written out:
+ * 02 = 0.25rem, 03 = 0.5rem, 04 = 0.75rem, 05 = 1rem, 09 = 3rem; body-compact-01 type.
+ * Bottom start corner, so it does not cover the header at the top or the chat button at the bottom end.
+ */
+.language-suggestion {
+  position: fixed;
+  z-index: 8000;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 0.75rem;
+  inline-size: min(24rem, calc(100vw - 3rem));
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  padding-inline: 1rem 0.5rem;
+  border-radius: var(--kh-radius-lg, 1rem);
+  background: color-mix(in srgb, var(--cds-layer-01) 88%, transparent);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 18%);
+  -webkit-backdrop-filter: blur(1.25rem) saturate(1.5);
+  backdrop-filter: blur(1.25rem) saturate(1.5);
+}
+
+/*
+ * Attention pulse: border and glow only, text and buttons stay readable. 1 cycle per second,
+ * 5 cycles (WCAG 2.3.1: under 3 flashes per second). Added and removed by the component.
+ */
+@keyframes kh-lang-blink {
+  0%, 100% {
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 18%), 0 0 0 0 transparent;
+    outline-color: transparent;
+  }
+
+  50% {
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 18%), 0 0 0.75rem 0.25rem var(--cds-focus);
+    outline-color: var(--cds-focus);
+  }
+}
+
+.language-suggestion--attention {
+  outline: 2px solid transparent;
+  animation: kh-lang-blink 1s ease-in-out 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-suggestion--attention {
+    animation: none;
+  }
+}
+
+.language-suggestion__intro {
+  grid-column: 1;
+  align-self: center;
+  margin: 0;
+  color: var(--cds-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.28572;
+  letter-spacing: 0.16px;
+}
+
+.language-suggestion__close {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.language-suggestion__list {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-suggestion__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  padding-inline: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: var(--cds-layer-02);
+  color: var(--cds-text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.28572;
+  letter-spacing: 0.16px;
+}
+
+.language-suggestion__option:hover {
+  background: var(--cds-layer-hover-02);
+}
+
+.language-suggestion__option:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 1px;
+}
+
+/* Carbon breakpoint-down(md): below 42rem. */
+@media (max-width: 41.98rem) {
+  .language-suggestion {
+    inset-inline: 0.5rem;
+    inset-block-end: 0.5rem;
+    inline-size: auto;
+  }
+}

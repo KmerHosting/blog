@@ -73,5 +73,7 @@
   "copied": "కాపీ అయింది",
   "codeExample": "{label} ఉదాహరణ",
   "language": "భాష",
-  "open": "తెరువు"
+  "open": "తెరువు",
+  "openMenu": "మెనూ తెరవండి",
+  "closeMenu": "మెనూ మూసివేయండి"
 }

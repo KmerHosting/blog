@@ -38,30 +38,50 @@ const Strip = () => (
   </div>
 );
 
-function Hero({ home = false }: { home?: boolean }) {
+function Hero() {
   return (
-    <div className={home ? 'np-hero np-hero--home' : 'np-hero'}>
+    <div className="np-hero">
       <span className="np-hero__text">
         <span className="np-hero__title"><Lines widths={[92, 58]} /></span>
         <span className="np-hero__excerpt"><Lines widths={[100, 94, 40]} /></span>
-        {home ? <DateLine /> : null}
       </span>
     </div>
   );
 }
 
-const Masthead = ({ home = false }: { home?: boolean }) => (
-  <div className={home ? 'np-masthead np-masthead--home' : 'np-masthead'}>
+const Masthead = () => (
+  <div className="np-masthead">
     <h1><Lines widths={[100]} /></h1>
-    <p><Lines widths={home ? [100, 80] : [90]} /></p>
+    <p><Lines widths={[90]} /></p>
+  </div>
+);
+
+/** The top of the home page: title, introduction and section links beside the featured article. */
+const Intro = () => (
+  <div className="np-intro">
+    <div className="np-intro__inner">
+      <div className="np-intro__text">
+        <span className="np-intro__eyebrow"><Lines widths={[100]} /></span>
+        <span className="np-intro__title"><Lines widths={[100, 72]} /></span>
+        <span className="np-intro__lede"><Lines widths={[100, 82]} /></span>
+        <span className="np-intro__sections"><Lines widths={[100]} /></span>
+      </div>
+      <div className="np-feature">
+        <span className="np-feature__photo cds--skeleton__placeholder" />
+        <span className="np-feature__text">
+          <DateLine />
+          <span className="np-feature__title"><Lines widths={[95, 60]} /></span>
+          <span className="np-feature__excerpt"><Lines widths={[100, 88]} /></span>
+        </span>
+      </div>
+    </div>
   </div>
 );
 
 function HomeShape() {
   return (
     <>
-      <Masthead home />
-      <Hero home />
+      <Intro />
       <div className="np-page">
         <div className="np-latest">
           <Card />

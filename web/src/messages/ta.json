@@ -73,5 +73,7 @@
   "copied": "நகலெடுக்கப்பட்டது",
   "codeExample": "{label} எடுத்துக்காட்டு",
   "language": "மொழி",
-  "open": "திற"
+  "open": "திற",
+  "openMenu": "மெனுவைத் திற",
+  "closeMenu": "மெனுவை மூடு"
 }

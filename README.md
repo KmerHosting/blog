@@ -20,7 +20,7 @@ The VPS uses:
 - blog.kmerhosting.com-web.service on 127.0.0.1:3000
 - Nginx: kmerhosting.com/blog goes to the web service. blog.kmerhosting.com keeps the CMS and redirects every other address to kmerhosting.com/blog
 
-Create the first Strapi administrator at https://blog.kmerhosting.com/admin/.
+Create the first Strapi administrator at https://blog.kmerhosting.com/admin/. How the admin is set up (branding, editing layout, draft preview and its `CLIENT_URL` / `PREVIEW_SECRET` variables): [docs/ADMIN.md](docs/ADMIN.md).
 
 ## Content
 

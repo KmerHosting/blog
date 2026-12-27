@@ -62,8 +62,9 @@ translation stays as it is until someone publishes the new draft.
 
 ## Review and publication (owner)
 
-- **Articles**: Content Manager > Article, pick the language at the top, open the article, read it,
-  then **Publish**. Publishing marks the translation as reviewed.
+- **Articles**: Content Manager > Articles, pick the language at the top, open the article, read it
+  (**Open preview** shows it on the blog before it is online), then **Publish**. Publishing marks
+  the translation as reviewed. The admin itself is described in [ADMIN.md](ADMIN.md).
 - **Page texts / About page**: pick the language, read, set **Translation status** to `reviewed`
   and save. These two pages have no draft: they are used as soon as they are marked reviewed.
 - An outdated translation keeps showing its published version until a new draft is published.

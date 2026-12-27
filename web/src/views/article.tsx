@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { draftMode } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { articleHeadings } from '@/components/ArticleBlocks';
 import ArticleBody from '@/components/ArticleBody';
 import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
 import ArticleTocCompact, { ArticleOutline } from '@/components/ArticleToc';
 import Photo from '@/components/Photo';
+import PreviewBanner from '@/components/PreviewBanner';
 import ShareLinks from '@/components/ShareLinks';
 import { NATIVE_NAMES, type Locale } from '@/lib/i18n';
 import { mediaUrl } from '@/lib/media';
@@ -51,7 +53,7 @@ export async function articleMetadata(locale: Locale, slug: string): Promise<Met
 }
 
 export default async function ArticleView({ locale, slug }: { locale: Locale; slug: string }) {
-  const [article, all] = await Promise.all([getArticle(locale, slug), getListing(locale)]);
+  const [article, all, preview] = await Promise.all([getArticle(locale, slug), getListing(locale), draftMode()]);
   if (!article) notFound();
   const t = messages(locale);
 
@@ -161,6 +163,7 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
         </section>
       ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      {preview.isEnabled ? <PreviewBanner /> : null}
     </article>
   );
 }

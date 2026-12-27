@@ -4,11 +4,18 @@ import { ChevronRight } from '@carbon/icons-react';
 import ArticleCard, { ArticleDate, articlePath } from '@/components/ArticleCard';
 import Photo from '@/components/Photo';
 import type { Locale } from '@/lib/i18n';
+import { mediaUrl } from '@/lib/media';
 import { format, messages } from '@/lib/messages';
 import { pageAlternates } from '@/lib/seo';
 import { shareMetadata } from '@/lib/share';
 import { blogPath } from '@/lib/site';
 import { getListing, getPageTexts, localeOf, sectionOf, type Article, type Section } from '@/lib/strapi';
+
+const SECTIONS = [
+  { href: '/news', title: 'newsTitle' },
+  { href: '/guides', title: 'guidesTitle' },
+  { href: '/stories', title: 'storiesTitle' },
+] as const;
 
 export async function homeMetadata(locale: Locale): Promise<Metadata> {
   const { homeTitle, homeIntro } = await getPageTexts(locale);
@@ -20,15 +27,21 @@ export async function homeMetadata(locale: Locale): Promise<Metadata> {
   };
 }
 
-function Lead({ article, locale }: { article: Article; locale: Locale }) {
-  const other = localeOf(article) !== locale;
+/** The featured article, beside the title of the blog: a photo in a rounded frame, natural colours. */
+function Featured({ article, locale }: { article: Article; locale: Locale }) {
+  const own = localeOf(article);
+  const other = own !== locale;
+  const photo = Boolean(mediaUrl(article.cover?.url));
   return (
-    <Link prefetch={false} href={articlePath(article)} className={article.cover?.url ? 'np-hero np-hero--home' : 'np-hero np-hero--home np-hero--plain'}>
-      <Photo image={article.cover} sizes="100vw" priority decorative />
-      <span className="np-hero__text" lang={other ? localeOf(article) : undefined} dir={other ? 'ltr' : undefined}>
-        <h2 className="np-hero__title">{article.title}</h2>
-        <span className="np-hero__excerpt">{article.excerpt}</span>
+    <Link prefetch={false} href={articlePath(article)} className={photo ? 'np-feature' : 'np-feature np-feature--plain'} hrefLang={other ? own : undefined}>
+      {photo ? <span className="np-feature__photo"><Photo image={article.cover} sizes="(min-width: 84rem) 46rem, (min-width: 56rem) 56vw, 100vw" priority decorative /></span> : null}
+      <span className="np-feature__text" lang={other ? own : undefined} dir={other ? 'ltr' : undefined}>
         <ArticleDate article={article} locale={locale} />
+        <h2 className="np-feature__title">
+          {other ? <abbr className="np-lang" title={messages(locale).inEnglish} lang={locale}>{own.toUpperCase()}</abbr> : null}
+          {article.title}
+        </h2>
+        <span className="np-feature__excerpt">{article.excerpt}</span>
       </span>
     </Link>
   );
@@ -64,11 +77,23 @@ export default async function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <header className="np-masthead np-masthead--home">
-        <h1>{texts.homeTitle}</h1>
-        <p>{texts.homeIntro}</p>
-      </header>
-      {lead ? <Lead article={lead} locale={locale} /> : <p className="np-empty np-page">{t.noArticles}</p>}
+      <section className="np-intro" aria-labelledby="home-title">
+        <div className="np-intro__inner">
+          <div className="np-intro__text">
+            <p className="np-intro__eyebrow">{t.siteTitle}</p>
+            <h1 id="home-title" className="np-intro__title">{texts.homeTitle}</h1>
+            <p className="np-intro__lede">{texts.homeIntro}</p>
+            <nav aria-label={t.sections}>
+              <ul className="np-intro__sections">
+                {SECTIONS.map(({ href, title }) => (
+                  <li key={href}><Link prefetch={false} href={blogPath(locale, href)}>{texts[title]}<ChevronRight size={16} aria-hidden="true" /></Link></li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          {lead ? <Featured article={lead} locale={locale} /> : <p className="np-empty">{t.noArticles}</p>}
+        </div>
+      </section>
       <div className="np-page">
         {latest.length ? (
           <section className="np-latest" aria-label={t.latest}>

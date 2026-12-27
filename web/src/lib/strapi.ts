@@ -1,3 +1,4 @@
+import { draftMode } from 'next/headers';
 import { isLocale, SOURCE, type Locale } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 
@@ -67,14 +68,31 @@ export async function getArticles(locale: Locale = SOURCE) {
   return payload.data ?? [];
 }
 
+type ArticlePayload = { data: Article & { versions?: { locale: string; slug: string; updatedAt?: string }[] } };
+
+/**
+ * An article as it stands in the CMS, draft included, for the admin's Preview (draft mode). Asked
+ * with the secret shared with the CMS, never cached. Null when it does not exist.
+ */
+export async function getPreviewArticle(by: { documentId: string } | { slug: string }, locale: Locale, status: 'draft' | 'published' = 'draft') {
+  const secret = process.env.PREVIEW_SECRET;
+  if (!secret) return null;
+  const params = new URLSearchParams({ ...by, locale, status });
+  const res = await fetch(`${STRAPI_URL}/api/preview-article?${params}`, { cache: 'no-store', headers: { Accept: 'application/json', 'x-preview-secret': secret } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error('Strapi request failed: ' + res.status);
+  return ((await res.json()) as ArticlePayload).data ?? null;
+}
+
+/** One published article and its published languages. In draft mode (admin preview), its draft. */
 export async function getArticle(locale: Locale, slug: string): Promise<ArticleWithVersions | null> {
   try {
-    const payload = await getJson<{ data: Article & { versions?: { locale: string; slug: string; updatedAt?: string }[] } }>(
-      '/api/public-articles/' + encodeURIComponent(slug) + query(locale),
-    );
-    if (!payload.data) return null;
-    const versions = (payload.data.versions ?? []).flatMap((version) => (isLocale(version.locale) ? [{ ...version, locale: version.locale }] : []));
-    return { ...payload.data, versions };
+    const data = (await draftMode()).isEnabled
+      ? await getPreviewArticle({ slug }, locale)
+      : (await getJson<ArticlePayload>('/api/public-articles/' + encodeURIComponent(slug) + query(locale))).data;
+    if (!data) return null;
+    const versions = (data.versions ?? []).flatMap((version) => (isLocale(version.locale) ? [{ ...version, locale: version.locale }] : []));
+    return { ...data, versions };
   } catch (error) {
     // Only a missing article is "not found"; an outage shows the error page.
     if (error instanceof Error && error.message.endsWith(': 404')) return null;

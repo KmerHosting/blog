@@ -73,5 +73,7 @@
   "copied": "تم النسخ",
   "codeExample": "مثال {label}",
   "language": "اللغة",
-  "open": "فتح"
+  "open": "فتح",
+  "openMenu": "فتح القائمة",
+  "closeMenu": "إغلاق القائمة"
 }

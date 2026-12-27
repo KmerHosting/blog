@@ -73,5 +73,7 @@
   "copied": "Copié",
   "codeExample": "Exemple en {label}",
   "language": "Langue",
-  "open": "Ouvrir"
+  "open": "Ouvrir",
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu"
 }

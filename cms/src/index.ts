@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { configureContentManager } from './content-manager-layout';
 import { LOCALES, SOURCE_LOCALE } from './locales';
 
 const ARTICLE = 'api::article.article';
@@ -16,11 +17,13 @@ export default {
     });
   },
   // Articles and page texts live in the database only. Nothing is created or published at start;
-  // only the languages of the blog are added when one is missing.
+  // only the languages of the blog are added when one is missing, and the admin's editing layout is
+  // written once (see content-manager-layout.ts).
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     const locales = strapi.plugin('i18n').service('locales');
     for (const { code, name } of LOCALES) {
       if (!(await locales.findByCode(code))) await locales.create({ code, name: `${name} (${code})` });
     }
+    await configureContentManager(strapi);
   },
 };
