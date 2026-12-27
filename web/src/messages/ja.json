@@ -30,7 +30,6 @@
   "moreArticles": "その他の記事",
   "keepReading": "続けて読む",
   "besideArticle": "関連情報",
-  "onKmerhosting": "KmerHosting のサービス：",
   "readIn": "他の言語：",
   "inEnglish": "英語版",
   "home": "ホーム",
@@ -76,5 +75,6 @@
   "open": "開く",
   "openMenu": "メニューを開く",
   "closeMenu": "メニューを閉じる",
-  "soon": "近日公開"
+  "soon": "近日公開",
+  "followUs": "KmerHosting をフォローして最新コンテンツをチェック"
 }

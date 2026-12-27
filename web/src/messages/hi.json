@@ -30,7 +30,6 @@
   "moreArticles": "और लेख",
   "keepReading": "आगे पढ़ें",
   "besideArticle": "लेख से जुड़ी जानकारी",
-  "onKmerhosting": "KmerHosting पर:",
   "readIn": "अन्य भाषाओं में:",
   "inEnglish": "अंग्रेज़ी में",
   "home": "होम",
@@ -76,5 +75,6 @@
   "open": "खोलें",
   "openMenu": "मेनू खोलें",
   "closeMenu": "मेनू बंद करें",
-  "soon": "जल्द आ रहा है"
+  "soon": "जल्द आ रहा है",
+  "followUs": "और सामग्री के लिए KmerHosting को फ़ॉलो करें"
 }

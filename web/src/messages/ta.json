@@ -30,7 +30,6 @@
   "moreArticles": "மேலும் கட்டுரைகள்",
   "keepReading": "தொடர்ந்து படிக்கவும்",
   "besideArticle": "கட்டுரை தொடர்பானவை",
-  "onKmerhosting": "KmerHosting-இல்:",
   "readIn": "பிற மொழிகளில்:",
   "inEnglish": "ஆங்கிலத்தில்",
   "home": "முகப்பு",
@@ -76,5 +75,6 @@
   "open": "திற",
   "openMenu": "மெனுவைத் திற",
   "closeMenu": "மெனுவை மூடு",
-  "soon": "விரைவில்"
+  "soon": "விரைவில்",
+  "followUs": "மேலும் உள்ளடக்கத்திற்கு KmerHosting-ஐப் பின்தொடருங்கள்"
 }

@@ -30,7 +30,6 @@
   "moreArticles": "Więcej artykułów",
   "keepReading": "Czytaj dalej",
   "besideArticle": "Uzupełnienie artykułu",
-  "onKmerhosting": "W KmerHosting:",
   "readIn": "Dostępne również w:",
   "inEnglish": "Po angielsku",
   "home": "Strona główna",
@@ -76,5 +75,6 @@
   "open": "Otwórz",
   "openMenu": "Otwórz menu",
   "closeMenu": "Zamknij menu",
-  "soon": "Wkrótce"
+  "soon": "Wkrótce",
+  "followUs": "Obserwuj KmerHosting, aby nie przegapić nowych treści"
 }

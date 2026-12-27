@@ -30,7 +30,6 @@
   "moreArticles": "Meer artikelen",
   "keepReading": "Verder lezen",
   "besideArticle": "Naast het artikel",
-  "onKmerhosting": "Op KmerHosting:",
   "readIn": "Ook beschikbaar in:",
   "inEnglish": "In het Engels",
   "home": "Home",
@@ -76,5 +75,6 @@
   "open": "Openen",
   "openMenu": "Menu openen",
   "closeMenu": "Menu sluiten",
-  "soon": "Binnenkort"
+  "soon": "Binnenkort",
+  "followUs": "Volg KmerHosting voor meer content"
 }

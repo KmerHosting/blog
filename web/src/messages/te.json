@@ -30,7 +30,6 @@
   "moreArticles": "మరిన్ని వ్యాసాలు",
   "keepReading": "చదవడం కొనసాగించండి",
   "besideArticle": "వ్యాసానికి సంబంధించినవి",
-  "onKmerhosting": "KmerHostingలో:",
   "readIn": "ఇతర భాషల్లో:",
   "inEnglish": "ఆంగ్లంలో",
   "home": "హోమ్",
@@ -76,5 +75,6 @@
   "open": "తెరువు",
   "openMenu": "మెనూ తెరవండి",
   "closeMenu": "మెనూ మూసివేయండి",
-  "soon": "త్వరలో"
+  "soon": "త్వరలో",
+  "followUs": "మరింత కంటెంట్ కోసం KmerHostingను ఫాలో అవ్వండి"
 }

@@ -30,7 +30,6 @@
   "moreArticles": "مقاله‌های بیشتر",
   "keepReading": "ادامه مطالعه",
   "besideArticle": "اطلاعات تکمیلی",
-  "onKmerhosting": "در KmerHosting:",
   "readIn": "به زبان‌های دیگر:",
   "inEnglish": "به انگلیسی",
   "home": "خانه",
@@ -76,5 +75,6 @@
   "open": "باز کردن",
   "openMenu": "باز کردن منو",
   "closeMenu": "بستن منو",
-  "soon": "به‌زودی"
+  "soon": "به‌زودی",
+  "followUs": "برای محتوای بیشتر، KmerHosting را دنبال کنید"
 }

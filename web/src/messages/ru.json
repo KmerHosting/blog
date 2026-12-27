@@ -30,7 +30,6 @@
   "moreArticles": "Другие статьи",
   "keepReading": "Читать дальше",
   "besideArticle": "Дополнительно",
-  "onKmerhosting": "На KmerHosting:",
   "readIn": "Другие языки:",
   "inEnglish": "На английском",
   "home": "Главная",
@@ -76,5 +75,6 @@
   "open": "Открыть",
   "openMenu": "Открыть меню",
   "closeMenu": "Закрыть меню",
-  "soon": "Скоро"
+  "soon": "Скоро",
+  "followUs": "Подписывайтесь на KmerHosting, чтобы не пропустить новое"
 }

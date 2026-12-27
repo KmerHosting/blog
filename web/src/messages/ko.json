@@ -30,7 +30,6 @@
   "moreArticles": "다른 글",
   "keepReading": "이어서 읽기",
   "besideArticle": "관련 정보",
-  "onKmerhosting": "KmerHosting 바로가기:",
   "readIn": "다른 언어:",
   "inEnglish": "영어",
   "home": "홈",
@@ -76,5 +75,6 @@
   "open": "열기",
   "openMenu": "메뉴 열기",
   "closeMenu": "메뉴 닫기",
-  "soon": "곧 제공"
+  "soon": "곧 제공",
+  "followUs": "더 많은 콘텐츠를 보려면 KmerHosting을 팔로우하세요"
 }
