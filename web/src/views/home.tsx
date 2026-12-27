@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ChevronRight } from '@carbon/icons-react';
 import ArticleCard, { ArticleDate, articlePath } from '@/components/ArticleCard';
 import Photo from '@/components/Photo';
+import Showcase from '@/components/Showcase';
 import type { Locale } from '@/lib/i18n';
 import { mediaUrl } from '@/lib/media';
 import { format, messages } from '@/lib/messages';
@@ -80,9 +81,10 @@ export default async function HomeView({ locale }: { locale: Locale }) {
       <section className="np-intro" aria-labelledby="home-title">
         <div className="np-intro__inner">
           <div className="np-intro__text">
-            <p className="np-intro__eyebrow">{t.siteTitle}</p>
-            <h1 id="home-title" className="np-intro__title">{texts.homeTitle}</h1>
-            <p className="np-intro__lede">{texts.homeIntro}</p>
+            {/* The title stays for search engines and screen readers; the screens take its place. */}
+            <h1 id="home-title" className="np-hidden">{texts.homeTitle}</h1>
+            <p className="np-hidden">{texts.homeIntro}</p>
+            <Showcase />
             <nav aria-label={t.sections}>
               <ul className="np-intro__sections">
                 {SECTIONS.map(({ href, title }) => (
