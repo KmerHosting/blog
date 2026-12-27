@@ -6,40 +6,42 @@ import { Button, SkipToContent } from '@carbon/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCarbonTheme } from '@/components/CarbonExperience';
-import { at } from '@/lib/site';
+import { useI18n } from '@/components/I18n';
+import { at, blogPath, mainSite } from '@/lib/site';
 
 const LINKS = [
-  { label: 'News', href: '/news' },
-  { label: 'Guides', href: '/guides' },
-  { label: 'Stories', href: '/stories' },
-  { label: 'About', href: '/about' },
-];
+  { key: 'news', href: '/news' },
+  { key: 'guides', href: '/guides' },
+  { key: 'stories', href: '/stories' },
+  { key: 'about', href: '/about' },
+] as const;
 
 /** The blog has its own short header: its name, its four pages, the theme and a way back to the main site. */
 export default function SiteHeader() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useCarbonTheme();
+  const { locale, t } = useI18n();
   return (
     <header className="np-header">
       <SkipToContent href="#main-content" />
       <div className="np-header__inner">
-        <Link prefetch={false} href="/" className="np-header__brand" aria-label="KmerHosting Blog, first page">
+        <Link prefetch={false} href={blogPath(locale)} className="np-header__brand" aria-label={t.firstPage}>
           <img className="kh-dark-only" src={at('/brand/logo-white-transparent.png')} alt="" width="32" height="32" />
           <img className="kh-light-only" src={at('/brand/logo-blue-transparent.png')} alt="" width="32" height="32" />
         </Link>
-        <nav className="np-header__nav" aria-label="Blog">
+        <nav className="np-header__nav" aria-label={t.blogNav}>
           <ul>
-            {LINKS.map(({ label, href }) => (
-              <li key={href}><Link prefetch={false} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link></li>
+            {LINKS.map(({ key, href }) => (
+              <li key={href}><Link prefetch={false} href={blogPath(locale, href)} aria-current={pathname === blogPath(locale, href) ? 'page' : undefined}>{t[key]}</Link></li>
             ))}
           </ul>
         </nav>
         <div className="np-header__actions">
-          <button type="button" className="np-header__theme" onClick={toggleTheme} aria-label={theme === 'g100' ? 'Use light theme' : 'Use dark theme'}>
+          <button type="button" className="np-header__theme" onClick={toggleTheme} aria-label={theme === 'g100' ? t.lightTheme : t.darkTheme}>
             <Light size={20} className="kh-dark-only" />
             <Asleep size={20} className="kh-light-only" />
           </button>
-          <Button href="https://kmerhosting.com" size="sm">Visit KmerHosting</Button>
+          <Button href={mainSite(locale, '/')} size="sm">{t.visit}</Button>
         </div>
       </div>
       <div className="kh-scroll-progress" aria-hidden="true" />

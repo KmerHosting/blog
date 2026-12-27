@@ -30,7 +30,11 @@ Everything a reader sees is edited in Strapi, under Content Manager, and appears
 - **About page**: title, introduction, photo and text.
 - **Page texts**: titles and introductions of the first page, News, Guides and Stories, and the footer sentence.
 
-A photo caption is the "caption" of the file in the Media Library. Strapi makes the smaller sizes, and nginx serves them under `/blog/media/`. Nothing is created or published when the CMS starts.
+A photo caption is the "caption" of the file in the Media Library. Strapi makes the smaller sizes, and nginx serves them under `/blog/media/`. Nothing is created or published when the CMS starts; only the blog's 26 languages are added to Strapi when one is missing.
+
+## Languages
+
+English is the source, at `kmerhosting.com/blog`. Translations are read at `kmerhosting.com/<language>/blog` (for example `/fr/blog`), with the same 26 languages as kmerhosting.com. Translations are written as drafts and published by hand, language by language: see [docs/TRANSLATING.md](docs/TRANSLATING.md). Nginx must send `/<language>/blog` to the web service: see [docs/DEPLOY-LANGUAGES.md](docs/DEPLOY-LANGUAGES.md).
 
 ## Design
 

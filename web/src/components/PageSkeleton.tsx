@@ -111,13 +111,13 @@ function ArticleShape() {
 const AboutShape = () => <><Hero /><div className="np-read"><Text /></div></>;
 
 /** The loading page of an address of the blog (without the /blog prefix). */
-export default function PageSkeleton({ path }: { path: string }) {
+export default function PageSkeleton({ path, label }: { path: string; label: string }) {
   const Shape = path.startsWith('/articles/') ? ArticleShape
     : path === '/about' ? AboutShape
     : /^\/(news|guides|stories)\/?$/.test(path) ? SectionShape
     : HomeShape;
   return (
-    <div className="np-skel" role="status" aria-busy="true" aria-label="Loading">
+    <div className="np-skel" role="status" aria-busy="true" aria-label={label}>
       <div aria-hidden="true"><Shape /></div>
     </div>
   );

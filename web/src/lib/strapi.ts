@@ -1,3 +1,6 @@
+import { isLocale, SOURCE, type Locale } from '@/lib/i18n';
+import { messages } from '@/lib/messages';
+
 export type ContentBlock = { type?: string; level?: number; children?: ContentBlock[]; text?: string };
 
 export type MediaFile = {
@@ -14,6 +17,7 @@ export type Section = 'News' | 'Guides' | 'Stories';
 export type Article = {
   id?: number;
   documentId?: string;
+  locale?: string;
   title: string;
   slug: string;
   excerpt: string;
@@ -31,6 +35,12 @@ export type Article = {
   seoDescription?: string;
 };
 
+/** One published language of an article. */
+export type Version = { locale: Locale; slug: string; updatedAt?: string };
+export type ArticleWithVersions = Article & { versions: Version[] };
+/** One entry of the index of every published article in every language. */
+export type IndexEntry = { documentId: string; locale: Locale; slug: string; updatedAt?: string; publishedAt?: string };
+
 export type AboutPage = {
   title: string;
   intro?: string | null;
@@ -39,20 +49,11 @@ export type AboutPage = {
   content?: ContentBlock[] | null;
 };
 
-const TEXTS = {
-  homeTitle: 'The KmerHosting Blog',
-  homeIntro: 'News, guides and stories for people who run websites and servers.',
-  newsTitle: 'News',
-  newsIntro: 'What changes at KmerHosting, and what it means for you.',
-  guidesTitle: 'Guides',
-  guidesIntro: 'Step by step help for hosting, servers, domains, email and databases.',
-  storiesTitle: 'Stories',
-  storiesIntro: 'Longer reads about how the internet works, and what happens when it does not.',
-  footerText: 'News, guides and stories for people who run websites and servers.',
-};
-export type PageTexts = typeof TEXTS;
+const TEXT_KEYS = ['homeTitle', 'homeIntro', 'newsTitle', 'newsIntro', 'guidesTitle', 'guidesIntro', 'storiesTitle', 'storiesIntro', 'footerText'] as const;
+export type PageTexts = Record<(typeof TEXT_KEYS)[number], string>;
 
 const STRAPI_URL = process.env.STRAPI_INTERNAL_URL ?? 'http://127.0.0.1:1337';
+const query = (locale: Locale) => (locale === SOURCE ? '' : `?locale=${encodeURIComponent(locale)}`);
 
 async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(STRAPI_URL + path, { next: { revalidate: 60 }, headers: { Accept: 'application/json' } });
@@ -60,15 +61,20 @@ async function getJson<T>(path: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export async function getArticles() {
-  const payload = await getJson<{ data: Article[] }>('/api/public-articles');
+/** Published articles of one language, newest first. */
+export async function getArticles(locale: Locale = SOURCE) {
+  const payload = await getJson<{ data: Article[] }>('/api/public-articles' + query(locale));
   return payload.data ?? [];
 }
 
-export async function getArticle(slug: string) {
+export async function getArticle(locale: Locale, slug: string): Promise<ArticleWithVersions | null> {
   try {
-    const payload = await getJson<{ data: Article }>('/api/public-articles/' + encodeURIComponent(slug));
-    return payload.data ?? null;
+    const payload = await getJson<{ data: Article & { versions?: { locale: string; slug: string; updatedAt?: string }[] } }>(
+      '/api/public-articles/' + encodeURIComponent(slug) + query(locale),
+    );
+    if (!payload.data) return null;
+    const versions = (payload.data.versions ?? []).flatMap((version) => (isLocale(version.locale) ? [{ ...version, locale: version.locale }] : []));
+    return { ...payload.data, versions };
   } catch (error) {
     // Only a missing article is "not found"; an outage shows the error page.
     if (error instanceof Error && error.message.endsWith(': 404')) return null;
@@ -76,18 +82,52 @@ export async function getArticle(slug: string) {
   }
 }
 
-/** Texts written in the CMS ("Page texts"). An empty field keeps the text above. */
-export async function getPageTexts(): Promise<PageTexts> {
-  const payload = await getJson<{ data: Partial<PageTexts> | null }>('/api/public-blog-setting').catch(() => null);
-  const saved = payload?.data ?? {};
-  return Object.fromEntries(
-    Object.entries(TEXTS).map(([key, text]) => [key, saved[key as keyof PageTexts]?.trim() || text]),
-  ) as PageTexts;
+/** Every published article in every language (sitemap, language links). */
+export async function getIndex(): Promise<IndexEntry[]> {
+  const payload = await getJson<{ data: { documentId: string; locale: string; slug: string; updatedAt?: string; publishedAt?: string }[] }>('/api/public-article-index');
+  return (payload.data ?? []).flatMap((entry) => (isLocale(entry.locale) ? [{ ...entry, locale: entry.locale }] : []));
 }
 
-export async function getAbout() {
-  const payload = await getJson<{ data: AboutPage | null }>('/api/public-about-page').catch(() => null);
+/**
+ * Languages in which the blog is online: English, and every language with at least one published
+ * article. A language nobody has published in yet has no pages.
+ */
+export async function getLiveLocales(): Promise<Locale[]> {
+  const index = await getIndex().catch(() => [] as IndexEntry[]);
+  const live = new Set<Locale>([SOURCE, ...index.map((entry) => entry.locale)]);
+  return [...live];
+}
+
+export async function isLive(locale: Locale) {
+  if (locale === SOURCE) return true;
+  return (await getLiveLocales()).includes(locale);
+}
+
+/**
+ * Articles to list in one language: its translations first, then the English articles that have no
+ * translation in it (shown with an "EN" mark and linked to the English page).
+ */
+export async function getListing(locale: Locale): Promise<Article[]> {
+  if (locale === SOURCE) return getArticles(SOURCE);
+  const [translated, english] = await Promise.all([getArticles(locale), getArticles(SOURCE)]);
+  const done = new Set(translated.map((article) => article.documentId));
+  return [...translated, ...english.filter((article) => !done.has(article.documentId))];
+}
+
+/** Texts written in the CMS ("Page texts"). An empty field, or a translation not yet reviewed, keeps the built-in text. */
+export async function getPageTexts(locale: Locale = SOURCE): Promise<PageTexts> {
+  const payload = await getJson<{ data: Partial<PageTexts> | null }>('/api/public-blog-setting' + query(locale)).catch(() => null);
+  const saved = payload?.data ?? {};
+  const builtIn = messages(locale);
+  return Object.fromEntries(TEXT_KEYS.map((key) => [key, saved[key]?.trim() || builtIn[key]])) as PageTexts;
+}
+
+/** The About page of one language; null until written (and, for a translation, reviewed). */
+export async function getAbout(locale: Locale = SOURCE) {
+  const payload = await getJson<{ data: AboutPage | null }>('/api/public-about-page' + query(locale)).catch(() => null);
   return payload?.data ?? null;
 }
 
 export const sectionOf = (article: Article): Section => article.section ?? 'Guides';
+/** Language of an article as returned by the CMS (English when the CMS gives none). */
+export const localeOf = (article: Article): Locale => (isLocale(article.locale) ? article.locale : SOURCE);

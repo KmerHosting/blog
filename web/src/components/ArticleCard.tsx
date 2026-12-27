@@ -1,23 +1,32 @@
 import Link from 'next/link';
 import Photo from '@/components/Photo';
+import type { Locale } from '@/lib/i18n';
 import { mediaUrl } from '@/lib/media';
-import type { Article } from '@/lib/strapi';
+import { format, messages } from '@/lib/messages';
+import { blogPath } from '@/lib/site';
+import { localeOf, type Article } from '@/lib/strapi';
 
-export function ArticleDate({ article }: { article: Article }) {
+/** Date and reading time, in the language of the page. */
+export function ArticleDate({ article, locale }: { article: Article; locale: Locale }) {
   return (
     <span className="np-date">
       {article.publishedAt ? (
         <time dateTime={article.publishedAt}>
-          {new Date(article.publishedAt).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+          {new Date(article.publishedAt).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' })}
         </time>
       ) : null}
-      <span>{article.readingTime} min read</span>
+      <span>{format(messages(locale).minRead, { n: article.readingTime })}</span>
     </span>
   );
 }
 
+/** Address of an article in its own language. */
+export const articlePath = (article: Article) => blogPath(localeOf(article), `/articles/${article.slug}`);
+
 type ArticleCardProps = {
   article: Article;
+  /** Language of the page that shows the card. An article in another language (English) is marked. */
+  locale: Locale;
   /** card: picture on top. wide: picture beside a bigger title. row: small picture and title only.
    *  small: the same for a narrow column, with the reading time only. */
   shape?: 'card' | 'wide' | 'row' | 'small';
@@ -31,14 +40,20 @@ const SIZES = {
   small: '6rem',
 };
 
-export default function ArticleCard({ article, shape = 'card', heading: Heading = 'h3' }: ArticleCardProps) {
+export default function ArticleCard({ article, locale, shape = 'card', heading: Heading = 'h3' }: ArticleCardProps) {
+  const own = localeOf(article);
+  const other = own !== locale;
+  const t = messages(locale);
   return (
-    <Link prefetch={false} href={`/articles/${article.slug}`} className={`np-card np-card--${shape}`}>
+    <Link prefetch={false} href={articlePath(article)} className={`np-card np-card--${shape}`} hrefLang={other ? own : undefined}>
       {mediaUrl(article.cover?.url) ? <span className="np-card__photo"><Photo image={article.cover} sizes={SIZES[shape]} decorative /></span> : null}
-      <span className="np-card__text">
-        <Heading className="np-card__title">{article.title}</Heading>
+      <span className="np-card__text" lang={other ? own : undefined} dir={other ? 'ltr' : undefined}>
+        <Heading className="np-card__title">
+          {other ? <abbr className="np-lang" title={t.inEnglish} lang={locale}>{own.toUpperCase()}</abbr> : null}
+          {article.title}
+        </Heading>
         {shape === 'row' || shape === 'small' ? null : <span className="np-card__excerpt">{article.excerpt}</span>}
-        {shape === 'small' ? <span className="np-date">{article.readingTime} min read</span> : <ArticleDate article={article} />}
+        {shape === 'small' ? <span className="np-date">{format(t.minRead, { n: article.readingTime })}</span> : <ArticleDate article={article} locale={locale} />}
       </span>
     </Link>
   );

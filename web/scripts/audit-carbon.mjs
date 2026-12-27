@@ -5,15 +5,16 @@ const styleDir = 'src/styles';
 const sheets = (await readdir(styleDir)).filter((name) => /\.s?css$/.test(name));
 const look = (await Promise.all(sheets.map((name) => readFile(`${styleDir}/${name}`, 'utf8')))).join('\n');
 const files = {
-  layout: await readFile('src/app/layout.tsx', 'utf8'),
-  home: await readFile('src/app/page.tsx', 'utf8'),
+  // The page shell shared by the English (/blog) and translated (/<language>/blog) layouts.
+  layout: await readFile('src/views/shell.tsx', 'utf8'),
+  home: await readFile('src/views/home.tsx', 'utf8'),
   header: await readFile('src/components/SiteHeader.tsx', 'utf8'),
   footer: await readFile('src/components/SiteFooter.tsx', 'utf8'),
   articleCard: await readFile('src/components/ArticleCard.tsx', 'utf8'),
-  styles: `${await readFile('src/app/globals.css', 'utf8')}\n${look}`,
-  section: await readFile('src/components/SectionPage.tsx', 'utf8'),
-  article: await readFile('src/app/articles/[slug]/page.tsx', 'utf8'),
-  about: await readFile('src/app/about/page.tsx', 'utf8'),
+  styles: look,
+  section: await readFile('src/views/section.tsx', 'utf8'),
+  article: await readFile('src/views/article.tsx', 'utf8'),
+  about: await readFile('src/views/about.tsx', 'utf8'),
 };
 const violations = [];
 
@@ -29,7 +30,7 @@ for (const required of ['@/styles/kmerhosting.css', '@carbon/styles/css/styles.c
 for (const required of ['SkipToContent', "'/news'", "'/guides'", "'/stories'", "'/about'"]) {
   if (!files.header.includes(required)) violations.push(`Blog header is missing ${required}.`);
 }
-for (const required of ['System status', "site('/support')", "site('/privacy')", "site('/terms')"]) {
+for (const required of ['t.systemStatus', "mainSite(locale, '/support')", "mainSite(locale, '/privacy')", "mainSite(locale, '/terms')"]) {
   if (!files.footer.includes(required)) violations.push(`Blog footer is missing ${required}.`);
 }
 // No label chips on articles: the owner does not want them.

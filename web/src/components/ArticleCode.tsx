@@ -1,5 +1,7 @@
 'use client';
 
+import { useI18n } from '@/components/I18n';
+import { format } from '@/lib/messages';
 import { CopyButton } from '@carbon/react';
 
 const LANGUAGES: Record<string, string> = {
@@ -11,20 +13,21 @@ const LANGUAGES: Record<string, string> = {
 };
 
 export default function ArticleCode({ code, language }: { code: string; language?: string | null }) {
+  const { t } = useI18n();
   const key = language?.toLowerCase() ?? '';
-  const label = !key || key === 'plaintext' ? 'Code' : (LANGUAGES[key] ?? language);
+  const label = !key || key === 'plaintext' ? t.code : (LANGUAGES[key] ?? language ?? t.code);
   return (
     <div className="kh-article-code">
       <div className="kh-article-code__bar">
         <span>{label}</span>
         <CopyButton
           align="left"
-          iconDescription="Copy code"
-          feedback="Copied"
+          iconDescription={t.copyCode}
+          feedback={t.copied}
           onClick={() => { navigator.clipboard?.writeText(code).catch(() => undefined); }}
         />
       </div>
-      <pre role="region" aria-label={`${label} example`} tabIndex={0}><code>{code}</code></pre>
+      <pre role="region" aria-label={format(t.codeExample, { label })} tabIndex={0}><code>{code}</code></pre>
     </div>
   );
 }
