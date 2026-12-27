@@ -30,7 +30,7 @@ for (const required of ['@/styles/kmerhosting.css', '@carbon/styles/css/styles.c
 for (const required of ['SkipToContent', "'/news'", "'/guides'", "'/stories'", "'/about'"]) {
   if (!files.header.includes(required)) violations.push(`Blog header is missing ${required}.`);
 }
-for (const required of ['t.systemStatus', "mainSite(locale, '/support')", "mainSite(locale, '/privacy')", "mainSite(locale, '/terms')"]) {
+for (const required of ['<LanguageMenu', "mainSite(locale, '/privacy')", "mainSite(locale, '/terms')"]) {
   if (!files.footer.includes(required)) violations.push(`Blog footer is missing ${required}.`);
 }
 // No label chips on articles: the owner does not want them.
