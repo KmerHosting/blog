@@ -3,11 +3,12 @@ import { spawn } from 'node:child_process';
 
 const server = http.createServer((request, response) => {
   response.setHeader('content-type', 'application/json');
-  if (request.url === '/api/public-articles') {
+  const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+  if (pathname === '/api/public-articles' || pathname === '/api/public-article-index') {
     response.end(JSON.stringify({ data: [] }));
     return;
   }
-  if (request.url === '/api/public-blog-setting' || request.url === '/api/public-about-page') {
+  if (pathname === '/api/public-blog-setting' || pathname === '/api/public-about-page') {
     response.end(JSON.stringify({ data: null }));
     return;
   }

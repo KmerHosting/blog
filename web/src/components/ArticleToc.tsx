@@ -3,13 +3,15 @@
 import { Accordion, AccordionItem } from '@carbon/react';
 import { useEffect, useState } from 'react';
 import type { ArticleHeading } from '@/components/ArticleBlocks';
+import { useI18n } from '@/components/I18n';
 
 /** Phones and tablets: closed until the reader opens it, above the text. */
 export default function ArticleTocCompact({ headings }: { headings: ArticleHeading[] }) {
+  const { t } = useI18n();
   return (
-    <nav className="kh-article-toc" aria-label="In this article">
+    <nav className="kh-article-toc" aria-label={t.inThisArticle}>
       <Accordion>
-        <AccordionItem title="In this article">
+        <AccordionItem title={t.inThisArticle}>
           <ol className="kh-article-toc__list">
             {headings.map((heading) => <li key={heading.id}><a href={`#${heading.id}`}>{heading.text}</a></li>)}
           </ol>
@@ -22,6 +24,7 @@ export default function ArticleTocCompact({ headings }: { headings: ArticleHeadi
 /** Computers: always open beside the text. The part being read is marked. */
 export function ArticleOutline({ headings }: { headings: ArticleHeading[] }) {
   const [current, setCurrent] = useState<string>();
+  const { t } = useI18n();
 
   useEffect(() => {
     // The part being read is the last one whose title is above this line, 30% down the window.
@@ -42,7 +45,7 @@ export function ArticleOutline({ headings }: { headings: ArticleHeading[] }) {
 
   return (
     <nav className="np-outline" aria-labelledby="outline-heading">
-      <h2 id="outline-heading">In this article</h2>
+      <h2 id="outline-heading">{t.inThisArticle}</h2>
       <ol>
         {headings.map(({ id, text }) => (
           <li key={id}><a href={`#${id}`} aria-current={id === current ? 'location' : undefined}>{text}</a></li>

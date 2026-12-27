@@ -5,21 +5,24 @@ import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button, ComposedModal, ModalBody, ModalHeader } from '@carbon/react';
 import { Chat, ChevronRight, Email, Headset, Home, Launch, Phone, Renew } from '@carbon/icons-react';
-import { at } from '@/lib/site';
+import { useI18n } from '@/components/I18n';
+import { blogPath, mainSite } from '@/lib/site';
 import '@/styles/article.css';
 
 type IconType = ComponentType<{ size?: number; className?: string; 'aria-hidden'?: 'true' }>;
 
-const SUPPORT: { icon: IconType; end: IconType; title: string; detail?: string; href: string; external?: boolean }[] = [
-  { icon: Email, end: Launch, title: 'Email', detail: 'support@kmerhosting.com', href: 'mailto:support@kmerhosting.com' },
-  { icon: Chat, end: ChevronRight, title: 'Live chat', href: 'https://kmerhosting.com/support' },
-  { icon: Phone, end: Launch, title: 'WhatsApp', detail: '+237 694 19 34 93', href: 'https://wa.me/237694193493', external: true },
-];
+type Row = { icon: IconType; end: IconType; title: string; detail?: string; href: string; external?: boolean };
 
 function SupportButton() {
   const [opened, setOpened] = useState(false);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const { locale, t } = useI18n();
+  const SUPPORT: Row[] = [
+    { icon: Email, end: Launch, title: t.email, detail: 'support@kmerhosting.com', href: 'mailto:support@kmerhosting.com' },
+    { icon: Chat, end: ChevronRight, title: t.liveChat, href: mainSite(locale, '/support') },
+    { icon: Phone, end: Launch, title: 'WhatsApp', detail: '+237 694 19 34 93', href: 'https://wa.me/237694193493', external: true },
+  ];
   return (
     <>
       <Button
@@ -29,19 +32,19 @@ function SupportButton() {
         aria-haspopup="dialog"
         onClick={() => { setOpened(true); setOpen(true); }}
       >
-        Contact support
+        {t.contactSupport}
       </Button>
       {opened ? createPortal(
         <ComposedModal
           open={open}
           size="xs"
           className="kh-blog-page-support"
-          aria-label="Contact support"
+          aria-label={t.contactSupport}
           selectorPrimaryFocus=".kh-blog-page-support__row"
           launcherButtonRef={button}
           onClose={() => { setOpen(false); }}
         >
-          <ModalHeader title="Contact support" iconDescription="Close" />
+          <ModalHeader title={t.contactSupport} iconDescription={t.close} />
           <ModalBody>
             <ul>
               {SUPPORT.map(({ icon: Icon, end: End, title, detail, href, external }) => (
@@ -70,23 +73,25 @@ function SupportButton() {
 /** The 404 and 500 screens of kmerhosting.com: outlined code, HTTP phrase, one line, two actions. */
 export default function ArticleStatus({ kind }: { kind: 'notFound' | 'error' }) {
   const notFound = kind === 'notFound';
+  const { locale, t } = useI18n();
+  const home = blogPath(locale);
   return (
     <section className="kh-blog-page-status" aria-labelledby="kh-blog-page-status-title" role={notFound ? undefined : 'alert'}>
       <div className="kh-blog-page-status__glow" aria-hidden="true" />
       <p className="kh-blog-page-status__code" aria-hidden="true">{notFound ? '404' : '500'}</p>
       <div className="kh-blog-page-status__body">
-        <h1 id="kh-blog-page-status-title">{notFound ? 'Not Found' : 'Internal Server Error'}</h1>
-        <p>{notFound ? 'This page does not exist or has moved.' : 'The page could not be displayed. Try again in a moment.'}</p>
+        <h1 id="kh-blog-page-status-title">{notFound ? t.notFound : t.serverError}</h1>
+        <p>{notFound ? t.notFoundText : t.serverErrorText}</p>
         <div className="kh-blog-page-status__actions">
           {notFound ? (
             <>
-              <Button href={at('/')} renderIcon={Home}>Go to home</Button>
+              <Button href={home} renderIcon={Home}>{t.goHome}</Button>
               <SupportButton />
             </>
           ) : (
             <>
-              <Button type="button" renderIcon={Renew} onClick={() => window.location.reload()}>Try again</Button>
-              <Button kind="tertiary" href={at('/')} renderIcon={Home}>Go to home</Button>
+              <Button type="button" renderIcon={Renew} onClick={() => window.location.reload()}>{t.tryAgain}</Button>
+              <Button kind="tertiary" href={home} renderIcon={Home}>{t.goHome}</Button>
             </>
           )}
         </div>

@@ -2,6 +2,8 @@
 
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Checkmark, Email, Link as LinkIcon, LogoFacebook, LogoLinkedin, LogoX, Share } from '@carbon/icons-react';
+import { useI18n } from '@/components/I18n';
+import { format } from '@/lib/messages';
 
 // Carbon has no logo for these three (paths: Simple Icons, CC0).
 const Logo = ({ path }: { path: string }) => <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>;
@@ -29,6 +31,7 @@ export default function ShareLinks({ title, url, end = false }: { title: string;
   const timer = useRef<number>(undefined);
   const toggle = useRef<HTMLButtonElement>(null);
   const id = useId();
+  const { t } = useI18n();
 
   async function copy() {
     window.clearTimeout(timer.current);
@@ -41,35 +44,35 @@ export default function ShareLinks({ title, url, end = false }: { title: string;
     }
   }
 
-  const copyLabel = state === 'copied' ? 'Link copied' : 'Copy link';
+  const copyLabel = state === 'copied' ? t.linkCopied : t.copyLink;
   return (
     <div
       className={end ? 'np-share np-share--end' : 'np-share'}
       role="group"
-      aria-label="Share this article"
+      aria-label={t.shareArticle}
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !open) return;
         setOpen(false);
         toggle.current?.focus();
       }}
     >
-      <button ref={toggle} type="button" className="np-share__item np-share__toggle" aria-expanded={open} aria-controls={id} title="Share" aria-label="Share" onClick={() => setOpen(!open)}>
+      <button ref={toggle} type="button" className="np-share__item np-share__toggle" aria-expanded={open} aria-controls={id} title={t.share} aria-label={t.share} onClick={() => setOpen(!open)}>
         <Share size={20} />
       </button>
       <div id={id} className="np-share__links" hidden={!open}>
         {links(title, url).map(({ name, href, icon }) => (
-          <a key={name} className="np-share__item" href={href} target="_blank" rel="noopener noreferrer" title={`Share on ${name}`} aria-label={`Share on ${name}`}>{icon}</a>
+          <a key={name} className="np-share__item" href={href} target="_blank" rel="noopener noreferrer" title={format(t.shareOn, { name })} aria-label={format(t.shareOn, { name })}>{icon}</a>
         ))}
-        <a className="np-share__item" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`} title="Share by email" aria-label="Share by email"><Email size={20} /></a>
+        <a className="np-share__item" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`} title={t.shareByEmail} aria-label={t.shareByEmail}><Email size={20} /></a>
         <button type="button" className="np-share__item" onClick={copy} title={copyLabel} aria-label={copyLabel}>
           {state === 'copied' ? <Checkmark size={20} /> : <LinkIcon size={20} />}
         </button>
       </div>
       <span className="sr-only" role="status">
-        {state === 'copied' ? 'Link copied' : state === 'refused' ? 'Your browser did not allow the copy. The address is selected: copy it from the field.' : ''}
+        {state === 'copied' ? t.linkCopied : state === 'refused' ? t.copyRefused : ''}
       </span>
       {open && state === 'refused' ? (
-        <input className="np-share__address" readOnly value={url} aria-label="Address of this article" autoFocus onFocus={(event) => event.target.select()} />
+        <input className="np-share__address" readOnly value={url} aria-label={t.articleAddress} autoFocus onFocus={(event) => event.target.select()} />
       ) : null}
     </div>
   );

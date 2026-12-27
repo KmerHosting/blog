@@ -10,6 +10,7 @@ import {
   type ArticleNode,
 } from '@/components/ArticleBlocks';
 import ArticleCode from '@/components/ArticleCode';
+import TableRegion from '@/components/TableRegion';
 import Photo from '@/components/Photo';
 import { mediaUrl } from '@/lib/media';
 import type { ContentBlock } from '@/lib/strapi';
@@ -66,7 +67,7 @@ function Picture({ image }: { image: ArticleImage }) {
 function DataTable({ rows }: { rows: ArticleNode[][][] }) {
   const [head, ...body] = rows;
   return (
-    <div className="kh-article-body__table" role="region" aria-label="Table" tabIndex={0}>
+    <TableRegion>
       <Table size="lg" useZebraStyles={false}>
         <TableHead>
           <TableRow>{head.map((cell, index) => <TableHeader key={index}><Inline nodes={cell} /></TableHeader>)}</TableRow>
@@ -77,7 +78,7 @@ function DataTable({ rows }: { rows: ArticleNode[][][] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </TableRegion>
   );
 }
 
