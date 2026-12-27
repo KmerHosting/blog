@@ -71,5 +71,7 @@
   "code": "コード",
   "copyCode": "コードをコピー",
   "copied": "コピーしました",
-  "codeExample": "{label} の例"
+  "codeExample": "{label} の例",
+  "language": "言語",
+  "open": "開く"
 }

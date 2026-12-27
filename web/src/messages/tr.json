@@ -71,5 +71,7 @@
   "code": "Kod",
   "copyCode": "Kodu kopyala",
   "copied": "Kopyalandı",
-  "codeExample": "{label} örneği"
+  "codeExample": "{label} örneği",
+  "language": "Dil",
+  "open": "Aç"
 }

@@ -71,5 +71,7 @@
   "code": "الشيفرة",
   "copyCode": "نسخ الشيفرة",
   "copied": "تم النسخ",
-  "codeExample": "مثال {label}"
+  "codeExample": "مثال {label}",
+  "language": "اللغة",
+  "open": "فتح"
 }

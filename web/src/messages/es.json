@@ -71,5 +71,7 @@
   "code": "Código",
   "copyCode": "Copiar código",
   "copied": "Copiado",
-  "codeExample": "Ejemplo de {label}"
+  "codeExample": "Ejemplo de {label}",
+  "language": "Idioma",
+  "open": "Abrir"
 }

@@ -71,5 +71,7 @@
   "code": "Mã",
   "copyCode": "Sao chép mã",
   "copied": "Đã sao chép",
-  "codeExample": "Ví dụ {label}"
+  "codeExample": "Ví dụ {label}",
+  "language": "Ngôn ngữ",
+  "open": "Mở"
 }

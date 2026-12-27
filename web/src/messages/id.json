@@ -71,5 +71,7 @@
   "code": "Kode",
   "copyCode": "Salin kode",
   "copied": "Disalin",
-  "codeExample": "Contoh {label}"
+  "codeExample": "Contoh {label}",
+  "language": "Bahasa",
+  "open": "Buka"
 }

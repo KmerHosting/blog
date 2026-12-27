@@ -71,5 +71,7 @@
   "code": "குறியீடு",
   "copyCode": "குறியீட்டை நகலெடு",
   "copied": "நகலெடுக்கப்பட்டது",
-  "codeExample": "{label} எடுத்துக்காட்டு"
+  "codeExample": "{label} எடுத்துக்காட்டு",
+  "language": "மொழி",
+  "open": "திற"
 }

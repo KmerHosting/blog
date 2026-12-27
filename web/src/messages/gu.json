@@ -71,5 +71,7 @@
   "code": "કોડ",
   "copyCode": "કોડ કૉપિ કરો",
   "copied": "કૉપિ થઈ ગયું",
-  "codeExample": "{label} ઉદાહરણ"
+  "codeExample": "{label} ઉદાહરણ",
+  "language": "ભાષા",
+  "open": "ખોલો"
 }

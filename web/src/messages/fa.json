@@ -71,5 +71,7 @@
   "code": "کد",
   "copyCode": "کپی کد",
   "copied": "کپی شد",
-  "codeExample": "نمونه {label}"
+  "codeExample": "نمونه {label}",
+  "language": "زبان",
+  "open": "باز کردن"
 }

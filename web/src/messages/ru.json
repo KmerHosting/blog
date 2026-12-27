@@ -71,5 +71,7 @@
   "code": "Код",
   "copyCode": "Копировать код",
   "copied": "Скопировано",
-  "codeExample": "Пример: {label}"
+  "codeExample": "Пример: {label}",
+  "language": "Язык",
+  "open": "Открыть"
 }

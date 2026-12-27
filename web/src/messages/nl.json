@@ -71,5 +71,7 @@
   "code": "Code",
   "copyCode": "Code kopiëren",
   "copied": "Gekopieerd",
-  "codeExample": "{label}-voorbeeld"
+  "codeExample": "{label}-voorbeeld",
+  "language": "Taal",
+  "open": "Openen"
 }

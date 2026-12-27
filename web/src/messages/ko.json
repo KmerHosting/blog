@@ -71,5 +71,7 @@
   "code": "코드",
   "copyCode": "코드 복사",
   "copied": "복사됨",
-  "codeExample": "{label} 예시"
+  "codeExample": "{label} 예시",
+  "language": "언어",
+  "open": "열기"
 }
