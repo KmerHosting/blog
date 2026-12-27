@@ -61,9 +61,7 @@ const Intro = () => (
   <div className="np-intro">
     <div className="np-intro__inner">
       <div className="np-intro__text">
-        <span className="np-intro__eyebrow"><Lines widths={[100]} /></span>
-        <span className="np-intro__title"><Lines widths={[100, 72]} /></span>
-        <span className="np-intro__lede"><Lines widths={[100, 82]} /></span>
+        <span className="np-showcase cds--skeleton__placeholder" />
         <span className="np-intro__sections"><Lines widths={[100]} /></span>
       </div>
       <div className="np-feature">

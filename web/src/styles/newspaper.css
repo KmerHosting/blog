@@ -288,3 +288,26 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
   text-decoration: none;
   vertical-align: 0.15em;
 }
+
+/* Home: the moving screens of the sign-in page, dark in both themes like there. */
+.np-hidden { position: absolute; overflow: hidden; clip-path: inset(50%); inline-size: 1px; block-size: 1px; margin: -1px; white-space: nowrap; }
+.np-showcase { position: relative; display: block; overflow: hidden; inline-size: 100%; block-size: 15rem; border-radius: var(--kh-radius-lg, 1rem); background: #161616; isolation: isolate; }
+.np-showcase::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, #161616 0%, transparent 18%, transparent 72%, #161616 100%), linear-gradient(90deg, transparent 80%, #161616 100%); content: ""; }
+.np-showcase__slide { position: absolute; inset: 0; margin: 0; opacity: 0; animation: np-showcase-fade 21s linear infinite; }
+.np-showcase__slide:nth-child(2) { animation-delay: 7s; }
+.np-showcase__slide:nth-child(3) { animation-delay: 14s; }
+.np-showcase__plane { position: absolute; inset-block-start: 12%; inset-inline-start: -8%; inline-size: 118%; transform: rotate(-9deg) skewX(-6deg); animation: np-showcase-pan 21s linear infinite; animation-delay: inherit; }
+.np-showcase__main, .np-showcase__detail { display: block; block-size: auto; border-radius: 0.75rem; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 45%); user-select: none; }
+.np-showcase__main { inline-size: 100%; }
+.np-showcase__detail { inline-size: 46%; margin-block-start: -6%; margin-inline-start: 46%; outline: 1px solid rgb(255 255 255 / 8%); }
+.np-showcase__caption { position: absolute; z-index: 2; inset-block-end: 1.25rem; inset-inline-start: 1.5rem; color: #e0e0e0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+@keyframes np-showcase-fade { 0% { opacity: 0; } 4% { opacity: 1; } 33% { opacity: 1; } 38% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes np-showcase-pan {
+  0% { transform: rotate(-9deg) skewX(-6deg) translate3d(-8%, -5%, 0) scale(1); }
+  38%, 100% { transform: rotate(-9deg) skewX(-6deg) translate3d(6%, 4%, 0) scale(1.08); }
+}
+@media (min-width: 56rem) { .np-showcase { block-size: clamp(22rem, 36vw, 32rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .np-showcase__slide, .np-showcase__plane { animation: none; }
+  .np-showcase__slide:first-child { opacity: 1; }
+}
