@@ -169,6 +169,29 @@ for attempt in $(seq 1 60); do
 done
 trap - ERR
 printf '%s\n' "$target_sha" > "$DEPLOYED_SHA_FILE"
+
+# The pages were built against an empty stand-in CMS (build:ci), so the lists read "No articles yet"
+# until each page is visited once and rebuilt from the real CMS. Visit them now, not the first reader.
+WARM_BASE="${LOCAL_WEB_URL%/blog}"
+warm_pages() {
+  local path
+  for path in /blog /blog/news /blog/guides /blog/stories /blog/about /blog/sitemap.xml; do
+    curl --silent --output /dev/null --max-time 20 "$WARM_BASE$path" || true
+  done
+  for path in fr es pt de zh-Hans zh-Hant ar hi bn id ja ru it ko tr vi ur nl pl fa ta te mr gu pa; do
+    for page in "" /news /guides /stories /about; do
+      curl --silent --output /dev/null --max-time 20 "$WARM_BASE/$path/blog$page" || true
+    done
+  done
+}
+warm_pages
+# A page built less than a minute ago is kept as it is: visit again once it is old enough.
+sleep 65
+warm_pages
+sleep 5
+if curl --silent --max-time 20 "$WARM_BASE/blog/news" | grep -q 'class="np-empty"'; then
+  echo "Warning: /blog/news still lists no article after the warm-up." >&2
+fi
 rm -rf -- "$live" "$build" "$FAILED_SHA_FILE"
 
 echo "Deployed blog commit: ${target_sha:0:12}"
