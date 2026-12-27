@@ -30,7 +30,6 @@
   "moreArticles": "Artikel lainnya",
   "keepReading": "Lanjut membaca",
   "besideArticle": "Info tambahan",
-  "onKmerhosting": "Di KmerHosting:",
   "readIn": "Juga tersedia dalam:",
   "inEnglish": "Dalam bahasa Inggris",
   "home": "Beranda",
@@ -76,5 +75,6 @@
   "open": "Buka",
   "openMenu": "Buka menu",
   "closeMenu": "Tutup menu",
-  "soon": "Segera hadir"
+  "soon": "Segera hadir",
+  "followUs": "Ikuti KmerHosting untuk konten lainnya"
 }

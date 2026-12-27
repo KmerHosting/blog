@@ -30,7 +30,6 @@
   "moreArticles": "更多文章",
   "keepReading": "继续阅读",
   "besideArticle": "文章侧栏",
-  "onKmerhosting": "KmerHosting 相关链接：",
   "readIn": "其他语言：",
   "inEnglish": "英文版",
   "home": "首页",
@@ -76,5 +75,6 @@
   "open": "打开",
   "openMenu": "打开菜单",
   "closeMenu": "关闭菜单",
-  "soon": "即将推出"
+  "soon": "即将推出",
+  "followUs": "关注 KmerHosting，获取更多内容"
 }

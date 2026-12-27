@@ -30,7 +30,6 @@
   "moreArticles": "Diğer makaleler",
   "keepReading": "Okumaya devam et",
   "besideArticle": "Makaleye ek içerik",
-  "onKmerhosting": "KmerHosting'de:",
   "readIn": "Diğer dillerde:",
   "inEnglish": "İngilizce",
   "home": "Ana sayfa",
@@ -76,5 +75,6 @@
   "open": "Aç",
   "openMenu": "Menüyü aç",
   "closeMenu": "Menüyü kapat",
-  "soon": "Yakında"
+  "soon": "Yakında",
+  "followUs": "Daha fazla içerik için KmerHosting’i takip edin"
 }

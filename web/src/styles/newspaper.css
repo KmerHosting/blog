@@ -162,8 +162,12 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 .np-read { max-inline-size: 56rem; margin-inline: auto; padding: 2.5rem var(--kh-page-gutter) 0; }
 .np-byline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-block-end: 2rem; padding-block-end: 1rem; border-block-end: 1px solid var(--cds-border-subtle-01); }
 .page-main .np-byline p { margin: 0; font-size: 0.9375rem; font-weight: 600; }
-.page-main .np-service { margin: 3rem 0 0; padding-block-start: 1rem; border-block-start: 1px solid var(--cds-border-subtle-01); color: var(--cds-text-secondary); font-size: 0.9375rem; }
-.np-service a { color: var(--cds-link-primary); }
+.page-main .np-follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 3rem 0 0; padding-block: 1.25rem; border-block: 1px solid var(--cds-border-subtle-01); }
+.page-main .np-follow p { margin: 0; color: var(--cds-text-primary); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.np-follow ul { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.np-follow a { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--cds-border-subtle-01); border-radius: 50%; color: var(--cds-icon-primary); transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9), color 110ms cubic-bezier(0.2, 0, 0.38, 0.9); }
+.np-follow a svg { fill: currentColor; }
+.np-follow a:hover { background: var(--cds-layer-hover-01); color: var(--cds-link-primary); }
 .np-share { display: flex; flex-wrap: wrap; align-items: center; }
 .np-share--end { margin-block-start: 2.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--cds-border-subtle-01); }
 .np-share__links { display: flex; flex-wrap: wrap; align-items: center; }

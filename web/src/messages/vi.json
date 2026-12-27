@@ -30,7 +30,6 @@
   "moreArticles": "Bài viết khác",
   "keepReading": "Đọc tiếp",
   "besideArticle": "Thông tin bên lề",
-  "onKmerhosting": "Trên KmerHosting:",
   "readIn": "Cũng có bằng:",
   "inEnglish": "Tiếng Anh",
   "home": "Trang chủ",
@@ -76,5 +75,6 @@
   "open": "Mở",
   "openMenu": "Mở menu",
   "closeMenu": "Đóng menu",
-  "soon": "Sắp ra mắt"
+  "soon": "Sắp ra mắt",
+  "followUs": "Theo dõi KmerHosting để xem thêm nội dung"
 }

@@ -5,6 +5,7 @@ import { articleHeadings } from '@/components/ArticleBlocks';
 import ArticleBody from '@/components/ArticleBody';
 import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
 import ArticleTocCompact, { ArticleOutline } from '@/components/ArticleToc';
+import FollowLinks from '@/components/FollowLinks';
 import Photo from '@/components/Photo';
 import PreviewBanner from '@/components/PreviewBanner';
 import ShareLinks from '@/components/ShareLinks';
@@ -13,20 +14,9 @@ import { mediaUrl } from '@/lib/media';
 import { format, messages } from '@/lib/messages';
 import { articleAlternates } from '@/lib/seo';
 import { shareImage, shareMetadata } from '@/lib/share';
-import { blogPath, blogUrl, mainSite } from '@/lib/site';
+import { blogPath, blogUrl } from '@/lib/site';
 import { getArticle, getListing, sectionOf, type Article } from '@/lib/strapi';
 import '@/styles/article.css';
-
-const VPS = { name: 'VPS Hosting (LXC)', href: '/services/lxc-vps-hosting' };
-const SERVICES: Record<string, { name: string; href: string }> = {
-  Infrastructure: VPS,
-  Performance: VPS,
-  Security: VPS,
-  DevOps: VPS,
-  Databases: { name: 'Database Hosting', href: '/services/database-hosting' },
-  Email: { name: 'Email Hosting', href: '/services/email-hosting' },
-  Domains: { name: 'Domain Registration', href: '/services/domain-registration' },
-};
 
 const SECTION_KEY = { News: 'news', Guides: 'guides', Stories: 'stories' } as const;
 
@@ -100,8 +90,6 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
     },
   ];
 
-  const service = SERVICES[article.category];
-
   return (
     <article className="kh-article" aria-labelledby="article-title">
       <header className={mediaUrl(article.cover?.url) ? 'np-hero' : 'np-hero np-hero--plain'}>
@@ -134,11 +122,7 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
           ) : null}
           {outline.length ? <ArticleTocCompact headings={outline} /> : null}
           <ArticleBody blocks={content} />
-          {service ? (
-            <p className="np-service">
-              {t.onKmerhosting} <a href={mainSite(locale, service.href)}>{service.name}</a>
-            </p>
-          ) : null}
+          <FollowLinks text={t.followUs} />
           <ShareLinks title={article.title} url={url} end />
         </div>
         {hasAside ? (

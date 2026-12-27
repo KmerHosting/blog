@@ -30,7 +30,6 @@
   "moreArticles": "更多文章",
   "keepReading": "繼續閱讀",
   "besideArticle": "文章側欄",
-  "onKmerhosting": "KmerHosting 相關連結：",
   "readIn": "其他語言：",
   "inEnglish": "英文版",
   "home": "首頁",
@@ -76,5 +75,6 @@
   "open": "開啟",
   "openMenu": "開啟選單",
   "closeMenu": "關閉選單",
-  "soon": "即將推出"
+  "soon": "即將推出",
+  "followUs": "追蹤 KmerHosting，取得更多內容"
 }
