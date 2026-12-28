@@ -25,6 +25,8 @@
   "seeAllOf": "查看全部：{title}",
   "noArticles": "目前還沒有文章。",
   "by": "作者：{author}",
+  "published": "發佈於 {date}",
+  "updated": "更新於 {date}",
   "minRead": "閱讀時間約 {n} 分鐘",
   "inThisArticle": "本文內容",
   "moreArticles": "更多文章",

@@ -25,6 +25,8 @@
   "seeAllOf": "すべて見る：{title}",
   "noArticles": "まだ記事はありません。",
   "by": "著者：{author}",
+  "published": "公開日: {date}",
+  "updated": "更新日: {date}",
   "minRead": "{n}分で読めます",
   "inThisArticle": "この記事の内容",
   "moreArticles": "その他の記事",

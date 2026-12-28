@@ -25,6 +25,8 @@
   "seeAllOf": "Lihat semua: {title}",
   "noArticles": "Belum ada artikel.",
   "by": "Oleh {author}",
+  "published": "Diterbitkan {date}",
+  "updated": "Diperbarui {date}",
   "minRead": "{n} menit baca",
   "inThisArticle": "Dalam artikel ini",
   "moreArticles": "Artikel lainnya",

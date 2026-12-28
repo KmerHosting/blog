@@ -7,7 +7,7 @@ import type { Core } from '@strapi/strapi';
  * was written, so a change made later in the admin is never overwritten. Raise VERSION only when the
  * layout below changes; it is then written again, once.
  */
-const VERSION = 1;
+const VERSION = 2;
 
 type Field = { label: string; description?: string; placeholder?: string; editable?: boolean; visible?: boolean };
 type Layout = {
@@ -36,6 +36,8 @@ const LAYOUTS: Record<string, Layout> = {
       coverCredit: { label: 'Crédit photo', placeholder: 'Photo : Nom / Unsplash' },
       content: { label: 'Texte de l’article', description: 'Titres (H2 pour les parties), listes, liens, citations, code et photos. Les H2 forment le sommaire.' },
       author: { label: 'Auteur', placeholder: 'KmerHosting Editorial Team' },
+      publishedOn: { label: 'Date de publication', description: 'Affichée sur l’article. Vide : la date de création. Ne pas changer lors d’une mise à jour.' },
+      updatedOn: { label: 'Date de mise à jour', description: 'À remplir seulement quand le texte a changé. Vide : aucune mise à jour n’est affichée.' },
       readingTime: { label: 'Temps de lecture (min)' },
       featured: { label: 'À la une', description: 'Met l’article en tête de la page d’accueil.' },
       seoTitle: { label: 'Titre pour Google', description: 'Facultatif. Environ 60 caractères. Vide : le titre est utilisé.' },
@@ -54,6 +56,7 @@ const LAYOUTS: Record<string, Layout> = {
       [['cover', 6], ['coverCredit', 6]],
       [['content', 12]],
       [['author', 4], ['readingTime', 4], ['featured', 4]],
+      [['publishedOn', 6], ['updatedOn', 6]],
       [['seoTitle', 12]],
       [['seoDescription', 12]],
       [['translationStatus', 6]],

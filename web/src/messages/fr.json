@@ -25,6 +25,8 @@
   "seeAllOf": "Tout voir : {title}",
   "noArticles": "Aucun article pour le moment.",
   "by": "Par {author}",
+  "published": "Publié le {date}",
+  "updated": "Mis à jour le {date}",
   "minRead": "{n} min de lecture",
   "inThisArticle": "Dans cet article",
   "moreArticles": "Autres articles",

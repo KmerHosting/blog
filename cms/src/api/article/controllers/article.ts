@@ -5,8 +5,9 @@ import { blogLocale } from '../../../locales';
 const ARTICLE = 'api::article.article';
 
 const time = (article: object) => {
-  const { publishedAt, createdAt } = article as { publishedAt?: string; createdAt?: string };
-  return Date.parse(publishedAt ?? createdAt ?? '');
+  // publishedAt moves at every new publication; the article keeps its first date.
+  const { publishedOn, createdAt } = article as { publishedOn?: string; createdAt?: string };
+  return Date.parse(publishedOn ?? createdAt ?? '');
 };
 
 // Fields that only matter to the translation work stay out of the public answers.

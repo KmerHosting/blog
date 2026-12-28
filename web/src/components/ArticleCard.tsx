@@ -6,16 +6,33 @@ import { format, messages } from '@/lib/messages';
 import { blogPath } from '@/lib/site';
 import { localeOf, type Article } from '@/lib/strapi';
 
-/** Date and reading time, in the language of the page. */
-export function ArticleDate({ article, locale }: { article: Article; locale: Locale }) {
+/** First publication of an article, and its last real update when there is one. */
+export function articleDates(article: Article) {
+  const published = article.publishedOn ?? article.createdAt?.slice(0, 10) ?? article.publishedAt?.slice(0, 10);
+  const updated = article.updatedOn && article.updatedOn !== published ? article.updatedOn : undefined;
+  return { published, updated };
+}
+
+/** Date and reading time, in the language of the page. `full` names the publication and the update. */
+export function ArticleDate({ article, locale, full = false }: { article: Article; locale: Locale; full?: boolean }) {
+  const { published, updated } = articleDates(article);
+  const day = (value: string) => new Date(value).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' });
+  const time = (value: string, text: string) => {
+    const [before, after] = text.split('{date}');
+    return (
+      <span>
+        {before}
+        <time dateTime={value}>{day(value)}</time>
+        {after}
+      </span>
+    );
+  };
+  const t = messages(locale);
   return (
     <span className="np-date">
-      {article.publishedAt ? (
-        <time dateTime={article.publishedAt}>
-          {new Date(article.publishedAt).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' })}
-        </time>
-      ) : null}
-      <span>{format(messages(locale).minRead, { n: article.readingTime })}</span>
+      {published ? time(published, full ? t.published : '{date}') : null}
+      {full && updated ? time(updated, t.updated) : null}
+      <span>{format(t.minRead, { n: article.readingTime })}</span>
     </span>
   );
 }

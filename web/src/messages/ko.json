@@ -25,6 +25,8 @@
   "seeAllOf": "모두 보기: {title}",
   "noArticles": "아직 글이 없습니다.",
   "by": "글: {author}",
+  "published": "게시일: {date}",
+  "updated": "업데이트: {date}",
   "minRead": "{n}분 분량",
   "inThisArticle": "이 글의 내용",
   "moreArticles": "다른 글",

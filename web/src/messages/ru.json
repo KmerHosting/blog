@@ -25,6 +25,8 @@
   "seeAllOf": "Смотреть все: {title}",
   "noArticles": "Статей пока нет.",
   "by": "Автор: {author}",
+  "published": "Опубликовано {date}",
+  "updated": "Обновлено {date}",
   "minRead": "{n} мин чтения",
   "inThisArticle": "В этой статье",
   "moreArticles": "Другие статьи",

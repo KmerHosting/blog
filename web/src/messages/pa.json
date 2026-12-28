@@ -25,6 +25,8 @@
   "seeAllOf": "ਸਭ ਦੇਖੋ: {title}",
   "noArticles": "ਅਜੇ ਕੋਈ ਲੇਖ ਨਹੀਂ।",
   "by": "ਲੇਖਕ: {author}",
+  "published": "ਪ੍ਰਕਾਸ਼ਿਤ: {date}",
+  "updated": "ਅੱਪਡੇਟ: {date}",
   "minRead": "ਪੜ੍ਹਨ ਲਈ {n} ਮਿੰਟ",
   "inThisArticle": "ਇਸ ਲੇਖ ਵਿੱਚ",
   "moreArticles": "ਹੋਰ ਲੇਖ",

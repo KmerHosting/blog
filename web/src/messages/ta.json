@@ -25,6 +25,8 @@
   "seeAllOf": "அனைத்தையும் காண்க: {title}",
   "noArticles": "இன்னும் கட்டுரைகள் இல்லை.",
   "by": "எழுதியவர்: {author}",
+  "published": "வெளியீடு: {date}",
+  "updated": "புதுப்பிப்பு: {date}",
   "minRead": "{n} நிமிட வாசிப்பு",
   "inThisArticle": "இந்தக் கட்டுரையில்",
   "moreArticles": "மேலும் கட்டுரைகள்",

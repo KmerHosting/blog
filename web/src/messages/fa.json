@@ -25,6 +25,8 @@
   "seeAllOf": "مشاهده همه: {title}",
   "noArticles": "هنوز مطلبی منتشر نشده است.",
   "by": "نویسنده: {author}",
+  "published": "انتشار: {date}",
+  "updated": "به‌روزرسانی: {date}",
   "minRead": "زمان مطالعه: {n} دقیقه",
   "inThisArticle": "در این مقاله",
   "moreArticles": "مقاله‌های بیشتر",

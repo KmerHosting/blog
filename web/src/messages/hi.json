@@ -25,6 +25,8 @@
   "seeAllOf": "सभी देखें: {title}",
   "noArticles": "अभी कोई लेख नहीं है।",
   "by": "लेखक: {author}",
+  "published": "प्रकाशित: {date}",
+  "updated": "अपडेट: {date}",
   "minRead": "{n} मिनट में पढ़ें",
   "inThisArticle": "इस लेख में",
   "moreArticles": "और लेख",
