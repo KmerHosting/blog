@@ -25,6 +25,8 @@
   "seeAllOf": "అన్నీ చూడండి: {title}",
   "noArticles": "ఇంకా వ్యాసాలు లేవు.",
   "by": "రచయిత: {author}",
+  "published": "ప్రచురణ: {date}",
+  "updated": "నవీకరణ: {date}",
   "minRead": "{n} నిమిషాల పఠనం",
   "inThisArticle": "ఈ వ్యాసంలో",
   "moreArticles": "మరిన్ని వ్యాసాలు",

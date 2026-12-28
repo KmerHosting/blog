@@ -3,7 +3,7 @@ import { draftMode } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { articleHeadings } from '@/components/ArticleBlocks';
 import ArticleBody from '@/components/ArticleBody';
-import ArticleCard, { ArticleDate } from '@/components/ArticleCard';
+import ArticleCard, { ArticleDate, articleDates } from '@/components/ArticleCard';
 import ArticleTocCompact, { ArticleOutline } from '@/components/ArticleToc';
 import FollowLinks from '@/components/FollowLinks';
 import Photo from '@/components/Photo';
@@ -37,7 +37,7 @@ export async function articleMetadata(locale: Locale, slug: string): Promise<Met
       path: `/articles/${article.slug}`,
       locale,
       version: article.updatedAt ?? article.publishedAt,
-      article: { publishedTime: article.publishedAt, modifiedTime: article.updatedAt ?? article.publishedAt, section: messages(locale)[SECTION_KEY[sectionOf(article)]] },
+      article: { publishedTime: articleDates(article).published, modifiedTime: articleDates(article).updated ?? articleDates(article).published, section: messages(locale)[SECTION_KEY[sectionOf(article)]] },
     }),
   };
 }
@@ -72,8 +72,8 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
       image: shareImage(article.slug, article.updatedAt ?? article.publishedAt, locale),
       articleSection: sectionName,
       inLanguage: locale,
-      datePublished: article.publishedAt,
-      dateModified: article.updatedAt ?? article.publishedAt,
+      datePublished: articleDates(article).published,
+      dateModified: articleDates(article).updated ?? articleDates(article).published,
       author: { '@type': 'Organization', name: article.author, url: blogUrl(locale, '/about') },
       publisher: { '@type': 'Organization', '@id': 'https://kmerhosting.com/#organization', name: 'KmerHosting', url: 'https://kmerhosting.com/' },
       mainEntityOfPage: url,
@@ -105,7 +105,7 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
           <div className="np-byline">
             <div>
               <p>{format(t.by, { author: article.author })}</p>
-              <ArticleDate article={article} locale={locale} />
+              <ArticleDate article={article} locale={locale} full />
             </div>
             <ShareLinks title={article.title} url={url} />
           </div>

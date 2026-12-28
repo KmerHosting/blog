@@ -32,6 +32,10 @@ export type Article = {
   featured?: boolean;
   publishedAt?: string;
   updatedAt?: string;
+  createdAt?: string;
+  /** Set by the editor. publishedAt and updatedAt move at every save, so they are not shown. */
+  publishedOn?: string | null;
+  updatedOn?: string | null;
   seoTitle?: string;
   seoDescription?: string;
 };

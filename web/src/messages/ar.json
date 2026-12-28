@@ -25,6 +25,8 @@
   "seeAllOf": "عرض الكل: {title}",
   "noArticles": "لا توجد مقالات بعد.",
   "by": "بقلم {author}",
+  "published": "نُشر في {date}",
+  "updated": "حُدّث في {date}",
   "minRead": "مدة القراءة: {n} دقيقة",
   "inThisArticle": "في هذا المقال",
   "moreArticles": "مزيد من المقالات",

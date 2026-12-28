@@ -25,6 +25,8 @@
   "seeAllOf": "Alles bekijken: {title}",
   "noArticles": "Nog geen artikelen.",
   "by": "Door {author}",
+  "published": "Gepubliceerd op {date}",
+  "updated": "Bijgewerkt op {date}",
   "minRead": "{n} min. leestijd",
   "inThisArticle": "In dit artikel",
   "moreArticles": "Meer artikelen",

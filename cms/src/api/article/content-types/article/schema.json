@@ -115,6 +115,22 @@
         }
       }
     },
+    "publishedOn": {
+      "type": "date",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "updatedOn": {
+      "type": "date",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "readingTime": {
       "type": "integer",
       "min": 1,

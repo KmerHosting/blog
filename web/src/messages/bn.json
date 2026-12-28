@@ -25,6 +25,8 @@
   "seeAllOf": "সব দেখুন: {title}",
   "noArticles": "এখনও কোনো লেখা নেই।",
   "by": "লিখেছেন {author}",
+  "published": "প্রকাশিত: {date}",
+  "updated": "হালনাগাদ: {date}",
   "minRead": "পড়তে {n} মিনিট",
   "inThisArticle": "এই লেখায়",
   "moreArticles": "আরও লেখা",

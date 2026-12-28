@@ -25,6 +25,8 @@
   "seeAllOf": "Tümünü gör: {title}",
   "noArticles": "Henüz makale yok.",
   "by": "Yazar: {author}",
+  "published": "Yayın tarihi: {date}",
+  "updated": "Güncelleme: {date}",
   "minRead": "{n} dk okuma",
   "inThisArticle": "Bu makalede",
   "moreArticles": "Diğer makaleler",

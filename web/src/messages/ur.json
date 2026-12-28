@@ -25,6 +25,8 @@
   "seeAllOf": "سب دیکھیں: {title}",
   "noArticles": "ابھی کوئی مضمون نہیں۔",
   "by": "از {author}",
+  "published": "اشاعت: {date}",
+  "updated": "تازہ کاری: {date}",
   "minRead": "{n} منٹ کا مطالعہ",
   "inThisArticle": "اس مضمون میں",
   "moreArticles": "مزید مضامین",

@@ -25,6 +25,8 @@
   "seeAllOf": "Xem tất cả: {title}",
   "noArticles": "Chưa có bài viết nào.",
   "by": "Tác giả: {author}",
+  "published": "Đăng ngày {date}",
+  "updated": "Cập nhật ngày {date}",
   "minRead": "{n} phút đọc",
   "inThisArticle": "Trong bài viết này",
   "moreArticles": "Bài viết khác",
