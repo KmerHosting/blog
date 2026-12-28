@@ -26,8 +26,9 @@ export async function articleMetadata(locale: Locale, slug: string): Promise<Met
   const title = article.seoTitle || article.title;
   const description = article.seoDescription || article.excerpt;
   return {
-    // Some SEO titles already end with the brand: do not add it twice.
-    title: title.includes('KmerHosting') ? { absolute: title } : title,
+    // Some SEO titles already end with the brand: do not add it twice. A long one goes without it,
+    // so that search results do not cut it.
+    title: title.includes('KmerHosting') || `${title} | ${messages(locale).siteTitle}`.length > 65 ? { absolute: title } : title,
     description,
     alternates: articleAlternates(locale, article.slug, article.versions),
     ...shareMetadata({

@@ -12,6 +12,7 @@ export async function pageAlternates(locale: Locale, path: string): Promise<NonN
   const live = await getLiveLocales();
   return {
     canonical: blogPath(locale, path),
+    ...(locale === SOURCE ? { types: { 'application/rss+xml': blogPath(SOURCE, '/rss.xml') } } : {}),
     languages: { ...Object.fromEntries(live.map((code) => [code, blogPath(code, path)])), 'x-default': blogPath(SOURCE, path) },
   };
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArticleBody from '@/components/ArticleBody';
+import ListData from '@/components/ListData';
 import Photo from '@/components/Photo';
 import type { Locale } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
@@ -33,6 +34,7 @@ export default async function AboutView({ locale }: { locale: Locale }) {
   ];
   return (
     <article className="kh-article" aria-labelledby="about-title">
+      <ListData type="AboutPage" locale={locale} path="/about" name={about?.title || t.aboutTitle} description={about?.intro || t.aboutTitle} />
       <header className={about?.cover?.url ? 'np-hero' : 'np-hero np-hero--plain'}>
         <Photo image={about?.cover} sizes="100vw" priority />
         <div className="np-hero__text">

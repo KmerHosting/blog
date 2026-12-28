@@ -10,7 +10,7 @@ import { getIndex, type IndexEntry } from '@/lib/strapi';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const index = await getIndex().catch(() => [] as IndexEntry[]);
   const live: Locale[] = [SOURCE, ...new Set(index.map((entry) => entry.locale).filter((locale) => locale !== SOURCE))];
-  const date = (entry: IndexEntry) => new Date(entry.updatedAt ?? entry.publishedAt ?? Date.now());
+  const date = (entry: IndexEntry) => new Date(entry.updatedOn ?? entry.publishedOn ?? entry.publishedAt ?? Date.now());
   const newest = (locale: Locale) => index.filter((entry) => entry.locale === locale).map(date).sort((a, b) => b.getTime() - a.getTime())[0];
   const languages = (path: string) => ({ ...Object.fromEntries(live.map((locale) => [locale, blogUrl(locale, path)])), 'x-default': blogUrl(SOURCE, path) });
 

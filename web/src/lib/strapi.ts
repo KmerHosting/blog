@@ -44,7 +44,7 @@ export type Article = {
 export type Version = { locale: Locale; slug: string; updatedAt?: string };
 export type ArticleWithVersions = Article & { versions: Version[] };
 /** One entry of the index of every published article in every language. */
-export type IndexEntry = { documentId: string; locale: Locale; slug: string; updatedAt?: string; publishedAt?: string };
+export type IndexEntry = { documentId: string; locale: Locale; slug: string; updatedAt?: string; publishedAt?: string; publishedOn?: string | null; updatedOn?: string | null };
 
 export type AboutPage = {
   title: string;
@@ -106,7 +106,7 @@ export async function getArticle(locale: Locale, slug: string): Promise<ArticleW
 
 /** Every published article in every language (sitemap, language links). */
 export async function getIndex(): Promise<IndexEntry[]> {
-  const payload = await getJson<{ data: { documentId: string; locale: string; slug: string; updatedAt?: string; publishedAt?: string }[] }>('/api/public-article-index');
+  const payload = await getJson<{ data: (Omit<IndexEntry, 'locale'> & { locale: string })[] }>('/api/public-article-index');
   return (payload.data ?? []).flatMap((entry) => (isLocale(entry.locale) ? [{ ...entry, locale: entry.locale }] : []));
 }
 

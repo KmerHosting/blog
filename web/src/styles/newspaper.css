@@ -74,7 +74,7 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 /* ---- Page titles ---- */
 .page-main { margin-block-start: 0; }
 .np-masthead { display: grid; gap: 0.75rem; padding-block: 2.5rem 2rem; }
-.page-main .np-masthead h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+.page-main .np-masthead :is(h1, .np-masthead__title) { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
 .page-main .np-masthead p { max-inline-size: 34rem; margin: 0; color: var(--cds-text-secondary); font-size: 1.0625rem; line-height: 1.5; }
 
 /* ---- Home: the title of the blog beside its featured article, inside the page width.
@@ -265,7 +265,7 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 .np-skel .np-intro__eyebrow { inline-size: min(100%, 14rem); }
 .np-skel .np-intro__sections { inline-size: min(100%, 18rem); line-height: 2.5rem; }
 .np-skel .np-feature__photo.cds--skeleton__placeholder { inline-size: 100%; block-size: auto; border-radius: var(--kh-radius-lg, 1rem); }
-.np-skel :is(.np-masthead h1, .np-strip__head h2) { inline-size: min(100%, 16rem); }
+.np-skel :is(.np-masthead__title, .np-strip__head h2) { inline-size: min(100%, 16rem); }
 .np-skel .np-masthead p { inline-size: 100%; }
 .np-skel .np-date { display: block; }
 .np-skel .np-card__text { flex: 1; }

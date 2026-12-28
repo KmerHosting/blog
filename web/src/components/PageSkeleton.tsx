@@ -51,7 +51,7 @@ function Hero() {
 
 const Masthead = () => (
   <div className="np-masthead">
-    <h1><Lines widths={[100]} /></h1>
+    <div className="np-masthead__title"><Lines widths={[100]} /></div>
     <p><Lines widths={[90]} /></p>
   </div>
 );
