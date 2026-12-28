@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from '@carbon/icons-react';
 import ArticleCard, { ArticleDate, articlePath } from '@/components/ArticleCard';
+import ListData from '@/components/ListData';
 import Photo from '@/components/Photo';
 import Showcase from '@/components/Showcase';
 import type { Locale } from '@/lib/i18n';
@@ -78,6 +79,7 @@ export default async function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <ListData locale={locale} path="/" name={texts.homeTitle} description={texts.homeIntro} articles={articles} />
       <section className="np-intro" aria-labelledby="home-title">
         <div className="np-intro__inner">
           <div className="np-intro__text">

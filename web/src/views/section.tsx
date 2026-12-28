@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ArticleCard from '@/components/ArticleCard';
+import ListData from '@/components/ListData';
 import type { Locale } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { pageAlternates } from '@/lib/seo';
@@ -29,6 +30,7 @@ export default async function SectionView({ section, locale }: { section: Sectio
   const [first, ...rest] = all.filter((article) => sectionOf(article) === section);
   return (
     <section className="np-page" aria-labelledby="section-title">
+      <ListData locale={locale} path={KEYS[section].path} name={texts[KEYS[section].title]} description={texts[KEYS[section].intro]} articles={first ? [first, ...rest] : []} />
       <header className="np-masthead">
         <h1 id="section-title">{texts[KEYS[section].title]}</h1>
         <p>{texts[KEYS[section].intro]}</p>

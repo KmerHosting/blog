@@ -66,7 +66,7 @@ export default factories.createCoreController(ARTICLE, ({ strapi }) => ({
   },
   /** Every published article in every language, for the sitemap and language links. */
   async publicIndex() {
-    const entries = await strapi.documents(ARTICLE).findMany({ status: 'published', locale: '*', limit: 10000, fields: ['slug', 'locale', 'updatedAt', 'publishedAt'] });
-    return { data: entries.map(({ documentId, locale, slug, updatedAt, publishedAt }) => ({ documentId, locale, slug, updatedAt, publishedAt })) };
+    const entries = await strapi.documents(ARTICLE).findMany({ status: 'published', locale: '*', limit: 10000, fields: ['slug', 'locale', 'updatedAt', 'publishedAt', 'publishedOn', 'updatedOn'] });
+    return { data: entries.map(({ documentId, locale, slug, updatedAt, publishedAt, publishedOn, updatedOn }) => ({ documentId, locale, slug, updatedAt, publishedAt, publishedOn, updatedOn })) };
   },
 }));
