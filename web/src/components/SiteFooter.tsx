@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import LanguageMenu from '@/components/LanguageMenu';
-import { type Locale } from '@/lib/i18n';
+import { SOURCE, type Locale } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { at, blogPath, mainSite } from '@/lib/site';
 import { getLiveLocales, getPageTexts } from '@/lib/strapi';
@@ -23,7 +23,11 @@ export default async function SiteFooter({ locale }: { locale: Locale }) {
           <p>{footerText}</p>
         </div>
         <nav aria-label={t.blogPages} className="np-footer__nav">
-          <ul>{blog.map(([label, href]) => <li key={href}><Link prefetch={false} href={blogPath(locale, href)}>{label}</Link></li>)}</ul>
+          <ul>
+            {blog.map(([label, href]) => <li key={href}><Link prefetch={false} href={blogPath(locale, href)}>{label}</Link></li>)}
+            {/* One feed for the whole blog, in English (app/(en)/blog/rss.xml). */}
+            <li><a href={blogPath(SOURCE, '/rss.xml')} hrefLang={SOURCE}>RSS</a></li>
+          </ul>
         </nav>
         <div className="np-footer__language">
           <h2>{t.language}</h2>
