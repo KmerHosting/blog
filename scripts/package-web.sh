@@ -22,6 +22,9 @@ rm -rf -- "$stage/app/public"
 cp -r "$root/web/public" "$stage/app/public"
 cp -r "$root/web/.next/static" "$stage/app/.next/static"
 cp "$root/web/scripts/warm.mjs" "$stage/app/"
+# These pages were built against an empty CMS. Next.js counts their age from the date of the file: past a
+# year it does not show them, so the first reader already gets the real articles.
+find "$stage/app/.next/server/app" -type f -exec touch -d 2000-01-01T00:00:00Z {} +
 install -D -m 0755 "$root/deploy/bin/blog-web" "$stage/bin/blog-web"
 archive
 
@@ -33,11 +36,12 @@ node "$root/web/scripts/mock-cms.mjs" "$cms" & pids+=($!)
 env -i PATH="$PATH" PORT="$port" STRAPI_INTERNAL_URL="http://127.0.0.1:$cms" "$check/bin/blog-web" > "$work/server.log" 2>&1 & pids+=($!)
 site="http://127.0.0.1:$port"
 wait_for "$site/blog"
-for _ in $(seq 1 30); do grep -q 'Refreshed' "$work/server.log" && break; sleep 1; done
-sleep 2
 for page in /blog /blog/news /blog/rss.xml /blog/sitemap.xml; do
-  curl -fsS "$site$page" | grep -q 'an-article-of-the-check' || fail "$page does not show the article of the CMS"
+  curl -fsS "$site$page" -o "$work/page"
+  grep -q 'an-article-of-the-check' "$work/page" || fail "$page does not show the article of the CMS"
 done
+for _ in $(seq 1 30); do grep -q 'Prepared' "$work/server.log" && break; sleep 1; done
+grep -q 'Prepared' "$work/server.log" || fail "the pages were not prepared at start"
 style="$(curl -fsS "$site/blog" | grep -oE '/blog/_next/static/[^"]+\.css' | head -n1 || true)"
 [[ -n "$style" ]] || fail "no style sheet in /blog"
 for file in "$style" /blog/brand/logo-blue-transparent.png; do

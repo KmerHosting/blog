@@ -32,7 +32,7 @@ archive() {
   found="$(find "$stage" \( -name '.env' -o -name '.env.*' -o -name '*.db' -o -name '*.sqlite*' \) -not -path '*/node_modules/*' -print)"
   [[ -z "$found" ]] || fail "must not be in the archive: $found"
   tar -C "$stage" --owner=0 --group=0 --numeric-owner --sort=name --mode='u=rwX,go=rX' \
-    --mtime="@$(git -C "$root" show -s --format=%ct HEAD)" -cf - . | gzip -9n > "$work/$asset"
+    --clamp-mtime --mtime="@$(git -C "$root" show -s --format=%ct HEAD)" -cf - . | gzip -9n > "$work/$asset"
 }
 
 unpack() { check="$work/check"; mkdir "$check"; tar -xzf "$work/$asset" -C "$check"; }
