@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs a release of a KmerHosting service on its server, with no compiler there. The same script
-# as KmerHosting/forum, with two more settings for the two services of the blog: KH_SAME_CONTENT and
-# KH_AFTER.
+# as KmerHosting/forum, with three more settings for the two services of the blog: KH_SAME_CONTENT,
+# KH_BY_HAND and KH_AFTER.
 #
 #   release-deploy.sh /etc/kmerhosting/<service>.release.env [tag]
 #   release-deploy.sh /etc/kmerhosting/<service>.release.env /root/<asset>.tar.gz
@@ -39,11 +39,14 @@ KH_TOKEN_FILE="${KH_TOKEN_FILE:-}"    # private repository: a file of root that 
 # 1: the release also has a <asset>.content file; when it is the same as the CONTENT of the live build,
 # nothing is downloaded or restarted, and the release counts as installed.
 KH_SAME_CONTENT="${KH_SAME_CONTENT:-0}"
+# 1: the latest release is never installed by itself, only a tag or an archive given by hand. With
+# KH_SAME_CONTENT, a release that does not change this service still counts as installed.
+KH_BY_HAND="${KH_BY_HAND:-0}"
 # The releases folder of a service that goes first: the latest release waits until that service has it
 # (a tag given by hand does not wait).
 KH_AFTER="${KH_AFTER:-}"
 tag="${2:-${KH_TAG:-latest}}"
-[[ "$tag" == latest ]] || KH_AFTER=""
+[[ "$tag" == latest ]] || { KH_AFTER=""; KH_BY_HAND=0; }
 gh="${KH_GITHUB:-https://github.com}"           # these three are overridable for tests only
 api="${KH_GITHUB_API:-https://api.github.com}"
 locks="${KH_LOCK_DIR:-/run/lock}"
@@ -142,6 +145,10 @@ if [[ -z "$archive" && -z "$KH_TOKEN_FILE" && "$KH_SAME_CONTENT" == 1 && "${KH_F
   && cmp -s "$work/content" "$KH_LINK/CONTENT" && curl -fs --max-time 5 -o /dev/null "$KH_HEALTH_URL"; then
   printf '%s\n' "$tag" > "$state.new" && mv -f "$state.new" "$state"
   log "$name: nothing changed in $tag, the live build stays."
+  exit 0
+fi
+if [[ "$KH_BY_HAND" == 1 ]]; then
+  log "$name: $tag changes this service, or its files are not there yet. Install it by hand: $(basename "$0") $config $tag"
   exit 0
 fi
 

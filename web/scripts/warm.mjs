@@ -25,11 +25,24 @@ async function warm() {
     console.warn('The CMS or the blog did not answer: pages are prepared at their first visit.');
     return;
   }
-  for (const page of pages) {
+  const seen = new Set();
+  const prepare = async (page) => {
+    if (seen.has(page)) return '';
+    seen.add(page);
     const response = await fetch(site + page, { signal: AbortSignal.timeout(20000) }).catch(() => null);
-    await response?.body?.cancel();
+    return (await response?.text().catch(() => '')) ?? '';
+  };
+  let sitemap = '';
+  for (const page of pages) {
+    const body = await prepare(page);
+    if (page.endsWith('/sitemap.xml')) sitemap = body;
   }
-  console.log(`Prepared ${pages.length} pages from the CMS.`);
+  // The first page and the lists of the other languages. Articles are written at their first visit.
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const { pathname } = new URL(url);
+    if (!pathname.includes('/articles/')) await prepare(pathname);
+  }
+  console.log(`Prepared ${seen.size} pages from the CMS.`);
 }
 
 warm().catch((error) => console.warn('Pages not prepared at start:', error));

@@ -78,8 +78,9 @@ restarts() { grep -c "^$1$" "$T/run/restarts" || true; }
 
 make web v1.0.0 - good; make cms v1.0.0 A good
 deploy web && [[ "$(answer web)" == v1.0.0 ]] || fail "the web server alone, before the CMS is installed this way"
-deploy cms && [[ "$(answer cms)" == v1.0.0 ]] || fail "the first CMS"
-ok "both are installed from the latest release, without a token"
+deploy cms && grep -q "by hand" "$T/out" && [[ ! -e "$T/var/cms/current" ]] || fail "the CMS was installed by itself"
+deploy cms v1.0.0 && [[ "$(answer cms)" == v1.0.0 ]] || fail "the first CMS"
+ok "both are installed without a token, the CMS only when its release is named"
 
 make web v1.1.0 - good; make cms v1.1.0 A good; latest v1.1.0
 deploy web && grep -q 'waits' "$T/out" && [[ "$(answer web)" == v1.0.0 ]] || fail "the web server went before the CMS"
@@ -90,14 +91,15 @@ deploy web && [[ "$(answer web)" == v1.1.0 ]] || fail "v1.1.0 of the web server"
 ok "an unchanged CMS is neither downloaded nor restarted"
 
 make web v1.2.0 - good; make cms v1.2.0 B broken; latest v1.2.0
-if deploy cms; then fail "a CMS that does not start was accepted"; fi
+deploy cms && grep -q "by hand" "$T/out" && [[ "$(answer cms)" == v1.0.0 && "$(restarts cms)" == 1 ]] || fail "a changed CMS was installed by itself"
+if deploy cms v1.2.0; then fail "a CMS that does not start was accepted"; fi
 [[ "$(answer cms)" == v1.0.0 ]] || fail "the previous CMS is not back"
-deploy cms && grep -q 'failed here before' "$T/out" || fail "a failed CMS was tried again"
+deploy cms v1.2.0 && grep -q 'failed here before' "$T/out" || fail "a failed CMS was tried again"
 deploy web && grep -q 'waits' "$T/out" && [[ "$(answer web)" == v1.1.0 ]] || fail "the web server went without its CMS"
-ok "a CMS that fails goes back, and the web server stays with it"
+ok "a changed CMS waits for a hand; one that fails goes back, and the web server stays with it"
 
 make web v1.3.0 - broken; make cms v1.3.0 C good; latest v1.3.0
-deploy cms && [[ "$(answer cms)" == v1.3.0 ]] || fail "a changed CMS was not installed"
+deploy cms v1.3.0 && [[ "$(answer cms)" == v1.3.0 ]] || fail "a changed CMS was not installed"
 if deploy web; then fail "a web server that does not start was accepted"; fi
 [[ "$(answer web)" == v1.1.0 ]] || fail "the previous web server is not back"
 ok "a changed CMS is installed; a web server that fails goes back"

@@ -1,6 +1,7 @@
-# Installs the latest release of the blog from GitHub, the CMS first (only when it changed), then the
-# web server: download, SHA-256 check, switch, health check, switch back on failure. Started by the
-# timer, or by hand: systemctl start blog.kmerhosting.com-release-deploy
+# Installs the web server of the latest release of the blog from GitHub: download, SHA-256 check, switch,
+# health check, switch back on failure. The first command never changes the CMS: it notes that a release
+# leaves it as it is, or asks for an installation by hand. Started by the timer, or by hand:
+# systemctl start blog.kmerhosting.com-release-deploy
 [Unit]
 Description=Deploy the latest blog release from GitHub
 After=network-online.target

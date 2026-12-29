@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts the CMS of this release. BLOG_NODE: the Node.js 24 to use. ENV_PATH: its settings file.
+# Starts the CMS of this release. BLOG_NODE: the Node.js 24 to use, when it is not `node`. ENV_PATH: its settings file.
 # DATABASE_FILENAME and PUBLIC_DIR: full paths of the database and of the public folder.
 # The database and the uploaded files are outside the release: when one of them is missing, the CMS
 # does not start, instead of starting empty.
