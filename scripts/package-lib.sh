@@ -13,7 +13,13 @@ start() {
   [[ -z "$(git -C "$root" status --porcelain)" || "${KH_ALLOW_DIRTY:-0}" == 1 ]] || fail "commit your changes first (KH_ALLOW_DIRTY=1 to go on)"
   work="$(mktemp -d)"; stage="$work/stage"; mkdir "$stage"
   pids=()
-  trap 'for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done; chmod -R u+w "$work" 2>/dev/null || true; rm -rf -- "$work"' EXIT
+  trap clean EXIT
+}
+clean() {
+  local pid
+  for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done
+  chmod -R u+w "$work" 2>/dev/null || true
+  rm -rf -- "$work"
 }
 
 archive() {
