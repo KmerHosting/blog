@@ -1,3 +1,4 @@
+import { statSync } from 'fs';
 import path from 'path';
 import type { Core } from '@strapi/strapi';
 import { isDatabaseClientKind } from '@strapi/database';
@@ -9,6 +10,13 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
     throw new Error(
       `Unsupported DATABASE_CLIENT: ${client}. Use "postgres", "mysql", or "sqlite".`
     );
+  }
+
+  // Relative to the CMS folder, or a full path: in production the database is outside the release.
+  const filename = path.resolve(__dirname, '..', '..', env('DATABASE_FILENAME', '.tmp/data.db'));
+  // SQLite creates a missing file. In production that would put an empty blog online.
+  if (client === 'sqlite' && env.bool('DATABASE_MUST_EXIST', false) && !statSync(filename, { throwIfNoEntry: false })?.size) {
+    throw new Error(`The database ${filename} is missing or empty. The CMS does not start without it.`);
   }
 
   const connections: Record<Core.Config.Database.ClientKind, Core.Config.Database['connection']> = {
@@ -55,7 +63,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
     sqlite: {
       client: 'sqlite',
       connection: {
-        filename: path.join(__dirname, '..', '..', env('DATABASE_FILENAME', '.tmp/data.db')),
+        filename,
       },
       useNullAsDefault: true,
     },

@@ -26,7 +26,7 @@ reviewed stays offline.
 
 ## The agent's work
 
-On the VPS, from `/opt/blog.kmerhosting.com/cms` (Node 24):
+On the VPS, from `/var/lib/blog.kmerhosting.com/cms/current/app` (Node 24):
 
 ```bash
 export BLOG_CMS_URL=http://127.0.0.1:1337 BLOG_TRANSLATION_TOKEN=...
