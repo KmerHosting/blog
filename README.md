@@ -15,6 +15,8 @@ Run the CMS and frontend independently with Node 24. The frontend reads STRAPI_I
 
 ## Production
 
+Releases are built by GitHub and installed by the server on its own, a few minutes after a merge into `main`: [DEPLOY-PROD.md](DEPLOY-PROD.md).
+
 The VPS uses:
 - blog.kmerhosting.com-cms.service on 127.0.0.1:1337
 - blog.kmerhosting.com-web.service on 127.0.0.1:3000

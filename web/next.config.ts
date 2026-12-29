@@ -10,6 +10,13 @@ const media = process.env.MEDIA_ORIGIN ?? 'http://127.0.0.1:1337';
  * server maps back to /_next. Nginx only has to send /blog and /<language>/blog here.
  */
 const nextConfig: NextConfig = {
+  // The release archive holds server.js and only the packages it needs (scripts/package-web.sh).
+  output: 'standalone',
+  outputFileTracingRoot: import.meta.dirname,
+  // Read from the disk by the picture of a shared page.
+  outputFileTracingIncludes: {
+    '/blog/share/\\[name\\]': ['./src/styles/fonts/google-sans-flex-latin-*-normal.woff', './public/blog/brand/logo-white-transparent.png'],
+  },
   assetPrefix: '/blog',
   poweredByHeader: false,
   compress: true,

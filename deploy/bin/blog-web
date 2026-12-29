@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts the web server of this release. BLOG_NODE: the Node.js 24 to use, when it is not `node`. Settings: web.env.
+set -eu
+app="$(dirname "$(readlink -f "$0")")/../app"
+node="${BLOG_NODE:-node}"
+case "$("$node" --version)" in
+  v24.*) ;;
+  *) echo "The blog needs Node.js 24: $node is $("$node" --version)." >&2; exit 1 ;;
+esac
+export NODE_ENV=production PORT="${PORT:-3000}" HOSTNAME="${BLOG_HOST:-127.0.0.1}"
+cd "$app"
+exec "$node" --import ./warm.mjs server.js

@@ -1,0 +1,76 @@
+name: Release artifacts
+
+# The production server builds nothing: each release carries the built web server and the built CMS,
+# each with its SHA-256. release.yml runs this after a release is published; it can also be run by hand
+# for an existing tag. deploy/release-deploy.sh installs them (DEPLOY-PROD.md). This deploys nothing.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build (for example v1.2.3)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-artifacts-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and attach (${{ matrix.part }})
+    # The Ubuntu of the production server, and its version of Node.js.
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [web, cms]
+    env:
+      TAG: ${{ inputs.tag }}
+      PART: ${{ matrix.part }}
+    steps:
+      - name: Check the tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.+-][0-9A-Za-z.+-]+)?$ ]] || { echo "::error::Not a release tag: $TAG"; exit 1; }
+
+      - name: Check out the release
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: The tag is the version of the code
+        run: test "$TAG" = "v$(cat version.txt)"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install the packages of the lock file
+        working-directory: ${{ matrix.part }}
+        run: npm ci
+
+      - name: Build, package and check
+        run: scripts/package-$PART.sh release
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          # The archive first: servers wait for the .sha256, so they never take a half upload.
+          asset="release/kmerhosting-blog-$PART-x86_64-linux.tar.gz"
+          files=("$asset"); [[ ! -f "$asset.content" ]] || files+=("$asset.content")
+          for file in "${files[@]}" "$asset.sha256"; do
+            gh release upload "$TAG" "$file" --clobber --repo "$GITHUB_REPOSITORY"
+          done

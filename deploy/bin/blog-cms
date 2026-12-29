@@ -1,0 +1,17 @@
+#!/bin/sh
+# Starts the CMS of this release. BLOG_NODE: the Node.js 24 to use, when it is not `node`. ENV_PATH: its settings file.
+# DATABASE_FILENAME and PUBLIC_DIR: full paths of the database and of the public folder.
+# The database and the uploaded files are outside the release: when one of them is missing, the CMS
+# does not start, instead of starting empty.
+set -eu
+app="$(dirname "$(readlink -f "$0")")/../app"
+node="${BLOG_NODE:-node}"
+case "$("$node" --version)" in
+  v24.*) ;;
+  *) echo "The CMS needs Node.js 24: $node is $("$node" --version)." >&2; exit 1 ;;
+esac
+[ -d "${PUBLIC_DIR:?PUBLIC_DIR is not set}/uploads" ] || { echo "The folder of the uploaded files is missing: $PUBLIC_DIR/uploads" >&2; exit 1; }
+# DATABASE_MUST_EXIST=false only to create the database of a new blog.
+export NODE_ENV=production DATABASE_MUST_EXIST="${DATABASE_MUST_EXIST:-true}" STRAPI_DISABLE_UPDATE_NOTIFICATION=true
+cd "$app"
+exec "$node" node_modules/@strapi/strapi/bin/strapi.js start
