@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/KmerHosting/blog/compare/v0.4.0...v0.5.0) (2026-12-30)
+
+
+### Features
+
+* moving home page, quieter header and one picture per screen ([#54](https://github.com/KmerHosting/blog/issues/54)) ([67f4b1c](https://github.com/KmerHosting/blog/commit/67f4b1c40c4eeb602f58f10842b553b6e0be6c0b))
+
 ## [0.4.0](https://github.com/KmerHosting/blog/compare/v0.3.0...v0.4.0) (2026-12-29)
 
 
