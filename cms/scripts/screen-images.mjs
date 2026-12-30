@@ -106,7 +106,6 @@ async function apply() {
   if (await fetch(`${cms}/_health`, { signal: AbortSignal.timeout(3000) }).then(() => true, () => false)) throw new Error('The CMS is running: stop it first.');
   // Never an empty database made by mistake (config/database.ts).
   process.env.DATABASE_MUST_EXIST = 'true';
-  process.env.STRAPI_DISABLE_UPDATE_NOTIFICATION = 'true';
   process.env.NODE_ENV ??= 'production';
   process.chdir(app);
   const { createStrapi } = require('@strapi/strapi');
