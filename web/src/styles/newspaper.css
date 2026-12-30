@@ -8,34 +8,48 @@
 .np-empty { color: var(--cds-text-secondary); }
 
 /* ---- Header: Carbon's UI shell, as on kmerhosting.com (site-header rules in motion.css and look.css).
-   Sticky instead of fixed, so it never covers the page; it follows the theme through Carbon tokens. ---- */
-.np-header.cds--header { position: sticky; inset-block-start: 0; inset-inline: auto; inline-size: 100%; }
-html.kh-scrolled .np-header.cds--header { box-shadow: inset 0 -1px 0 var(--cds-border-subtle-01); }
+   Sticky instead of fixed, so it never covers the page; it follows the theme through Carbon tokens.
+   Its content keeps to the columns of the page. On phones the sections are a second line under the
+   logo: no menu button on any screen. ---- */
+:root { --np-header-row: 3.5rem; --np-header: 6rem; }
+@media (min-width: 42rem) { :root { --np-header-row: 4rem; --np-header: 4rem; } }
+.np-header.cds--header { position: sticky; inset-block-start: 0; inset-inline: auto; flex-wrap: wrap; inline-size: 100%; block-size: var(--np-header); padding-inline: max(var(--kh-page-gutter), calc((100% - 84rem) / 2 + var(--kh-page-gutter))); box-shadow: inset 0 -1px 0 var(--cds-border-subtle-01); }
 /* Hidden while scrolling down, except its last 2px: the reading progress stays in view. */
 @media (prefers-reduced-motion: no-preference) {
   html.kh-nav-hidden .np-header.cds--header { transform: translateY(calc(-100% + 2px)); }
 }
-html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--expanded, [aria-expanded='true']) { transform: none; }
+html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, [aria-expanded='true']) { transform: none; }
 .np-header.cds--header .kh-scroll-progress { position: absolute; inset-block: auto 0; }
 [dir='rtl'] .np-header .kh-scroll-progress { transform-origin: right; }
 
-.np-header .np-brand { gap: 0.5rem; padding-inline: 1rem 1.5rem; font-size: 1rem; letter-spacing: -0.01em; }
-.np-header .np-brand > span { display: inline-flex; align-items: center; gap: 0.375rem; }
-.np-brand__logo { flex: none; inline-size: 1.75rem; block-size: 1.75rem; margin-inline-end: 0.25rem; }
-/* Beside the menu button (below 66rem), the name sits closer to it. */
-@media (max-width: 65.98rem) { .np-header .np-brand { padding-inline: 0.25rem 1rem; } }
+.np-header a.np-brand { flex: none; block-size: var(--np-header-row); padding: 0; }
+.np-brand__logo { flex: none; inline-size: 2.25rem; block-size: 2.25rem; }
 
-.np-header .np-header__visit { display: none; align-self: center; margin-inline: 0.5rem 1rem; padding-inline: 0.875rem; border-radius: var(--kh-radius); white-space: nowrap; }
-@media (min-width: 66rem) { .np-header .np-header__visit { display: inline-flex; align-items: center; } }
+/* The sections, right after the logo. The line under the current one is drawn in motion.css. */
+.np-header .cds--header__nav { display: block; order: 3; flex: 0 0 100%; block-size: calc(var(--np-header) - var(--np-header-row)); margin-inline: -0.75rem; padding: 0; }
+.np-header .cds--header__nav::before { display: none; }
+.np-header .cds--header__menu-bar { block-size: 100%; }
+.np-header a.cds--header__menu-item { block-size: 100%; padding-inline: 0.75rem; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; }
+.np-header.site-header .cds--header__menu-bar > li > a.cds--header__menu-item:not(.cds--header__menu-title)::before { inset-inline: 0.75rem; inset-block-end: 0; border-radius: 2px; }
 
-/* The four sections stay in the bar, centred as before, from tablets up; phones keep the menu button
-   (there is no room for everything). Carbon hides its navigation below 66rem: shown again from 42rem. */
+.np-header .cds--header__global { flex: 1 1 0; align-items: center; min-inline-size: 0; block-size: var(--np-header-row); }
+.np-header .cds--header__global :is(.cds--popover-container, .cds--header__action) { flex: none; }
+.np-header .cds--header__action { inline-size: 2.5rem; block-size: 2.5rem; min-block-size: 2.5rem; }
+/* The way to the main site: a quiet link. In a long language it takes two lines on a small phone. */
+.np-header__visit { display: inline-flex; align-items: center; gap: 0.25rem; min-inline-size: 0; min-block-size: 2.5rem; margin-inline-start: 0.5rem; color: var(--cds-link-primary); font-size: 0.875rem; font-weight: 500; line-height: 1.2; text-decoration: none; text-underline-offset: 0.2em; overflow-wrap: anywhere; text-wrap: balance; }
+.np-header__visit:hover { color: var(--cds-link-primary-hover, var(--cds-link-primary)); text-decoration: underline; }
+.np-header__visit:focus-visible { border-radius: var(--kh-radius-sm); outline: 2px solid var(--cds-focus); outline-offset: 2px; }
+.np-header__visit svg { flex: none; fill: currentColor; }
+[dir='rtl'] .np-header__visit svg { transform: scaleX(-1); }
+
 @media (min-width: 42rem) {
-  .np-header .cds--header__menu-toggle,
-  .np-header .cds--side-nav,
-  .np-header .cds--side-nav__overlay { display: none; }
-  .np-header .cds--header__nav { display: block; position: absolute; inset-block: 0; left: 50%; transform: translateX(-50%); padding-inline-start: 0; }
-  .np-header .cds--header__nav::before { display: none; }
+  .np-header.cds--header { flex-wrap: nowrap; }
+  .np-header .cds--header__nav { order: 0; flex: none; block-size: 100%; margin-inline: 0.75rem 0; }
+  .np-header__visit { margin-inline-start: 0.75rem; font-size: 0.9375rem; white-space: nowrap; }
+}
+@media (min-width: 66rem) {
+  .np-header a.cds--header__menu-item { padding-inline: 1rem; }
+  .np-header.site-header .cds--header__menu-bar > li > a.cds--header__menu-item:not(.cds--header__menu-title)::before { inset-inline: 1rem; }
 }
 
 /* ---- Language menu: the current flag, opening the languages of the blog, as on kmerhosting.com ---- */
@@ -44,14 +58,14 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 .np-langmenu__menu {
   position: fixed;
   z-index: 8002;
-  inset-block-start: calc(3rem + 0.25rem);
-  inset-inline-end: 0.5rem;
+  inset-block-start: calc(var(--np-header-row) + 0.25rem);
+  inset-inline-end: max(0.5rem, calc((100vw - 84rem) / 2 + var(--kh-page-gutter)));
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   align-content: start;
   gap: 0.125rem;
   inline-size: min(26rem, calc(100vw - 1rem));
-  max-block-size: min(32rem, calc(100dvh - 4.5rem));
+  max-block-size: min(32rem, calc(100dvh - var(--np-header-row) - 1rem));
   padding: 0.25rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -77,40 +91,9 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 .page-main .np-masthead :is(h1, .np-masthead__title) { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
 .page-main .np-masthead p { max-inline-size: 34rem; margin: 0; color: var(--cds-text-secondary); font-size: 1.0625rem; line-height: 1.5; }
 
-/* ---- Home: the title of the blog beside its featured article, inside the page width.
-   Light and quiet in both themes: no overlay, photos in their own colours, nothing moves on hover. ---- */
-.np-intro { border-block-end: 1px solid var(--cds-border-subtle-01); background: var(--cds-background); }
-.np-intro__inner { display: grid; gap: 2.5rem; max-inline-size: 84rem; margin-inline: auto; padding: 2.5rem var(--kh-page-gutter) 3rem; }
-.np-intro__text { display: grid; align-content: center; gap: 1.25rem; }
-.page-main .np-intro .np-intro__eyebrow { margin: 0; color: #1a73e8; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.4; }
-[data-carbon-theme="g100"] .page-main .np-intro .np-intro__eyebrow { color: #8ab4f8; }
-.page-main .np-intro .np-intro__title { max-inline-size: 14em; margin: 0; font-size: clamp(2.25rem, 4.4vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; overflow-wrap: break-word; text-wrap: balance; }
-.page-main .np-intro .np-intro__lede { max-inline-size: 32rem; margin: 0; color: var(--cds-text-secondary); font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.55; text-wrap: pretty; }
-.page-main .np-intro__sections { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
-.page-main .np-intro__sections li { font-size: 1rem; }
-.np-intro__sections a { display: inline-flex; align-items: center; gap: 0.25rem; min-block-size: 2.5rem; color: var(--cds-link-primary); font-weight: 600; text-decoration: none; text-underline-offset: 0.2em; }
-.np-intro__sections a:hover { color: var(--cds-link-primary-hover, var(--cds-link-primary)); text-decoration: underline; }
-.np-intro__sections svg { flex: none; fill: currentColor; }
-[dir='rtl'] .np-intro__sections svg { transform: scaleX(-1); }
-
-.np-feature { display: grid; align-content: start; gap: 1.25rem; color: var(--cds-text-primary); text-decoration: none; }
-.np-feature__photo { display: block; overflow: hidden; border-radius: var(--kh-radius-lg, 1rem); background: var(--cds-layer-01); aspect-ratio: 16 / 10; }
-.np-feature__photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-.np-feature__text { display: grid; gap: 0.75rem; }
-.page-main .np-feature .np-feature__title { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: break-word; text-wrap: balance; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
-.np-feature__excerpt { max-inline-size: 42rem; color: var(--cds-text-secondary); font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
-.np-feature:hover .np-feature__title { text-decoration-line: underline; }
-.np-feature:focus-visible { border-radius: var(--kh-radius-lg, 1rem); outline: 2px solid var(--cds-focus); outline-offset: 4px; }
-/* An article without a photo: its text on a soft card. */
-.np-feature--plain { padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--kh-radius-lg, 1rem); background: var(--cds-layer-01); }
-
-@media (min-width: 56rem) {
-  .np-intro__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(2.5rem, 5vw, 5rem); padding-block: 3.5rem 4rem; }
-}
-
 /* ---- Photograph with the title on it ---- */
 .np-hero { position: relative; display: grid; align-items: end; min-block-size: min(82svh, 52rem); overflow: hidden; background: #161616; color: #fff; text-decoration: none; }
-.np-hero > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.np-hero img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .np-hero::after { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 88%), rgb(0 0 0 / 55%) 40%, rgb(0 0 0 / 12%) 78%); content: ""; }
 .np-hero__text { position: relative; z-index: 1; display: grid; gap: 1.25rem; inline-size: 100%; max-inline-size: 84rem; margin-inline: auto; padding: 8rem var(--kh-page-gutter) 3rem; }
 .page-main .np-hero .np-hero__title { max-inline-size: 20em; margin: 0; color: inherit; font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; overflow-wrap: break-word; text-wrap: balance; }
@@ -120,6 +103,26 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 .np-hero--plain::after { display: none; }
 .np-hero--plain .np-hero__text { padding-block-start: 5rem; }
 .page-main .np-hero--plain .np-hero__excerpt, .np-hero--plain .np-date { color: var(--cds-text-secondary); }
+/* Phones and tablets: the picture of that screen, whole, at the top; the title below on the dark part.
+   Without one, the PC picture stands there, whole too. The words in a picture stay clear of the title. */
+@media (max-width: 65.98rem) {
+  .np-hero:not(.np-hero--plain) { --np-photo-end: 66.6vw; min-block-size: 75vw; background: #0b0d12; }
+  .np-hero:not(.np-hero--plain) img { inset-block: 0 auto; block-size: auto; aspect-ratio: 3 / 2; }
+  .np-hero:not(.np-hero--plain)::after { background: linear-gradient(to bottom, rgb(11 13 18 / 0%) 36vw, rgb(11 13 18 / 80%) calc(var(--np-photo-end) - 12vw), #0b0d12 var(--np-photo-end)); }
+  .np-hero:not(.np-hero--plain) .np-hero__text { padding-block: 46vw 2rem; }
+}
+@media (min-width: 42rem) and (max-width: 65.98rem) {
+  .np-hero.np-hero--tablet { --np-photo-end: 75vw; }
+  .np-hero.np-hero--tablet img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 41.98rem) {
+  .np-hero:not(.np-hero--plain) { min-block-size: 110vw; }
+  .np-hero:not(.np-hero--plain) .np-hero__text { padding-block: 60vw 1.5rem; }
+  .np-hero.np-hero--mobile { --np-photo-end: 125vw; min-block-size: 125vw; }
+  .np-hero.np-hero--mobile::after { background: linear-gradient(to bottom, rgb(11 13 18 / 0%) 42vw, rgb(11 13 18 / 72%) 66vw, rgb(11 13 18 / 92%) 100vw, #0b0d12 125vw); }
+  .np-hero.np-hero--mobile img { aspect-ratio: 4 / 5; }
+  .np-read .kh-article-body :is(h2, h3, h4, h5, h6) { scroll-margin-block-start: calc(var(--np-header) + 1.5rem); }
+}
 .page-main .np-credit { max-inline-size: 84rem; margin: 0.5rem auto 0; padding-inline: var(--kh-page-gutter); color: var(--cds-text-helper); font-size: 0.75rem; }
 
 .np-date { display: flex; flex-wrap: wrap; color: var(--cds-text-secondary); font-size: 0.8125rem; line-height: 1.5; }
@@ -243,7 +246,7 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
   .np-footer__nav { padding-block-start: 0.5rem; }
   .np-article--aside { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; column-gap: clamp(2rem, 4vw, 4rem); max-inline-size: 84rem; margin-inline: auto; padding-inline: var(--kh-page-gutter); }
   .np-article--aside > .np-read { inline-size: 100%; margin: 0; padding-inline: 0; }
-  .np-aside { position: sticky; inset-block-start: 4.5rem; display: block; align-self: start; max-block-size: calc(100dvh - 5rem); margin-block-start: 1.5rem; padding-block: 1rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cds-border-subtle-01) transparent; }
+  .np-aside { position: sticky; inset-block-start: calc(var(--np-header) + 1.5rem); display: block; align-self: start; max-block-size: calc(100dvh - var(--np-header) - 2rem); margin-block-start: 1.5rem; padding-block: 1rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cds-border-subtle-01) transparent; }
   .np-aside :is(a, button):focus-visible { outline-offset: -2px; }
   .np-wide-only { display: block; }
   .np-narrow-only { display: none; }
@@ -261,10 +264,6 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
 .np-skel .np-hero { background: var(--cds-layer-01); }
 .np-skel .np-hero::after { display: none; }
 .np-skel :is(.np-card__title, .np-hero__title, .np-hero__excerpt) { display: block; inline-size: 100%; }
-.np-skel :is(.np-intro__eyebrow, .np-intro__title, .np-intro__lede, .np-intro__sections, .np-feature__title, .np-feature__excerpt) { display: block; inline-size: 100%; }
-.np-skel .np-intro__eyebrow { inline-size: min(100%, 14rem); }
-.np-skel .np-intro__sections { inline-size: min(100%, 18rem); line-height: 2.5rem; }
-.np-skel .np-feature__photo.cds--skeleton__placeholder { inline-size: 100%; block-size: auto; border-radius: var(--kh-radius-lg, 1rem); }
 .np-skel :is(.np-masthead__title, .np-strip__head h2) { inline-size: min(100%, 16rem); }
 .np-skel .np-masthead p { inline-size: 100%; }
 .np-skel .np-date { display: block; }
@@ -289,25 +288,5 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, .cds--side-nav--ex
   vertical-align: 0.15em;
 }
 
-/* Home: the moving screens of the sign-in page, dark in both themes like there. */
+/* Kept for search engines and screen readers. */
 .np-hidden { position: absolute; overflow: hidden; clip-path: inset(50%); inline-size: 1px; block-size: 1px; margin: -1px; white-space: nowrap; }
-.np-showcase { position: relative; display: block; overflow: hidden; inline-size: 100%; block-size: 15rem; border-radius: var(--kh-radius-lg, 1rem); background: #161616; isolation: isolate; }
-.np-showcase::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, #161616 0%, transparent 18%, transparent 72%, #161616 100%), linear-gradient(90deg, transparent 80%, #161616 100%); content: ""; }
-.np-showcase__slide { position: absolute; inset: 0; margin: 0; opacity: 0; animation: np-showcase-fade 21s linear infinite; }
-.np-showcase__slide:nth-child(2) { animation-delay: 7s; }
-.np-showcase__slide:nth-child(3) { animation-delay: 14s; }
-.np-showcase__plane { position: absolute; inset-block-start: 12%; inset-inline-start: -8%; inline-size: 118%; transform: rotate(-9deg) skewX(-6deg); animation: np-showcase-pan 21s linear infinite; animation-delay: inherit; }
-.np-showcase__main, .np-showcase__detail { display: block; block-size: auto; border-radius: 0.75rem; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 45%); user-select: none; }
-.np-showcase__main { inline-size: 100%; }
-.np-showcase__detail { inline-size: 46%; margin-block-start: -6%; margin-inline-start: 46%; outline: 1px solid rgb(255 255 255 / 8%); }
-.np-showcase__caption { position: absolute; z-index: 2; inset-block-end: 1.25rem; inset-inline-start: 1.5rem; color: #e0e0e0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-@keyframes np-showcase-fade { 0% { opacity: 0; } 4% { opacity: 1; } 33% { opacity: 1; } 38% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes np-showcase-pan {
-  0% { transform: rotate(-9deg) skewX(-6deg) translate3d(-8%, -5%, 0) scale(1); }
-  38%, 100% { transform: rotate(-9deg) skewX(-6deg) translate3d(6%, 4%, 0) scale(1.08); }
-}
-@media (min-width: 56rem) { .np-showcase { block-size: clamp(22rem, 36vw, 32rem); } }
-@media (prefers-reduced-motion: reduce) {
-  .np-showcase__slide, .np-showcase__plane { animation: none; }
-  .np-showcase__slide:first-child { opacity: 1; }
-}

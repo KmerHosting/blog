@@ -64,6 +64,10 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
   const sectionName = t[SECTION_KEY[section]];
   const translations = article.versions.filter((version) => version.locale !== locale);
 
+  // The top follows the shape of the picture made for each screen.
+  const hero = !mediaUrl(article.cover?.url) ? 'np-hero np-hero--plain'
+    : ['np-hero', mediaUrl(article.coverTablet?.url) && 'np-hero--tablet', mediaUrl(article.coverMobile?.url) && 'np-hero--mobile'].filter(Boolean).join(' ');
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -93,8 +97,8 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
 
   return (
     <article className="kh-article" aria-labelledby="article-title">
-      <header className={mediaUrl(article.cover?.url) ? 'np-hero' : 'np-hero np-hero--plain'}>
-        <Photo image={article.cover} sizes="100vw" priority />
+      <header className={hero}>
+        <Photo image={article.cover} tablet={article.coverTablet} mobile={article.coverMobile} sizes="100vw" priority />
         <div className="np-hero__text">
           <h1 id="article-title" className="np-hero__title">{article.title}</h1>
           <p className="np-hero__excerpt">{article.excerpt}</p>

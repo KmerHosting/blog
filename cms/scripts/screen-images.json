@@ -1,0 +1,22 @@
+{
+  "new-rules-free-vps-clearer-commitments": {"tablet": {"x": 0.04}, "mobile": {"x": 0.05, "w": 0.86}},
+  "deploy-django-react-postgresql-on-a-vps": {"tablet": {"x": 0.055}, "mobile": {"x": 0.06, "w": 0.88}},
+  "ubuntu-22-04-end-of-support-move-your-vps": {"tablet": {"x": 0.055}, "mobile": {"x": 0.09, "w": 0.82}},
+  "personal-vpn-on-a-kmerhosting-vps": {"tablet": {"x": 0.045}, "mobile": {"x": 0.04, "w": 0.94}},
+  "when-sqlite-is-enough": {"tablet": {"x": 0.02}, "mobile": {"x": 0.02, "w": 0.9}},
+  "when-your-server-disk-is-full": {"tablet": {"x": 0.035}, "mobile": {"x": 0.04, "w": 0.92}},
+  "vps-compared-with-seven-large-providers": {"tablet": {"x": 0.055}, "mobile": {"x": 0.1, "w": 0.8}},
+  "read-a-slow-server-in-ten-minutes": {"tablet": {"x": 0.04}, "mobile": {"x": 0.04, "w": 0.9}},
+  "why-the-world-ran-out-of-ipv4-addresses": {"tablet": {"x": 0.09}, "mobile": {"x": 0.1, "w": 0.88}},
+  "what-happens-when-a-domain-expires": {"tablet": {"x": 0.1}, "mobile": {"x": 0.14, "w": 0.8}},
+  "jobs-that-run-while-you-sleep": {"tablet": {"x": 0.03}, "mobile": {"x": 0.03, "w": 0.92}},
+  "docker-compose-on-a-small-vps": {"tablet": {"x": 0.04}, "mobile": {"x": 0.04, "w": 0.9}},
+  "backup-counts-when-restored": {"tablet": {"x": 0.03}, "mobile": {"x": 0.03, "w": 0.92}},
+  "move-a-website-without-downtime": {"tablet": {"x": 0.09}, "mobile": {"x": 0.1, "w": 0.88}},
+  "secure-a-new-vps-before-it-goes-live": {"tablet": {"x": 0.055}, "mobile": {"x": 0.1, "w": 0.8}},
+  "dns-records-explained-domains-and-email": {"tablet": {"x": 0.1}, "mobile": {"x": 0.1, "w": 0.88}},
+  "postgresql-mysql-or-mongodb": {"tablet": {"x": 0.055}, "mobile": {"x": 0.09, "w": 0.82}},
+  "email-hosting-checklist-for-teams": {"tablet": {"x": 0.055}, "mobile": {"x": 0.1, "w": 0.8}},
+  "lxc-and-kvm-vps-which-model-fits": {"tablet": {"x": 0.04}, "mobile": {"x": 0.04, "w": 0.92}},
+  "how-to-choose-the-right-hosting": {"tablet": {"x": 0.1}, "mobile": {"x": 0.1, "w": 0.88}}
+}

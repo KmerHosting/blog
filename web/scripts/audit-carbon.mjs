@@ -27,10 +27,10 @@ for (const dependency of ['tailwindcss', 'bootstrap', '@mui/material', 'antd', '
 for (const required of ['@/styles/kmerhosting.css', '@carbon/styles/css/styles.css', 'CarbonExperienceProvider', 'CarbonRouteMotion', 'data-carbon-theme="g100"', 'kmerhosting-website-theme']) {
   if (!files.layout.includes(required)) violations.push(`Public layout is missing ${required}.`);
 }
-for (const required of ['SkipToContent', "'/news'", "'/guides'", "'/stories'", "'/about'"]) {
+for (const required of ['SkipToContent', "'/news'", "'/guides'", "'/stories'"]) {
   if (!files.header.includes(required)) violations.push(`Blog header is missing ${required}.`);
 }
-for (const required of ['<LanguageMenu', "mainSite(locale, '/privacy')", "mainSite(locale, '/terms')"]) {
+for (const required of ['<LanguageMenu', "'/about'", "mainSite(locale, '/privacy')", "mainSite(locale, '/terms')"]) {
   if (!files.footer.includes(required)) violations.push(`Blog footer is missing ${required}.`);
 }
 // No label chips on articles: the owner does not want them.
