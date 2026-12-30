@@ -7,7 +7,7 @@ import type { Core } from '@strapi/strapi';
  * was written, so a change made later in the admin is never overwritten. Raise VERSION only when the
  * layout below changes; it is then written again, once.
  */
-const VERSION = 2;
+const VERSION = 3;
 
 type Field = { label: string; description?: string; placeholder?: string; editable?: boolean; visible?: boolean };
 type Layout = {
@@ -32,7 +32,9 @@ const LAYOUTS: Record<string, Layout> = {
       excerpt: { label: 'Résumé', placeholder: 'Une ou deux phrases', description: 'Affiché sous le titre, sur les cartes et dans Google si la description SEO est vide.' },
       section: { label: 'Rubrique', description: 'News (actualités), Guides (tutoriels) ou Stories (récits).' },
       category: { label: 'Sujet', description: 'Le thème : il choisit aussi le service KmerHosting cité à la fin de l’article.' },
-      cover: { label: 'Photo de couverture', description: 'Grande photo en haut de l’article, en paysage (au moins 1600 px de large). Le texte alternatif se règle dans la Médiathèque.' },
+      cover: { label: 'Image PC', description: '1920 × 1280, en paysage. Grande photo en haut de l’article, utilisée partout où il n’y a pas d’autre image. Le texte alternatif se règle dans la Médiathèque.' },
+      coverTablet: { label: 'Image tablette', description: '1600 × 1200. Vide : l’image PC est affichée.' },
+      coverMobile: { label: 'Image mobile', description: '1080 × 1350, en hauteur. Laisser libres les 40 % du bas : le titre y est écrit. Vide : l’image PC est affichée.' },
       coverCredit: { label: 'Crédit photo', placeholder: 'Photo : Nom / Unsplash' },
       content: { label: 'Texte de l’article', description: 'Titres (H2 pour les parties), listes, liens, citations, code et photos. Les H2 forment le sommaire.' },
       author: { label: 'Auteur', placeholder: 'KmerHosting Editorial Team' },
@@ -53,7 +55,8 @@ const LAYOUTS: Record<string, Layout> = {
       [['title', 8], ['section', 4]],
       [['slug', 8], ['category', 4]],
       [['excerpt', 12]],
-      [['cover', 6], ['coverCredit', 6]],
+      [['cover', 4], ['coverTablet', 4], ['coverMobile', 4]],
+      [['coverCredit', 12]],
       [['content', 12]],
       [['author', 4], ['readingTime', 4], ['featured', 4]],
       [['publishedOn', 6], ['updatedOn', 6]],

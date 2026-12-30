@@ -23,7 +23,10 @@ export type Article = {
   slug: string;
   excerpt: string;
   section?: Section | null;
+  /** The picture on computers, and wherever the two below are missing. */
   cover?: MediaFile | null;
+  coverTablet?: MediaFile | null;
+  coverMobile?: MediaFile | null;
   coverCredit?: string | null;
   content: ContentBlock[];
   category: string;

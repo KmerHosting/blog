@@ -18,7 +18,7 @@ help texts are in French in both languages of the admin.
 ## Writing an article
 
 **Content Manager > Articles > Create new entry.** The fields come in the order of an article: title
-and section, address and subject, summary, cover photo and its credit, the text, author / reading
+and section, address and subject, summary, the three pictures and their credit, the text, author / reading
 time / featured, then the two Google fields. Each field says under it what it is for.
 
 - **Adresse (slug)** is filled from the title; check it before the first publication, and do not
@@ -36,10 +36,50 @@ The layout was written once, when this version first started. You can change it 
 `cms/src/content-manager-layout.ts` raises its `VERSION` so the new layout is written once, over the
 current one.
 
+## One picture for each screen
+
+An article has three pictures, side by side in the form. The blog shows the one that fits the reader's
+screen, on the home page and at the top of the article.
+
+| Field | Size | Shown on |
+| --- | --- | --- |
+| **Image PC** (`cover`) | 1920 × 1280 | Computers, the cards, the picture of a shared link |
+| **Image tablette** (`coverTablet`) | 1600 × 1200 | Tablets |
+| **Image mobile** (`coverMobile`) | 1080 × 1350 | Phones |
+
+- Only the PC picture is needed: when another one is empty, the PC picture takes its place, whole.
+- On phones the title is written over the lower part of the picture: keep the bottom 40% quiet, with no
+  words or faces there.
+- The pictures are shared by every language of the article.
+
+### The pictures of the articles written before
+
+`cms/scripts/screen-images.mjs` makes the two missing pictures from the PC one. What it keeps of each
+cover is in `screen-images.json`, by English address. It fills empty fields only, on the draft and the
+published version of every language, changes no text and no date, and publishes nothing; running it again
+does nothing more. On the server, once the release with the new fields is installed:
+
+```sh
+cd /var/lib/blog.kmerhosting.com/cms/current/app
+unit=blog.kmerhosting.com-cms.service; data=/var/lib/blog.kmerhosting.com/data
+# As the user of the service, with its settings. Use the Node.js 24 of the service if `node` is another one.
+images() { sudo -u "$(systemctl show -p User --value "$unit")" env ENV_PATH=/etc/blog.kmerhosting.com/cms.env DATABASE_FILENAME="$data/data.db" PUBLIC_DIR="$data/public" node scripts/screen-images.mjs "$@"; }
+
+images preview /tmp/blog-screens      # the pictures in a folder, to look at; changes nothing
+systemctl stop "$unit"                # the admin is closed for a moment, the blog stays online
+cp -p "$data/data.db" /root/blog-before-images.db
+images apply
+systemctl start "$unit"
+```
+
+The CMS is stopped because the script opens its database itself: SQLite takes one writer at a time, and
+the API could only fill the fields by publishing the articles again. The blog shows the new pictures
+about a minute later. Remove the copy of the database after a look at a few articles.
+
 ## Languages and translation status
 
 - **Language selector**: top right of the list and of an article (**English (en)**, **French (fr)**…).
-  Pick a language to see or edit that version. The section, subject, author, featured and cover photo
+  Pick a language to see or edit that version. The section, subject, author, featured and pictures
   are shared by every language (marked with a "not localized" icon); everything else is per language.
 - **Statut de traduction** (translationStatus), on translations only:
   - `to_review`: written by the translation agent (docs/TRANSLATING.md), not read yet. Stays offline.

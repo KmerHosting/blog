@@ -1,0 +1,60 @@
+/* Sections of the home page whose articles slide (ArticleCarousel), and the loading shapes of that page. */
+
+/* ---- Head: title, link to all the articles, buttons. On a narrow screen the last two go under a long title. ---- */
+.np-strip__head--car { flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; min-block-size: 2.25rem; margin-block-end: 1.5rem; }
+.np-strip__head--car h2 { flex: 999 1 auto; }
+.np-strip__tools { display: flex; flex: 1 0 auto; align-items: center; justify-content: space-between; gap: 0.75rem; }
+/* The buttons keep their place until the script knows whether the articles overflow. */
+.np-strip__wait { visibility: hidden; }
+
+/* ---- Row of articles ----
+   --np-car-bleed: the row is wider than the page column by this much on each side, and its padding gives the
+   same amount back. The articles stay on the column; their hover ground and focus ring are not cut. */
+.page-main .np-car { --np-car-bleed: var(--kh-page-gutter); display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 1.25rem; margin: -1rem calc(-1 * var(--np-car-bleed)); padding: 1rem var(--np-car-bleed); overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-padding-inline: var(--np-car-bleed); scroll-snap-type: x mandatory; scrollbar-width: none; }
+.np-car::-webkit-scrollbar { display: none; }
+.np-car > li { min-inline-size: 0; scroll-snap-align: start; }
+/* One long summary must not make the whole row taller. */
+.np-car .np-card__excerpt { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+
+@media (max-width: 41.98rem) {
+  .page-main .np-car .np-card .np-card__title { font-size: 1.1875rem; letter-spacing: -0.01em; line-height: 1.3; }
+  .np-car .np-card .np-card__excerpt { font-size: 0.9375rem; }
+}
+
+@media (min-width: 42rem) {
+  .np-strip__head--car { margin-block-end: 2rem; }
+  .np-strip__tools { gap: 1.25rem; }
+  .page-main .np-car { grid-auto-columns: 44%; gap: 1.75rem; }
+  .page-main .np-car--wide { grid-auto-columns: 88%; }
+  .np-car .np-card--wide { flex-direction: row; gap: 1.75rem; }
+  .np-car .np-card--wide .np-card__photo { align-self: center; inline-size: 55%; }
+  .np-car .np-card--wide .np-card__text { align-self: center; }
+}
+
+@media (min-width: 66rem) {
+  .page-main .np-car { --np-car-bleed: 1rem; grid-auto-columns: calc((100% - 4rem) / 3); gap: 2rem; }
+  .page-main .np-car--two { grid-auto-columns: calc((100% - 2rem) / 2); }
+  .page-main .np-car--wide { grid-auto-columns: 100%; }
+  .page-main .np-car--large:not(.np-car--two) { grid-auto-columns: calc((100% - 2rem) / 2.25); }
+  .page-main .np-car--large .np-card .np-card__title { font-size: 1.375rem; }
+  .np-car .np-card--wide { gap: 2.75rem; }
+  .np-car .np-card--wide .np-card__photo { inline-size: 57%; }
+  /* The article shown in part stops exactly at the edge of the column: at the end side, then at the start side once the last one is reached. */
+  .np-car--large:not(.np-car--two, [data-end]), [dir='rtl'] .np-car--large[data-end]:not(.np-car--two) { clip-path: inset(0 1rem 0 0); }
+  .np-car--large[data-end]:not(.np-car--two), [dir='rtl'] .np-car--large:not(.np-car--two, [data-end]) { clip-path: inset(0 0 0 1rem); }
+}
+
+/* ---- Loading shape of the home page (PageSkeleton.tsx) ---- */
+.np-skel .np-featured__main, .np-skel .np-slide { inline-size: 100%; }
+.np-skel :is(.np-slide__photo, .np-side__photo).cds--skeleton__placeholder { inline-size: 100%; block-size: auto; }
+.np-skel .np-slide__photo.cds--skeleton__placeholder { border-radius: var(--kh-radius-lg, 1rem); }
+.np-skel .np-side__photo.cds--skeleton__placeholder { border-radius: var(--kh-radius, 0.75rem); }
+.np-skel :is(.np-slide__title, .np-side__title, .np-side__meta) { display: block; inline-size: 100%; }
+.np-skel .np-skel__bar { block-size: 2.25rem; }
+.np-skel .np-car { overflow: hidden; }
+.np-skel .np-strip__head--car h2 { flex: none; }
+/* On phones and tablets the bars of the title sit on the picture, itself a grey block. */
+@media (max-width: 65.98rem) {
+  .np-skel .np-slide__text { background: none; }
+  .np-skel .np-slide__text .np-skel__line { background: var(--cds-background); }
+}

@@ -31,10 +31,13 @@ const Cards = ({ count, ruled = false }: { count: number; ruled?: boolean }) => 
   </ul>
 );
 
-const Strip = () => (
+/** A section whose articles slide: the row starts on its first article. */
+const Strip = ({ shape = 'card' }: { shape?: 'wide' | 'card' | 'large' }) => (
   <div className="np-strip">
-    <div className="np-strip__head"><h2><Lines widths={[100]} /></h2></div>
-    <Cards count={3} />
+    <div className="np-strip__head np-strip__head--car"><h2><Lines widths={[100]} /></h2></div>
+    <ul className={`np-car np-car--${shape}`}>
+      {Array.from({ length: shape === 'wide' ? 2 : 4 }, (_, index) => <li key={index}><Card shape={shape === 'wide' ? 'wide' : 'card'} /></li>)}
+    </ul>
   </div>
 );
 
@@ -56,39 +59,44 @@ const Masthead = () => (
   </div>
 );
 
-/** The top of the home page: title, introduction and section links beside the featured article. */
-const Intro = () => (
-  <div className="np-intro">
-    <div className="np-intro__inner">
-      <div className="np-intro__text">
-        <span className="np-showcase cds--skeleton__placeholder" />
-        <span className="np-intro__sections"><Lines widths={[100]} /></span>
-      </div>
-      <div className="np-feature">
-        <span className="np-feature__photo cds--skeleton__placeholder" />
-        <span className="np-feature__text">
+const Side = () => (
+  <span className="np-side">
+    <span className="np-side__photo cds--skeleton__placeholder" />
+    <span className="np-side__title"><Lines widths={[95, 60]} /></span>
+    <span className="np-side__meta"><Lines widths={[50]} /></span>
+  </span>
+);
+
+/** The top of the home page: a large article, two small ones on each side. */
+const Featured = () => (
+  <div className="np-featured">
+    <div className="np-featured__main">
+      <span className="np-slide">
+        <span className="np-slide__photo cds--skeleton__placeholder" />
+        <span className="np-slide__text">
           <DateLine />
-          <span className="np-feature__title"><Lines widths={[95, 60]} /></span>
-          <span className="np-feature__excerpt"><Lines widths={[100, 88]} /></span>
+          <span className="np-slide__title"><Lines widths={[95, 60]} /></span>
         </span>
-      </div>
+      </span>
+      <div className="np-featured__bar np-skel__bar" />
     </div>
+    <div className="np-featured__side np-featured__side--start"><Side /><Side /></div>
+    <div className="np-featured__side np-featured__side--end"><Side /><Side /></div>
   </div>
 );
 
 function HomeShape() {
   return (
-    <>
-      <Intro />
-      <div className="np-page">
-        <div className="np-latest">
-          <Card />
-          <ul className="np-list">{[0, 1, 2, 3].map((item) => <li key={item}><Card shape="row" /></li>)}</ul>
-        </div>
-        <Strip />
-        <Strip />
+    <div className="np-page">
+      <Featured />
+      <div className="np-latest">
+        <div className="np-latest__lead"><Card /></div>
+        <ul className="np-list">{[0, 1, 2, 3].map((item) => <li key={item}><Card shape="row" /></li>)}</ul>
       </div>
-    </>
+      <Strip shape="wide" />
+      <Strip />
+      <Strip shape="large" />
+    </div>
   );
 }
 
