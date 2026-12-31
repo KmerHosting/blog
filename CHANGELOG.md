@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/KmerHosting/blog/compare/v0.5.0...v0.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* logo and footer line on the page column, link arrow in right-to-left languages ([#56](https://github.com/KmerHosting/blog/issues/56)) ([9e4eb41](https://github.com/KmerHosting/blog/commit/9e4eb418863021d8622f45bae346ff19413d092f))
+
 ## [0.5.0](https://github.com/KmerHosting/blog/compare/v0.4.0...v0.5.0) (2026-12-30)
 
 
