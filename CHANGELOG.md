@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/KmerHosting/blog/compare/v0.5.1...v0.5.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **web:** replace the KmerHosting link in the header with an icon ([#58](https://github.com/KmerHosting/blog/issues/58)) ([de80e9e](https://github.com/KmerHosting/blog/commit/de80e9e6b6d629b389a23de87588a50f5e5836f6))
+
 ## [0.5.1](https://github.com/KmerHosting/blog/compare/v0.5.0...v0.5.1) (2026-12-31)
 
 
