@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { Asleep, ChevronRight, Light } from '@carbon/icons-react';
+import { Asleep, Launch, Light } from '@carbon/icons-react';
 import {
   Header,
   HeaderGlobalAction,
@@ -56,7 +56,7 @@ export default function SiteHeader({ languages }: { languages: Locale[] }) {
           <Light size={20} className="kh-dark-only" />
           <Asleep size={20} className="kh-light-only" />
         </HeaderGlobalAction>
-        <a href={mainSite(locale, '/')} className="np-header__visit">{t.visit}<ChevronRight size={16} aria-hidden="true" /></a>
+        <a href={mainSite(locale, '/')} className="np-header__visit" aria-label={t.visit} title={t.visit} target="_blank" rel="noopener"><Launch size={20} aria-hidden="true" /></a>
       </HeaderGlobalBar>
       <div className="kh-scroll-progress" aria-hidden="true" />
     </Header>
