@@ -4,6 +4,7 @@ import { useId, useRef, useState, type ReactNode } from 'react';
 import { Checkmark, Email, Link as LinkIcon, LogoFacebook, LogoLinkedin, LogoX, Share } from '@carbon/icons-react';
 import { useI18n } from '@/components/I18n';
 import { format } from '@/lib/messages';
+import { control } from '@/lib/tracking';
 
 // Carbon has no logo for these three (paths: Simple Icons, CC0).
 const Logo = ({ path }: { path: string }) => <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>;
@@ -44,6 +45,7 @@ export default function ShareLinks({ title, url, end = false }: { title: string;
     }
   }
 
+  const place = end ? 'end' : 'top';
   const copyLabel = state === 'copied' ? t.linkCopied : t.copyLink;
   return (
     <div
@@ -56,15 +58,15 @@ export default function ShareLinks({ title, url, end = false }: { title: string;
         toggle.current?.focus();
       }}
     >
-      <button ref={toggle} type="button" className="np-share__item np-share__toggle" aria-expanded={open} aria-controls={id} title={t.share} aria-label={t.share} onClick={() => setOpen(!open)}>
+      <button ref={toggle} type="button" className="np-share__item np-share__toggle" aria-expanded={open} aria-controls={id} title={t.share} aria-label={t.share} onClick={() => setOpen(!open)} {...control('article.share', place)}>
         <Share size={20} />
       </button>
       <div id={id} className="np-share__links" hidden={!open}>
         {links(title, url).map(({ name, href, icon }) => (
-          <a key={name} className="np-share__item" href={href} target="_blank" rel="noopener noreferrer" title={format(t.shareOn, { name })} aria-label={format(t.shareOn, { name })}>{icon}</a>
+          <a key={name} className="np-share__item" href={href} target="_blank" rel="noopener noreferrer" title={format(t.shareOn, { name })} aria-label={format(t.shareOn, { name })} {...control('article.share_on', place)}>{icon}</a>
         ))}
-        <a className="np-share__item" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`} title={t.shareByEmail} aria-label={t.shareByEmail}><Email size={20} /></a>
-        <button type="button" className="np-share__item" onClick={copy} title={copyLabel} aria-label={copyLabel}>
+        <a className="np-share__item" href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`} title={t.shareByEmail} aria-label={t.shareByEmail} {...control('article.share_on', place)}><Email size={20} /></a>
+        <button type="button" className="np-share__item" onClick={copy} title={copyLabel} aria-label={copyLabel} {...control('article.copy_link', place)}>
           {state === 'copied' ? <Checkmark size={20} /> : <LinkIcon size={20} />}
         </button>
       </div>
@@ -72,7 +74,7 @@ export default function ShareLinks({ title, url, end = false }: { title: string;
         {state === 'copied' ? t.linkCopied : state === 'refused' ? t.copyRefused : ''}
       </span>
       {open && state === 'refused' ? (
-        <input className="np-share__address" readOnly value={url} aria-label={t.articleAddress} autoFocus onFocus={(event) => event.target.select()} />
+        <input data-kh-notrack className="np-share__address" readOnly value={url} aria-label={t.articleAddress} autoFocus onFocus={(event) => event.target.select()} />
       ) : null}
     </div>
   );

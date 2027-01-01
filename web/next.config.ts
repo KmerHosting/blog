@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: import.meta.dirname,
   // Read from the disk by the picture of a shared page.
   outputFileTracingIncludes: {
-    '/blog/share/\\[name\\]': ['./src/styles/fonts/google-sans-flex-latin-*-normal.woff', './public/blog/brand/logo-white-transparent.png'],
+    '/blog/share/\\[name\\]': ['./src/styles/fonts/google-sans-flex-latin-*-normal.woff', './src/styles/fonts/share/*', './public/blog/brand/logo-white-transparent.png'],
   },
   assetPrefix: '/blog',
   poweredByHeader: false,

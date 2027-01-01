@@ -29,7 +29,7 @@ export default function HomeLatestClient({ label, ids, cards, rows, cardSizers, 
     });
   });
   return (
-    <section ref={block} className="np-latest" aria-label={label}>
+    <section ref={block} className="np-latest" aria-label={label} data-kh-zone="home.latest">
       <Swap className="np-latest__lead" id={ids[order[0]]} nodes={cards} sizers={cardSizers} />
       {ids.length > 1 ? (
         <ul className="np-list">

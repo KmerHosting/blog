@@ -8,14 +8,16 @@ const TITLES = [
   'New rules and clearer commitments', 'The jobs that run while you sleep', 'The slow death of a domain name',
 ];
 
-/** Twelve articles over the three sections. Every third one has no picture for tablets and phones. */
+const NO_PICTURE = [1, 7];
+
+/** Twelve articles over the three sections. Every third one has no picture for tablets and phones, and two have none at all. */
 function sampleArticles() {
   const picture = (index, width, height) => ({ url: `/uploads/sample-${index + 1}-${width}x${height}.svg`, alternativeText: null, width, height, formats: null });
   return TITLES.map((title, index) => ({
     documentId: `sample-${index + 1}`, locale: 'en', title, slug: `sample-${index + 1}`, section: SECTIONS[index % 3], category: 'Infrastructure', author: 'KmerHosting',
     excerpt: 'Two sentences that say what the article is about. They are long enough to take two or three lines on a card.',
     readingTime: 3 + index, featured: index === 9, publishedOn: `2026-01-${String(28 - index).padStart(2, '0')}`, updatedAt: '2026-01-28T00:00:00.000Z',
-    cover: picture(index, 1920, 1280), coverTablet: index % 3 === 2 ? null : picture(index, 1600, 1200), coverMobile: index % 3 === 2 ? null : picture(index, 1080, 1350),
+    cover: NO_PICTURE.includes(index) ? null : picture(index, 1920, 1280), coverTablet: index % 3 === 2 || NO_PICTURE.includes(index) ? null : picture(index, 1600, 1200), coverMobile: index % 3 === 2 || NO_PICTURE.includes(index) ? null : picture(index, 1080, 1350),
     content: ['First part', 'Second part', 'Third part'].flatMap((heading) => [
       { type: 'heading', level: 2, children: [{ type: 'text', text: heading }] },
       { type: 'paragraph', children: [{ type: 'text', text: 'A paragraph of the check. '.repeat(20) }] },

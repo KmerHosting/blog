@@ -2,6 +2,7 @@
 
 import { useI18n } from '@/components/I18n';
 import { format } from '@/lib/messages';
+import { control } from '@/lib/tracking';
 import { CopyButton } from '@carbon/react';
 
 const LANGUAGES: Record<string, string> = {
@@ -21,6 +22,7 @@ export default function ArticleCode({ code, language }: { code: string; language
       <div className="kh-article-code__bar">
         <span>{label}</span>
         <CopyButton
+          {...control('article.copy_code', 'inline')}
           align="left"
           iconDescription={t.copyCode}
           feedback={t.copied}

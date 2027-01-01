@@ -1,4 +1,5 @@
 import { LogoGithub, LogoLinkedin, LogoSlack, LogoX, LogoYoutube } from '@carbon/icons-react';
+import { control } from '@/lib/tracking';
 
 /** KmerHosting's social accounts: the same list as the footer of kmerhosting.com. */
 const SOCIALS = [
@@ -17,7 +18,7 @@ export default function FollowLinks({ text }: { text: string }) {
       <ul>
         {SOCIALS.map(({ label, href, Icon }) => (
           <li key={href}>
-            <a href={href} target="_blank" rel="noopener noreferrer me" aria-label={label} title={label}>
+            <a href={href} target="_blank" rel="noopener noreferrer me" aria-label={label} title={label} {...control('article.follow', 'end')}>
               <Icon size={20} aria-hidden="true" />
             </a>
           </li>

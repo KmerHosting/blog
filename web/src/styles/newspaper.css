@@ -146,6 +146,12 @@ html.kh-nav-hidden .np-header.cds--header:has(:focus-visible, [aria-expanded='tr
 .np-card--small .np-card__text { gap: 0.25rem; }
 .page-main .np-card--small .np-card__title { font-size: 0.9375rem; letter-spacing: 0; line-height: 1.35; text-wrap: pretty; }
 
+/* Without a picture, the words take its place: a rule on top, a bigger title, the summary. */
+.page-main .np-card--plain.np-card--card .np-card__title { font-size: 1.5rem; letter-spacing: -0.015em; line-height: 1.25; }
+.np-card--plain.np-card--card .np-card__excerpt { font-size: 1rem; }
+.np-card--plain.np-card--card .np-card__text { padding-block-start: 1rem; border-block-start: 1px solid var(--cds-border-strong-01); }
+.np-card--plain.np-card--wide .np-card__text { max-inline-size: 52rem; }
+
 .page-main :is(.np-grid, .np-list) { margin: 0; padding: 0; list-style: none; }
 .np-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; }
 /* One or two articles fill the line. */

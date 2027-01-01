@@ -55,6 +55,7 @@
   "privacy": "Datenschutz",
   "terms": "AGB",
   "cookies": "Cookies",
+  "manageCookies": "Cookies verwalten",
   "notFound": "Seite nicht gefunden",
   "notFoundText": "Diese Seite existiert nicht oder wurde verschoben.",
   "serverError": "Interner Serverfehler",

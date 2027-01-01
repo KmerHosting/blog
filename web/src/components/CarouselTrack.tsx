@@ -78,7 +78,7 @@ export default function CarouselTrack({ labelledBy, heading, all, className, del
   useAutoplay(section, delay, () => go(1), uses);
 
   return (
-    <section ref={section} className="np-strip" aria-labelledby={labelledBy}>
+    <section ref={section} className="np-strip" aria-labelledby={labelledBy} data-kh-zone="home.section">
       <div className="np-strip__head np-strip__head--car">
         {heading}
         <div className="np-strip__tools">

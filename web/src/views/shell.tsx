@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { draftMode } from 'next/headers';
 import '@carbon/styles/css/styles.css';
 import 'flag-icons/css/flag-icons.min.css';
 import '@/styles/fonts.css';
@@ -10,9 +11,10 @@ import SiteFooter from '@/components/SiteFooter';
 import LanguageSuggestion from '@/components/LanguageSuggestion';
 import SiteHeader from '@/components/SiteHeader';
 import { isRtl, type Locale } from '@/lib/i18n';
+import { hasCover } from '@/lib/media';
 import { messages } from '@/lib/messages';
 import { at, blogUrl } from '@/lib/site';
-import { getLiveLocales } from '@/lib/strapi';
+import { getListing, getLiveLocales } from '@/lib/strapi';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -47,17 +49,19 @@ const themeScript = `try{var t=localStorage.getItem('kmerhosting-website-theme')
 /** The page around every view, in one language: <html lang dir>, header, footer. */
 export default async function BlogShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   // Languages in which the blog is online: the language menu and the language card offer only these.
-  const live = await getLiveLocales();
+  const [live, articles, preview] = await Promise.all([getLiveLocales(), getListing(locale).catch(() => []), draftMode()]);
+  const plain = articles.filter((article) => !hasCover(article)).map((article) => article.slug);
   return (
-    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} data-carbon-theme="g100" data-density="compact" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} data-carbon-theme="g100" data-density="compact" data-scroll-behavior="smooth" data-kh-preview={preview.isEnabled || undefined} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- this is the root layout's <head>, shared by both language layouts */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Visit statistics, served by the main website at the root of kmerhosting.com (not under /blog). */}
-        {process.env.NODE_ENV === 'production' && <script src="/visits.js" defer />}
+        {/* Privacy choices, and the statistics the reader allows: served by the main website at the root of
+            kmerhosting.com (not under /blog). Never while an editor previews a draft. */}
+        {process.env.NODE_ENV === 'production' && !preview.isEnabled && <script src="/visits.js" defer />}
       </head>
       <body>
-        <I18nProvider locale={locale} t={messages(locale)}>
+        <I18nProvider locale={locale} t={messages(locale)} plain={plain}>
           <CarbonExperienceProvider>
             <SiteHeader languages={live} />
             <main id="main-content" className="page-main site-main">

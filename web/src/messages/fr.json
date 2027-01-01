@@ -55,6 +55,7 @@
   "privacy": "Confidentialité",
   "terms": "Conditions",
   "cookies": "Cookies",
+  "manageCookies": "Gérer mes cookies",
   "notFound": "Page introuvable",
   "notFoundText": "Cette page n'existe pas ou a été déplacée.",
   "serverError": "Erreur interne du serveur",

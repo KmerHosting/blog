@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from '@carbon/icons-react';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { useI18n } from '@/components/I18n';
+import { control } from '@/lib/tracking';
 
 /* What moves by itself on the home page. One choice for the whole page: any pause button stops
    everything. A reader who asks the system for less motion starts paused. */
@@ -78,9 +79,9 @@ export function CarouselControls({ onPrevious, onNext }: { onPrevious: () => voi
   const { playing, toggle } = useAutoplayState();
   return (
     <div className="np-controls">
-      <button type="button" className="np-round np-round--flip" aria-label={t.previous} onClick={onPrevious}><ChevronLeft size={16} aria-hidden="true" /></button>
-      <button type="button" className="np-round" aria-label={playing ? t.pause : t.play} onClick={toggle}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}</button>
-      <button type="button" className="np-round np-round--flip" aria-label={t.next} onClick={onNext}><ChevronRight size={16} aria-hidden="true" /></button>
+      <button type="button" className="np-round np-round--flip" aria-label={t.previous} onClick={onPrevious} {...control('carousel.previous', 'card')}><ChevronLeft size={16} aria-hidden="true" /></button>
+      <button type="button" className="np-round" aria-label={playing ? t.pause : t.play} onClick={toggle} {...control('carousel.pause', 'card')}>{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}</button>
+      <button type="button" className="np-round np-round--flip" aria-label={t.next} onClick={onNext} {...control('carousel.next', 'card')}><ChevronRight size={16} aria-hidden="true" /></button>
     </div>
   );
 }

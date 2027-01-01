@@ -4,6 +4,7 @@ import { Accordion, AccordionItem } from '@carbon/react';
 import { useEffect, useState } from 'react';
 import type { ArticleHeading } from '@/components/ArticleBlocks';
 import { useI18n } from '@/components/I18n';
+import { control } from '@/lib/tracking';
 
 /** Phones and tablets: closed until the reader opens it, above the text. */
 export default function ArticleTocCompact({ headings }: { headings: ArticleHeading[] }) {
@@ -11,9 +12,9 @@ export default function ArticleTocCompact({ headings }: { headings: ArticleHeadi
   return (
     <nav className="kh-article-toc" aria-label={t.inThisArticle}>
       <Accordion>
-        <AccordionItem title={t.inThisArticle}>
+        <AccordionItem title={t.inThisArticle} {...control('article.toc_toggle', 'top')}>
           <ol className="kh-article-toc__list">
-            {headings.map((heading) => <li key={heading.id}><a href={`#${heading.id}`}>{heading.text}</a></li>)}
+            {headings.map((heading) => <li key={heading.id}><a href={`#${heading.id}`} {...control('article.toc', 'top')}>{heading.text}</a></li>)}
           </ol>
         </AccordionItem>
       </Accordion>
@@ -48,7 +49,7 @@ export function ArticleOutline({ headings }: { headings: ArticleHeading[] }) {
       <h2 id="outline-heading">{t.inThisArticle}</h2>
       <ol>
         {headings.map(({ id, text }) => (
-          <li key={id}><a href={`#${id}`} aria-current={id === current ? 'location' : undefined}>{text}</a></li>
+          <li key={id}><a href={`#${id}`} aria-current={id === current ? 'location' : undefined} {...control('article.toc', 'sidebar')}>{text}</a></li>
         ))}
       </ol>
     </nav>
