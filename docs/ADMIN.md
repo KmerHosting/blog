@@ -36,6 +36,13 @@ The layout was written once, when this version first started. You can change it 
 `cms/src/content-manager-layout.ts` raises its `VERSION` so the new layout is written once, over the
 current one.
 
+## Links and buttons
+
+- Write the English address of pages of kmerhosting.com, of the documentation and of other articles, in
+  every language. The blog opens the version of the reader's language when there is one.
+- A paragraph that holds only one link, to `https://dash.kmerhosting.com/...` or to
+  `https://kmerhosting.com/migrate`, is shown as a button. Anywhere else it stays a link.
+
 ## One picture for each screen
 
 An article has three pictures, side by side in the form. The blog shows the one that fits the reader's
@@ -47,7 +54,9 @@ screen, on the home page and at the top of the article.
 | **Image tablette** (`coverTablet`) | 1600 × 1200 | Tablets |
 | **Image mobile** (`coverMobile`) | 1080 × 1350 | Phones |
 
-- Only the PC picture is needed: when another one is empty, the PC picture takes its place, whole.
+- Pictures are optional. Without any, the article shows its title and summary as text everywhere, and the
+  picture of a shared link is drawn with the title.
+- When only the tablet or the phone picture is empty, the PC picture takes its place, whole.
 - On phones the title is written over the lower part of the picture: keep the bottom 40% quiet, with no
   words or faces there.
 - The pictures are shared by every language of the article.
