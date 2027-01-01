@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/KmerHosting/blog/compare/v0.5.2...v0.6.0) (2027-01-01)
+
+
+### Features
+
+* articles without a cover, order buttons and privacy choices ([#61](https://github.com/KmerHosting/blog/issues/61)) ([6ede858](https://github.com/KmerHosting/blog/commit/6ede858a0269e37ebab8b8f905caefc2c10a5024))
+
 ## [0.5.2](https://github.com/KmerHosting/blog/compare/v0.5.1...v0.5.2) (2027-01-01)
 
 
