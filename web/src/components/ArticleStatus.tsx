@@ -7,11 +7,12 @@ import { Button, ComposedModal, ModalBody, ModalHeader } from '@carbon/react';
 import { Chat, ChevronRight, Email, Headset, Home, Launch, Phone, Renew } from '@carbon/icons-react';
 import { useI18n } from '@/components/I18n';
 import { blogPath, mainSite } from '@/lib/site';
+import { control } from '@/lib/tracking';
 import '@/styles/article.css';
 
 type IconType = ComponentType<{ size?: number; className?: string; 'aria-hidden'?: 'true' }>;
 
-type Row = { icon: IconType; end: IconType; title: string; detail?: string; href: string; external?: boolean };
+type Row = { icon: IconType; end: IconType; title: string; detail?: string; href: string; external?: boolean; chat?: boolean };
 
 function SupportButton() {
   const [opened, setOpened] = useState(false);
@@ -20,7 +21,7 @@ function SupportButton() {
   const { locale, t } = useI18n();
   const SUPPORT: Row[] = [
     { icon: Email, end: Launch, title: t.email, detail: 'support@kmerhosting.com', href: 'mailto:support@kmerhosting.com' },
-    { icon: Chat, end: ChevronRight, title: t.liveChat, href: mainSite(locale, '/support') },
+    { icon: Chat, end: ChevronRight, title: t.liveChat, href: mainSite(locale, '/support'), chat: true },
     { icon: Phone, end: Launch, title: 'WhatsApp', detail: '+237 694 19 34 93', href: 'https://wa.me/237694193493', external: true },
   ];
   return (
@@ -30,6 +31,7 @@ function SupportButton() {
         kind="tertiary"
         renderIcon={Headset}
         aria-haspopup="dialog"
+        {...control('status.support', 'middle')}
         onClick={() => { setOpened(true); setOpen(true); }}
       >
         {t.contactSupport}
@@ -47,12 +49,14 @@ function SupportButton() {
           <ModalHeader title={t.contactSupport} iconDescription={t.close} />
           <ModalBody>
             <ul>
-              {SUPPORT.map(({ icon: Icon, end: End, title, detail, href, external }) => (
+              {SUPPORT.map(({ icon: Icon, end: End, title, detail, href, external, chat }) => (
                 <li key={title}>
                   <a
                     className="kh-blog-page-support__row"
                     href={href}
                     onClick={() => setOpen(false)}
+                    {...(chat ? { 'data-kh-livechat': '' } : {})}
+                    {...control('status.contact', 'dialog')}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
                     <Icon size={20} aria-hidden="true" />
@@ -85,13 +89,13 @@ export default function ArticleStatus({ kind }: { kind: 'notFound' | 'error' }) 
         <div className="kh-blog-page-status__actions">
           {notFound ? (
             <>
-              <Button href={home} renderIcon={Home}>{t.goHome}</Button>
+              <Button href={home} renderIcon={Home} {...control('status.home', 'middle')}>{t.goHome}</Button>
               <SupportButton />
             </>
           ) : (
             <>
-              <Button type="button" renderIcon={Renew} onClick={() => window.location.reload()}>{t.tryAgain}</Button>
-              <Button kind="tertiary" href={home} renderIcon={Home}>{t.goHome}</Button>
+              <Button type="button" renderIcon={Renew} onClick={() => window.location.reload()} {...control('status.retry', 'middle')}>{t.tryAgain}</Button>
+              <Button kind="tertiary" href={home} renderIcon={Home} {...control('status.home', 'middle')}>{t.goHome}</Button>
             </>
           )}
         </div>

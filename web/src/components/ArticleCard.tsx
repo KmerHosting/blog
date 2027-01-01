@@ -1,20 +1,21 @@
 import Link from 'next/link';
 import Photo from '@/components/Photo';
 import type { Locale } from '@/lib/i18n';
-import { mediaUrl } from '@/lib/media';
+import { hasCover } from '@/lib/media';
 import { format, messages } from '@/lib/messages';
 import { blogPath } from '@/lib/site';
-import { localeOf, type Article } from '@/lib/strapi';
+import { localeOf, type ListedArticle } from '@/lib/strapi';
+import { control } from '@/lib/tracking';
 
 /** First publication of an article, and its last real update when there is one. */
-export function articleDates(article: Article) {
+export function articleDates(article: ListedArticle) {
   const published = article.publishedOn ?? article.createdAt?.slice(0, 10) ?? article.publishedAt?.slice(0, 10);
   const updated = article.updatedOn && article.updatedOn !== published ? article.updatedOn : undefined;
   return { published, updated };
 }
 
 /** Date and reading time, in the language of the page. `full` names the publication and the update. */
-export function ArticleDate({ article, locale, full = false }: { article: Article; locale: Locale; full?: boolean }) {
+export function ArticleDate({ article, locale, full = false }: { article: ListedArticle; locale: Locale; full?: boolean }) {
   const { published, updated } = articleDates(article);
   const day = (value: string) => new Date(value).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' });
   const time = (value: string, text: string) => {
@@ -38,14 +39,15 @@ export function ArticleDate({ article, locale, full = false }: { article: Articl
 }
 
 /** Address of an article in its own language. */
-export const articlePath = (article: Article) => blogPath(localeOf(article), `/articles/${article.slug}`);
+export const articlePath = (article: ListedArticle) => blogPath(localeOf(article), `/articles/${article.slug}`);
 
 type ArticleCardProps = {
-  article: Article;
+  article: ListedArticle;
   /** Language of the page that shows the card. An article in another language (English) is marked. */
   locale: Locale;
   /** card: picture on top. wide: picture beside a bigger title. row: small picture and title only.
-   *  small: the same for a narrow column, with the reading time only. */
+   *  small: the same for a narrow column, with the reading time only.
+   *  An article without a picture shows its title and summary alone, in every shape. */
   shape?: 'card' | 'wide' | 'row' | 'small';
   heading?: 'h2' | 'h3';
 };
@@ -57,13 +59,16 @@ const SIZES = {
   small: '6rem',
 };
 
+const PLACE = { card: 'card', wide: 'card', row: 'list', small: 'sidebar' } as const;
+
 export default function ArticleCard({ article, locale, shape = 'card', heading: Heading = 'h3' }: ArticleCardProps) {
   const own = localeOf(article);
   const other = own !== locale;
   const t = messages(locale);
+  const photo = hasCover(article);
   return (
-    <Link prefetch={false} href={articlePath(article)} className={`np-card np-card--${shape}`} hrefLang={other ? own : undefined}>
-      {mediaUrl(article.cover?.url) ? <span className="np-card__photo"><Photo image={article.cover} sizes={SIZES[shape]} decorative /></span> : null}
+    <Link prefetch={false} href={articlePath(article)} className={`np-card np-card--${shape}${photo ? '' : ' np-card--plain'}`} hrefLang={other ? own : undefined} {...control('article.open', PLACE[shape])}>
+      {photo ? <span className="np-card__photo"><Photo image={article.cover} sizes={SIZES[shape]} decorative /></span> : null}
       <span className="np-card__text" lang={other ? own : undefined} dir={other ? 'ltr' : undefined}>
         <Heading className="np-card__title">
           {other ? <abbr className="np-lang" title={t.inEnglish} lang={locale}>{own.toUpperCase()}</abbr> : null}

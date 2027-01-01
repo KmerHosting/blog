@@ -51,6 +51,16 @@
   .page-main .np-slide .np-slide__title { font-size: 1.75rem; }
 }
 
+/* Without a picture: the title and the summary fill the place, in the colours of the page. */
+.np-slide--plain { display: flex; border-radius: var(--kh-radius-lg, 1rem); background: var(--cds-layer-01); }
+.np-slide--plain .np-slide__text { position: static; flex: 1; align-content: center; gap: 1rem; min-inline-size: 0; padding: 2rem 1.5rem; background: none; color: var(--cds-text-primary); }
+.np-slide--plain .np-slide__meta .np-kind { color: var(--cds-link-primary); }
+.np-slide--plain .np-slide__meta .np-date { color: var(--cds-text-secondary); }
+.page-main .np-slide--plain .np-slide__title { font-size: clamp(1.75rem, 3.4vw, 2.75rem); letter-spacing: -0.025em; line-height: 1.14; text-wrap: balance; }
+.np-slide__excerpt { max-inline-size: 40rem; color: var(--cds-text-secondary); font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.5; text-wrap: pretty; }
+.np-slide--plain:focus-visible { outline-color: var(--cds-focus); }
+@media (min-width: 42rem) { .np-slide--plain .np-slide__text { padding: 3rem; } }
+
 /* One line per article under the large one. The current one fills up while the page moves. */
 .np-featured__bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-block-start: 0.625rem; }
 .np-steps { display: flex; flex: 1; gap: 0.375rem; min-inline-size: 0; }
@@ -67,6 +77,9 @@
 .np-side__photo { display: block; overflow: hidden; border-radius: var(--kh-radius, 0.75rem); background: var(--cds-layer-01); aspect-ratio: 3 / 2; }
 .np-side__photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .np-side__title { display: block; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: break-word; text-wrap: pretty; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+/* Without a picture: a rule on top, then the title and the start of the summary. */
+.np-side--plain { padding-block-start: 0.75rem; border-block-start: 1px solid var(--cds-border-strong-01); border-radius: 0; }
+.np-side__excerpt { display: -webkit-box; overflow: hidden; color: var(--cds-text-secondary); font-size: 0.875rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 
 @media (min-width: 42rem) {
   .np-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.875rem; padding-block: 1.75rem 2.75rem; }
@@ -92,6 +105,7 @@
 /* ---- Newest articles: one large, four in a list (np-latest in newspaper.css) ---- */
 .np-featured + .np-latest { border-block-start: 1px solid var(--cds-border-subtle-01); }
 .np-latest .np-swap > div { display: grid; }
+.np-latest .np-latest__lead .np-card--plain .np-card__text { padding-block-start: 0; border: 0; }
 @media (min-width: 42rem) {
   .np-latest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   .np-latest:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
@@ -102,6 +116,9 @@
   .np-latest .np-list { align-content: space-between; }
   .page-main .np-latest__lead .np-card .np-card__title { font-size: 1.875rem; letter-spacing: -0.02em; line-height: 1.2; }
   .np-latest__lead .np-card .np-card__excerpt { font-size: 1.0625rem; }
+  .np-side--plain .np-side__title { font-size: 1.125rem; }
+  .page-main .np-latest__lead .np-card--plain .np-card__title { font-size: clamp(2.25rem, 3.6vw, 3rem); letter-spacing: -0.025em; line-height: 1.12; }
+  .np-latest__lead .np-card--plain .np-card__excerpt { max-inline-size: 36rem; font-size: 1.1875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

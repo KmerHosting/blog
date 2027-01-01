@@ -2,8 +2,10 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
-import { isTargetLocale, SOURCE, type Locale } from '@/lib/i18n';
+import { isRtl, isTargetLocale, SOURCE, type Locale } from '@/lib/i18n';
+import { hasCover } from '@/lib/media';
 import { messages } from '@/lib/messages';
+import { titlePicture } from '@/lib/share-title';
 import { blogPath } from '@/lib/site';
 import { getAbout, getArticle, getListing, getPageTexts, sectionOf, type MediaFile } from '@/lib/strapi';
 
@@ -51,17 +53,20 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
   if (!content) return new Response('Not Found', { status: 404 });
 
   const logo = await sharp(path.join(root, 'public/blog/brand/logo-white-transparent.png')).trim().resize({ height: 56 }).png().toBuffer();
-  // The picture font has latin letters only: a title in another script is left out (photo and logo stay).
+  // The picture font has latin letters only: a title in another script is left out when a photo says the
+  // subject. Without a photo the title is the picture, so it is drawn with the font of its script.
   const title = DRAWABLE.test(content.title) ? content.title : '';
+  const drawn = title || hasCover(content) ? null : await titlePicture(content.title, locale, SIZE.width - 2 * 64, 330);
+  const side = drawn && isRtl(locale) ? 'flex-end' : 'flex-start';
   const long = title.length;
   const text = new ImageResponse(
     (
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '56px 64px', color: '#fff', fontFamily: 'Google Sans Flex', fontWeight: 500 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`data:image/png;base64,${logo.toString('base64')}`} alt="" height={56} style={{ alignSelf: 'flex-start' }} />
+        <img src={`data:image/png;base64,${logo.toString('base64')}`} alt="" height={56} style={{ alignSelf: side }} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: long > 55 ? 60 : long > 32 ? 72 : 88, fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.12, textWrap: 'balance' }}>{title}</div>
-          <div style={{ display: 'flex', marginTop: 28, fontSize: 32, color: 'rgba(255,255,255,0.86)' }}>{`kmerhosting.com${blogPath(locale)}`}</div>
+          <div style={{ display: 'flex', alignSelf: side, marginTop: 28, fontSize: 32, color: 'rgba(255,255,255,0.86)' }}>{`kmerhosting.com${blogPath(locale)}`}</div>
         </div>
       </div>
     ),
@@ -74,7 +79,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
     },
   );
   const picture = await (await background(content.cover))
-    .composite([{ input: SHADE }, { input: Buffer.from(await text.arrayBuffer()) }])
+    .composite([
+      { input: SHADE },
+      { input: Buffer.from(await text.arrayBuffer()) },
+      // Its last line stands just above the address.
+      ...(drawn ? [{ input: drawn.input, top: 500 - drawn.height, left: side === 'flex-end' ? SIZE.width - 64 - drawn.width : 64 }] : []),
+    ])
     .jpeg({ quality: 84, mozjpeg: true })
     .toBuffer();
   return new Response(new Uint8Array(picture), {

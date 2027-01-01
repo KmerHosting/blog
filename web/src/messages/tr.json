@@ -55,6 +55,7 @@
   "privacy": "Gizlilik",
   "terms": "Koşullar",
   "cookies": "Çerezler",
+  "manageCookies": "Çerezleri yönet",
   "notFound": "Sayfa bulunamadı",
   "notFoundText": "Bu sayfa mevcut değil veya taşınmış.",
   "serverError": "Dahili sunucu hatası",

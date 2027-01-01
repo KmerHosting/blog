@@ -20,3 +20,6 @@ export function mediaSources(image: MediaFile) {
     })
     .sort((a, b) => a.width - b.width);
 }
+
+/** Whether an article has a picture to show. Without one, every place shows its title and summary instead. */
+export const hasCover = (article: { cover?: MediaFile | null }) => Boolean(mediaUrl(article.cover?.url));

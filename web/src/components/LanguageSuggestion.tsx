@@ -7,6 +7,7 @@ import { useI18n } from '@/components/I18n';
 import LanguageFlag from '@/components/LanguageFlag';
 import { isRtl, LOCALE_COOKIE, localeCookie, NATIVE_NAMES, type Locale } from '@/lib/i18n';
 import { LANGUAGE_HINT_COOKIE, languageHintCookie, languageSuggestionIntro, suggestedLocales } from '@/lib/language-suggestion';
+import { control } from '@/lib/tracking';
 import '@/styles/language-suggestion.css';
 
 type Option = { code: Locale; href: string };
@@ -125,6 +126,7 @@ export default function LanguageSuggestion({ languages }: { languages: Locale[] 
               lang={option.code}
               dir={isRtl(option.code) ? 'rtl' : 'ltr'}
               onClick={() => rememberChoice(option.code)}
+              {...control('language.suggested', 'banner')}
             >
               <LanguageFlag locale={option.code} />
               <span>{NATIVE_NAMES[option.code]}</span>
@@ -132,7 +134,7 @@ export default function LanguageSuggestion({ languages }: { languages: Locale[] 
           </li>
         ))}
       </ul>
-      <IconButton wrapperClasses="language-suggestion__close" size="sm" kind="ghost" label={t.close} align="top-end" onClick={close}>
+      <IconButton wrapperClasses="language-suggestion__close" size="sm" kind="ghost" label={t.close} align="top-end" onClick={close} {...control('language.dismiss', 'banner')}>
         <Close size={16} />
       </IconButton>
     </aside>

@@ -4,7 +4,8 @@ import ArticleCard from '@/components/ArticleCard';
 import CarouselTrack from '@/components/CarouselTrack';
 import type { Locale } from '@/lib/i18n';
 import { format, messages } from '@/lib/messages';
-import type { Article } from '@/lib/strapi';
+import type { ListedArticle } from '@/lib/strapi';
+import { control } from '@/lib/tracking';
 
 export type CarouselShape = 'wide' | 'card' | 'large';
 
@@ -17,7 +18,7 @@ type ArticleCarouselProps = {
   title: string;
   /** Full address of the page with all the articles. */
   href: string;
-  articles: Article[];
+  articles: ListedArticle[];
   locale: Locale;
   /** On a computer: one article per view (wide), three (card), or two and the start of the next (large). */
   shape?: CarouselShape;
@@ -29,12 +30,12 @@ export default function ArticleCarousel({ id, title, href, articles, locale, sha
   if (!articles.length) return null;
   const t = messages(locale);
   const heading = <h2 id={id}>{title}</h2>;
-  const all = <Link prefetch={false} href={href} aria-label={format(t.seeAllOf, { title })}>{t.seeAll}<ChevronRight size={16} aria-hidden="true" /></Link>;
+  const all = <Link prefetch={false} href={href} aria-label={format(t.seeAllOf, { title })} {...control('article.all', 'top')}>{t.seeAll}<ChevronRight size={16} aria-hidden="true" /></Link>;
 
   // A single article fills the line and stays still.
   if (articles.length === 1) {
     return (
-      <section className="np-strip" aria-labelledby={id}>
+      <section className="np-strip" aria-labelledby={id} data-kh-zone="home.section">
         <div className="np-strip__head">{heading}{all}</div>
         <ul className="np-grid np-grid--few"><li><ArticleCard article={articles[0]} locale={locale} shape="wide" /></li></ul>
       </section>

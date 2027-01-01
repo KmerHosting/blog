@@ -7,6 +7,7 @@ import { useI18n } from '@/components/I18n';
 import LanguageFlag from '@/components/LanguageFlag';
 import { LOCALES, LOCALE_INFO, NATIVE_NAMES, isRtl, localeCookie, type Locale } from '@/lib/i18n';
 import { blogPath } from '@/lib/site';
+import { control } from '@/lib/tracking';
 
 /** Keys that move between the rows of the language menu, by their name without the "Arrow" prefix. */
 const STEPS: Record<string, number> = { Down: 1, Up: -1, Right: 1, Left: -1 };
@@ -108,6 +109,7 @@ export default function LanguageMenu({ live, variant = 'header' }: { live: Local
       aria-expanded={open}
       aria-controls={open ? menuId : undefined}
       isActive={open}
+      {...control('language.open', 'header')}
       tooltipAlignment="end"
       className="np-langmenu__trigger"
       onClick={() => setOpen((value) => !value)}
@@ -122,6 +124,7 @@ export default function LanguageMenu({ live, variant = 'header' }: { live: Local
       aria-haspopup="menu"
       aria-expanded={open}
       aria-controls={open ? menuId : undefined}
+      {...control('language.open', 'footer')}
       className="np-langselect"
       onClick={() => setOpen((value) => !value)}
     >
@@ -148,6 +151,7 @@ export default function LanguageMenu({ live, variant = 'header' }: { live: Local
                 aria-checked={current}
                 aria-disabled={available ? undefined : true}
                 tabIndex={-1}
+                {...control('language.choose', 'menu')}
                 className="np-langmenu__item"
                 onClick={() => choose(code)}
               >

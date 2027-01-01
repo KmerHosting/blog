@@ -38,7 +38,7 @@ export default function PreviewBanner() {
     <div role="status" style={banner} lang="fr">
       <strong>Aperçu du brouillon — <span lang="en">Draft preview</span></strong>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a route handler (it clears the draft-mode cookie), not a page */}
-      <a href="/blog/preview/exit" style={{ color: 'inherit', textDecoration: 'underline' }}>
+      <a data-kh-notrack href="/blog/preview/exit" style={{ color: 'inherit', textDecoration: 'underline' }}>
         Quitter l’aperçu
       </a>
     </div>

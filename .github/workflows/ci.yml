@@ -46,6 +46,11 @@ jobs:
       - name: Carbon public-surface audit
         run: npm run audit:carbon
         working-directory: web
+      - name: Every control is named for the statistics or excluded
+        run: npm run check:tracking
+        working-directory: web
+      - run: npm test
+        working-directory: web
       - run: npm run lint
         working-directory: web
       - run: npx tsc --noEmit

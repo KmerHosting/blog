@@ -55,6 +55,7 @@
   "privacy": "プライバシー",
   "terms": "利用規約",
   "cookies": "Cookie",
+  "manageCookies": "Cookie の管理",
   "notFound": "ページが見つかりません",
   "notFoundText": "このページは存在しないか、移動しました。",
   "serverError": "サーバー内部エラー",

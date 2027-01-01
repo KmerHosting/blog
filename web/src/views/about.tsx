@@ -9,6 +9,7 @@ import { pageAlternates } from '@/lib/seo';
 import { shareMetadata } from '@/lib/share';
 import { blogPath } from '@/lib/site';
 import { getAbout, getPageTexts } from '@/lib/strapi';
+import { control } from '@/lib/tracking';
 import '@/styles/article.css';
 
 export async function aboutMetadata(locale: Locale): Promise<Metadata> {
@@ -44,10 +45,10 @@ export default async function AboutView({ locale }: { locale: Locale }) {
       </header>
       {about?.coverCredit ? <p className="np-credit">{about.coverCredit}</p> : null}
       <div className="np-read">
-        {about?.content?.length ? <ArticleBody blocks={about.content} /> : null}
+        {about?.content?.length ? <ArticleBody blocks={about.content} locale={locale} /> : null}
         <nav className="np-index" aria-label={t.sections}>
           {sections.map(({ href, title, text }) => (
-            <Link prefetch={false} key={href} href={blogPath(locale, href)}><strong>{title}</strong><span>{text}</span></Link>
+            <Link prefetch={false} key={href} href={blogPath(locale, href)} {...control('site.section', 'list')}><strong>{title}</strong><span>{text}</span></Link>
           ))}
         </nav>
       </div>

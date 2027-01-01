@@ -6,6 +6,6 @@ import PageSkeleton from '@/components/PageSkeleton';
 import { pageOf } from '@/lib/site';
 
 export default function LoadingPage() {
-  const { t } = useI18n();
-  return <PageSkeleton path={pageOf(usePathname())} label={t.loading} />;
+  const { t, plain } = useI18n();
+  return <PageSkeleton path={pageOf(usePathname())} label={t.loading} plain={plain} />;
 }

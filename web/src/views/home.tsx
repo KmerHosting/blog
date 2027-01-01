@@ -5,6 +5,7 @@ import { HomeFeatured } from '@/components/HomeFeatured';
 import { HomeLatest } from '@/components/HomeLatest';
 import ListData from '@/components/ListData';
 import type { Locale } from '@/lib/i18n';
+import { hasCover } from '@/lib/media';
 import { messages } from '@/lib/messages';
 import { pageAlternates } from '@/lib/seo';
 import { shareMetadata } from '@/lib/share';
@@ -32,7 +33,9 @@ export default async function HomeView({ locale }: { locale: Locale }) {
   const lead = articles.find((article) => article.featured && localeOf(article) === locale);
   const others = articles.filter((article) => article !== lead);
   const newest = others.slice(0, LATEST);
-  const featured = [...(lead ? [lead] : []), ...others.slice(LATEST)].slice(0, FEATURED.most);
+  // The top is made for pictures: articles without one come last there.
+  const older = others.slice(LATEST);
+  const featured = [...(lead ? [lead] : []), ...older.filter(hasCover), ...older.filter((article) => !hasCover(article))].slice(0, FEATURED.most);
   if (featured.length < FEATURED.least) featured.push(...newest.slice(0, FEATURED.least - featured.length));
   // A young blog: when the top already shows everything, the newest articles are not repeated under it.
   const latest = newest.every((article) => featured.includes(article)) ? [] : newest;

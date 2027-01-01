@@ -41,9 +41,9 @@ const Strip = ({ shape = 'card' }: { shape?: 'wide' | 'card' | 'large' }) => (
   </div>
 );
 
-function Hero() {
+function Hero({ plain = false }: { plain?: boolean }) {
   return (
-    <div className="np-hero">
+    <div className={plain ? 'np-hero np-hero--plain' : 'np-hero'}>
       <span className="np-hero__text">
         <span className="np-hero__title"><Lines widths={[92, 58]} /></span>
         <span className="np-hero__excerpt"><Lines widths={[100, 94, 40]} /></span>
@@ -114,10 +114,10 @@ const Text = () => (
   </div>
 );
 
-function ArticleShape() {
+function ArticleShape({ plain }: { plain: boolean }) {
   return (
     <>
-      <Hero />
+      <Hero plain={plain} />
       <div className="np-article--aside">
         <div className="np-read">
           <div className="np-byline"><div className="np-skel__author"><p><Lines widths={[80]} /></p><DateLine /></div></div>
@@ -137,14 +137,13 @@ function ArticleShape() {
 const AboutShape = () => <><Hero /><div className="np-read"><Text /></div></>;
 
 /** The loading page of an address of the blog (without the /blog prefix). */
-export default function PageSkeleton({ path, label }: { path: string; label: string }) {
-  const Shape = path.startsWith('/articles/') ? ArticleShape
-    : path === '/about' ? AboutShape
+export default function PageSkeleton({ path, label, plain }: { path: string; label: string; plain: string[] }) {
+  const Shape = path === '/about' ? AboutShape
     : /^\/(news|guides|stories)\/?$/.test(path) ? SectionShape
     : HomeShape;
   return (
     <div className="np-skel" role="status" aria-busy="true" aria-label={label}>
-      <div aria-hidden="true"><Shape /></div>
+      <div aria-hidden="true">{path.startsWith('/articles/') ? <ArticleShape plain={plain.includes(path.slice('/articles/'.length))} /> : <Shape />}</div>
     </div>
   );
 }

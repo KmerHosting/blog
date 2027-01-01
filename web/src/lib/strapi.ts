@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache';
 import { draftMode } from 'next/headers';
 import { isLocale, SOURCE, type Locale } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
@@ -69,11 +70,19 @@ async function getJson<T>(path: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-/** Published articles of one language, newest first. */
-export async function getArticles(locale: Locale = SOURCE) {
-  const payload = await getJson<{ data: Article[] }>('/api/public-articles' + query(locale));
-  return payload.data ?? [];
-}
+/** An article in a list: everything but its text. */
+export type ListedArticle = Omit<Article, 'content'>;
+
+/**
+ * Published articles of one language, newest first, without their text. The CMS sends every article
+ * whole: only what the lists show is kept, because Next.js does not cache an answer over 2 MB.
+ */
+export const getArticles = unstable_cache(async (locale: Locale = SOURCE): Promise<ListedArticle[]> => {
+  const res = await fetch(`${STRAPI_URL}/api/public-articles${query(locale)}`, { cache: 'no-store', headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error('Strapi request failed: ' + res.status);
+  const { data = [] } = (await res.json()) as { data?: Article[] };
+  return data.map((article) => Object.fromEntries(Object.entries(article).filter(([key]) => key !== 'content')) as ListedArticle);
+}, ['articles'], { revalidate: 60 });
 
 type ArticlePayload = { data: Article & { versions?: { locale: string; slug: string; updatedAt?: string }[] } };
 
@@ -132,7 +141,7 @@ export async function isLive(locale: Locale) {
  * Articles to list in one language: its translations first, then the English articles that have no
  * translation in it (shown with an "EN" mark and linked to the English page).
  */
-export async function getListing(locale: Locale): Promise<Article[]> {
+export async function getListing(locale: Locale): Promise<ListedArticle[]> {
   if (locale === SOURCE) return getArticles(SOURCE);
   const [translated, english] = await Promise.all([getArticles(locale), getArticles(SOURCE)]);
   const done = new Set(translated.map((article) => article.documentId));
@@ -153,6 +162,6 @@ export async function getAbout(locale: Locale = SOURCE) {
   return payload?.data ?? null;
 }
 
-export const sectionOf = (article: Article): Section => article.section ?? 'Guides';
+export const sectionOf = (article: Pick<Article, 'section'>): Section => article.section ?? 'Guides';
 /** Language of an article as returned by the CMS (English when the CMS gives none). */
-export const localeOf = (article: Article): Locale => (isLocale(article.locale) ? article.locale : SOURCE);
+export const localeOf = (article: Pick<Article, 'locale'>): Locale => (isLocale(article.locale) ? article.locale : SOURCE);

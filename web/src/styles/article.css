@@ -57,6 +57,11 @@
   overflow-wrap: anywhere;
 }
 
+/* An order or migration link alone in its paragraph: Carbon's button, as wide as the text on a phone. */
+.kh-article .kh-article-body .kh-article-body__action { margin-block: 1.75rem; white-space: normal; }
+.kh-article-body__action .cds--btn { align-items: center; max-inline-size: 100%; border-radius: var(--kh-radius, 0.75rem); text-decoration: none; }
+@media (max-width: 41.98rem) { .kh-article-body__action .cds--btn { inline-size: 100%; } }
+
 /* ---- Code ---- */
 .kh-article-code { overflow: hidden; margin-block: 1.5rem; border-radius: var(--kh-radius, 0.75rem); background: var(--cds-layer-01); }
 

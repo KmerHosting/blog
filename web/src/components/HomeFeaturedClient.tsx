@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CarouselControls, useAutoplay, useReducedMotion } from '@/components/Autoplay';
 import { useI18n } from '@/components/I18n';
 import Swap from '@/components/Swap';
+import { control } from '@/lib/tracking';
 
 const WAIT = 6000;
 
@@ -56,14 +57,14 @@ export default function HomeFeaturedClient({ ids, slides, sides, sizers }: Props
 
   const place = (index: number) => (view.around[index] === undefined ? null : <Swap key={index} id={ids[view.around[index]]} nodes={sides} sizers={sizers} />);
   return (
-    <section ref={block} className={count < 5 ? 'np-featured np-featured--few' : 'np-featured'} aria-label={t.featured}>
+    <section ref={block} className={count < 5 ? 'np-featured np-featured--few' : 'np-featured'} aria-label={t.featured} data-kh-zone="home.featured">
       <div className="np-featured__main">
         <div ref={track} className="np-featured__track">{slides}</div>
         {count > 1 ? (
           <div className="np-featured__bar">
             <div className="np-steps">
               {ids.map((id, index) => (
-                <button key={id} type="button" className="np-step" aria-label={t.articleOf.replace('{n}', String(index + 1)).replace('{total}', String(count))} aria-current={index === view.current || undefined} onClick={() => go(index)}>
+                <button key={id} type="button" className="np-step" aria-label={t.articleOf.replace('{n}', String(index + 1)).replace('{total}', String(count))} aria-current={index === view.current || undefined} onClick={() => go(index)} {...control('carousel.step', 'hero')}>
                   <span className={running && index === view.current ? 'np-step__line np-step__line--runs' : 'np-step__line'} />
                 </button>
               ))}
