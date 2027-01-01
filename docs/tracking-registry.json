@@ -1,0 +1,254 @@
+{
+  "surface": "blog",
+  "note": "Written by web/scripts/check-tracking.mjs from web/src/lib/tracking.ts. Nothing is counted before the reader allows it.",
+  "routes": {
+    "home": "First page",
+    "section.news": "News",
+    "section.guides": "Guides",
+    "section.stories": "Stories",
+    "about": "About",
+    "guide": "An article"
+  },
+  "controls": {
+    "site.skip": {
+      "purpose": "Skip to the content",
+      "in": [
+        "components/SiteHeader.tsx"
+      ]
+    },
+    "site.home": {
+      "purpose": "Logo, to the first page",
+      "in": [
+        "components/SiteFooter.tsx",
+        "components/SiteHeader.tsx"
+      ]
+    },
+    "site.section": {
+      "purpose": "News, Guides, Stories or About",
+      "in": [
+        "components/SiteFooter.tsx",
+        "components/SiteHeader.tsx",
+        "views/about.tsx"
+      ]
+    },
+    "site.feed": {
+      "purpose": "RSS feed",
+      "in": [
+        "components/SiteFooter.tsx"
+      ]
+    },
+    "site.main": {
+      "purpose": "To kmerhosting.com",
+      "in": [
+        "components/SiteHeader.tsx"
+      ]
+    },
+    "site.legal": {
+      "purpose": "Privacy, terms or cookie policy",
+      "in": [
+        "components/SiteFooter.tsx"
+      ]
+    },
+    "site.cookies": {
+      "purpose": "Manage cookies",
+      "in": [
+        "components/SiteFooter.tsx"
+      ]
+    },
+    "theme.toggle": {
+      "purpose": "Light or dark theme",
+      "in": [
+        "components/SiteHeader.tsx"
+      ]
+    },
+    "language.open": {
+      "purpose": "Opens or closes the language menu",
+      "in": [
+        "components/LanguageMenu.tsx"
+      ]
+    },
+    "language.choose": {
+      "purpose": "Chooses a language",
+      "in": [
+        "components/LanguageMenu.tsx"
+      ]
+    },
+    "language.suggested": {
+      "purpose": "Takes the language offered by the card",
+      "in": [
+        "components/LanguageSuggestion.tsx"
+      ]
+    },
+    "language.dismiss": {
+      "purpose": "Closes the card that offers a language",
+      "in": [
+        "components/LanguageSuggestion.tsx"
+      ]
+    },
+    "article.open": {
+      "purpose": "Opens an article from a list",
+      "in": [
+        "components/ArticleCard.tsx",
+        "components/HomeFeatured.tsx"
+      ]
+    },
+    "article.all": {
+      "purpose": "All the articles of a section",
+      "in": [
+        "components/ArticleCarousel.tsx"
+      ]
+    },
+    "article.language": {
+      "purpose": "The same article in another language",
+      "in": [
+        "views/article.tsx"
+      ]
+    },
+    "article.toc": {
+      "purpose": "Goes to a part of the article",
+      "in": [
+        "components/ArticleToc.tsx"
+      ]
+    },
+    "article.toc_toggle": {
+      "purpose": "Opens or closes the contents",
+      "in": [
+        "components/ArticleToc.tsx"
+      ]
+    },
+    "article.copy_code": {
+      "purpose": "Copies an example",
+      "in": [
+        "components/ArticleCode.tsx"
+      ]
+    },
+    "article.link": {
+      "purpose": "A link of the text, to another site",
+      "in": [
+        "components/ArticleBody.tsx"
+      ]
+    },
+    "article.link.article": {
+      "purpose": "A link of the text, to another article",
+      "in": [
+        "components/ArticleBody.tsx"
+      ]
+    },
+    "article.link.docs": {
+      "purpose": "A link of the text, to the documentation",
+      "in": [
+        "components/ArticleBody.tsx"
+      ]
+    },
+    "article.link.site": {
+      "purpose": "A link of the text, to a page of kmerhosting.com",
+      "in": [
+        "components/ArticleBody.tsx"
+      ]
+    },
+    "article.share": {
+      "purpose": "Opens or closes the share links",
+      "in": [
+        "components/ShareLinks.tsx"
+      ]
+    },
+    "article.share_on": {
+      "purpose": "Shares on a network or by email",
+      "in": [
+        "components/ShareLinks.tsx"
+      ]
+    },
+    "article.copy_link": {
+      "purpose": "Copies the address of the article",
+      "in": [
+        "components/ShareLinks.tsx"
+      ]
+    },
+    "article.follow": {
+      "purpose": "A social account of KmerHosting",
+      "in": [
+        "components/FollowLinks.tsx"
+      ]
+    },
+    "guide.primary_order": {
+      "purpose": "Order button or link of a guide (article_cta)",
+      "in": [
+        "components/ArticleBody.tsx"
+      ]
+    },
+    "guide.migration": {
+      "purpose": "Migration request of a guide (article_cta)",
+      "in": [
+        "components/ArticleBody.tsx"
+      ]
+    },
+    "carousel.previous": {
+      "purpose": "Previous article",
+      "in": [
+        "components/Autoplay.tsx"
+      ]
+    },
+    "carousel.next": {
+      "purpose": "Next article",
+      "in": [
+        "components/Autoplay.tsx"
+      ]
+    },
+    "carousel.pause": {
+      "purpose": "Stops or starts the movement",
+      "in": [
+        "components/Autoplay.tsx"
+      ]
+    },
+    "carousel.step": {
+      "purpose": "Goes to one of the featured articles",
+      "in": [
+        "components/HomeFeaturedClient.tsx"
+      ]
+    },
+    "status.home": {
+      "purpose": "To the first page, from an error page",
+      "in": [
+        "components/ArticleStatus.tsx"
+      ]
+    },
+    "status.retry": {
+      "purpose": "Loads the page again",
+      "in": [
+        "components/ArticleStatus.tsx"
+      ]
+    },
+    "status.support": {
+      "purpose": "Opens the support choices",
+      "in": [
+        "components/ArticleStatus.tsx"
+      ]
+    },
+    "status.contact": {
+      "purpose": "Email, chat or WhatsApp",
+      "in": [
+        "components/ArticleStatus.tsx"
+      ]
+    }
+  },
+  "zones": [
+    "article.aside",
+    "article.body",
+    "article.related",
+    "home.featured",
+    "home.latest",
+    "home.section",
+    "site.footer",
+    "site.header"
+  ],
+  "excluded": {
+    "controls": [
+      "components/PreviewBanner.tsx: <a>",
+      "components/ShareLinks.tsx: <input>"
+    ],
+    "pages": [
+      "Preview of drafts",
+      "Error pages (no route name)"
+    ]
+  }
+}
