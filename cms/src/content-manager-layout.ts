@@ -7,7 +7,7 @@ import type { Core } from '@strapi/strapi';
  * was written, so a change made later in the admin is never overwritten. Raise VERSION only when the
  * layout below changes; it is then written again, once.
  */
-const VERSION = 3;
+const VERSION = 4;
 
 type Field = { label: string; description?: string; placeholder?: string; editable?: boolean; visible?: boolean };
 type Layout = {
@@ -36,6 +36,7 @@ const LAYOUTS: Record<string, Layout> = {
       coverTablet: { label: 'Image tablette', description: '1600 × 1200. Vide : l’image PC est affichée.' },
       coverMobile: { label: 'Image mobile', description: '1080 × 1350, en hauteur. Laisser libres les 40 % du bas : le titre y est écrit. Vide : l’image PC est affichée.' },
       coverCredit: { label: 'Crédit photo', placeholder: 'Photo : Nom / Unsplash' },
+      coverAlt: { label: 'Texte alternatif de l’image', description: 'Facultatif. Ce que montre l’image, dans la langue de l’article, pour les lecteurs qui ne la voient pas. Vide : le texte de la Médiathèque est utilisé.' },
       content: { label: 'Texte de l’article', description: 'Titres (H2 pour les parties), listes, liens, citations, code et photos. Les H2 forment le sommaire.' },
       author: { label: 'Auteur', placeholder: 'KmerHosting Editorial Team' },
       publishedOn: { label: 'Date de publication', description: 'Affichée sur l’article. Vide : la date de création. Ne pas changer lors d’une mise à jour.' },
@@ -56,7 +57,7 @@ const LAYOUTS: Record<string, Layout> = {
       [['slug', 8], ['category', 4]],
       [['excerpt', 12]],
       [['cover', 4], ['coverTablet', 4], ['coverMobile', 4]],
-      [['coverCredit', 12]],
+      [['coverAlt', 8], ['coverCredit', 4]],
       [['content', 12]],
       [['author', 4], ['readingTime', 4], ['featured', 4]],
       [['publishedOn', 6], ['updatedOn', 6]],

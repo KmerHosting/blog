@@ -1,3 +1,4 @@
+import { SOURCE, type Locale } from '@/lib/i18n';
 import { BASE } from '@/lib/site';
 import type { MediaFile } from '@/lib/strapi';
 
@@ -23,3 +24,17 @@ export function mediaSources(image: MediaFile) {
 
 /** Whether an article has a picture to show. Without one, every place shows its title and summary instead. */
 export const hasCover = (article: { cover?: MediaFile | null }) => Boolean(mediaUrl(article.cover?.url));
+
+const plain = (text: string) => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+
+/**
+ * What the picture of an article shows, for readers who do not see it: the text written for this
+ * language, otherwise the one of the file (in English). Nothing when it only repeats the title, which
+ * is read just after.
+ */
+export function coverText(article: { title: string; cover?: MediaFile | null; coverAlt?: string | null }, locale: Locale): { alt: string; altLang?: string } {
+  const own = article.coverAlt?.trim();
+  const alt = own || article.cover?.alternativeText?.trim() || '';
+  if (!alt || plain(alt) === plain(article.title)) return { alt: '' };
+  return own || locale === SOURCE ? { alt } : { alt, altLang: SOURCE };
+}
