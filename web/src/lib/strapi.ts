@@ -29,6 +29,8 @@ export type Article = {
   coverTablet?: MediaFile | null;
   coverMobile?: MediaFile | null;
   coverCredit?: string | null;
+  /** What the picture shows, in the language of the article. Empty: the text of the file, in English. */
+  coverAlt?: string | null;
   content: ContentBlock[];
   category: string;
   author: string;
@@ -73,16 +75,40 @@ async function getJson<T>(path: string): Promise<T> {
 /** An article in a list: everything but its text. */
 export type ListedArticle = Omit<Article, 'content'>;
 
+/** Articles asked for at once. */
+const BATCH = 100;
+
 /**
- * Published articles of one language, newest first, without their text. The CMS sends every article
- * whole: only what the lists show is kept, because Next.js does not cache an answer over 2 MB.
+ * Every published article of one language, whatever their number: the CMS gives them by pages, each
+ * starting after the last article of the one before (meta.next).
+ */
+async function everyArticle(locale: Locale, withText: boolean): Promise<Article[]> {
+  const articles = new Map<string, Article>();
+  let after: string | null = '';
+  while (after !== null) {
+    const params: URLSearchParams = new URLSearchParams({ locale, limit: String(BATCH), after, ...(withText ? {} : { content: '0' }) });
+    const res: Response = await fetch(`${STRAPI_URL}/api/public-articles?${params}`, { cache: 'no-store', headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error('Strapi request failed: ' + res.status);
+    const { data = [], meta } = (await res.json()) as { data?: Article[]; meta?: { next?: string | null } };
+    for (const article of data) articles.set(article.documentId ?? article.slug, article);
+    // A page that does not move on would be asked for ever.
+    after = meta?.next && meta.next !== after ? meta.next : null;
+  }
+  const date = (article: Article) => Date.parse(article.publishedOn ?? article.createdAt ?? '') || 0;
+  return [...articles.values()].sort((a, b) => date(b) - date(a));
+}
+
+/**
+ * Published articles of one language, newest first, without their text: Next.js does not cache an
+ * answer over 2 MB.
  */
 export const getArticles = unstable_cache(async (locale: Locale = SOURCE): Promise<ListedArticle[]> => {
-  const res = await fetch(`${STRAPI_URL}/api/public-articles${query(locale)}`, { cache: 'no-store', headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new Error('Strapi request failed: ' + res.status);
-  const { data = [] } = (await res.json()) as { data?: Article[] };
-  return data.map((article) => Object.fromEntries(Object.entries(article).filter(([key]) => key !== 'content')) as ListedArticle);
+  const articles = await everyArticle(locale, false);
+  return articles.map((article) => Object.fromEntries(Object.entries(article).filter(([key]) => key !== 'content')) as ListedArticle);
 }, ['articles'], { revalidate: 60 });
+
+/** The same with their text, straight from the CMS (search file). */
+export const getFullArticles = (locale: Locale) => everyArticle(locale, true);
 
 type ArticlePayload = { data: Article & { versions?: { locale: string; slug: string; updatedAt?: string }[] } };
 
@@ -116,10 +142,19 @@ export async function getArticle(locale: Locale, slug: string): Promise<ArticleW
   }
 }
 
+type IndexPayload = { data?: (Omit<IndexEntry, 'locale'> & { locale: string })[] };
+const entriesOf = (payload: IndexPayload): IndexEntry[] => (payload.data ?? []).flatMap((entry) => (isLocale(entry.locale) ? [{ ...entry, locale: entry.locale }] : []));
+
 /** Every published article in every language (sitemap, language links). */
 export async function getIndex(): Promise<IndexEntry[]> {
-  const payload = await getJson<{ data: (Omit<IndexEntry, 'locale'> & { locale: string })[] }>('/api/public-article-index');
-  return (payload.data ?? []).flatMap((entry) => (isLocale(entry.locale) ? [{ ...entry, locale: entry.locale }] : []));
+  return entriesOf(await getJson<IndexPayload>('/api/public-article-index'));
+}
+
+/** The same, as the CMS has it now: tells the search file whether something changed. */
+export async function getFreshIndex(): Promise<IndexEntry[]> {
+  const res = await fetch(`${STRAPI_URL}/api/public-article-index`, { cache: 'no-store', headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error('Strapi request failed: ' + res.status);
+  return entriesOf((await res.json()) as IndexPayload);
 }
 
 /**

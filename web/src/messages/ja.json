@@ -85,5 +85,14 @@
   "openMenu": "メニューを開く",
   "closeMenu": "メニューを閉じる",
   "soon": "近日公開",
-  "followUs": "KmerHosting をフォローして最新コンテンツをチェック"
+  "followUs": "KmerHosting をフォローして最新コンテンツをチェック",
+  "searchOpen": "ブログ内を検索",
+  "searchPlaceholder": "記事を検索",
+  "searchHint": "単語、名前、質問を入力してください。すべての記事が検索対象です。",
+  "searchResults": "検索結果",
+  "searchCount": "検索結果: {n} 件",
+  "searchNone": "見つかりませんでした。別の言葉でお試しください。",
+  "searchEnglish": "英語の記事を検索",
+  "searchError": "検索を読み込めませんでした。",
+  "searchDocs": "ドキュメントを検索"
 }

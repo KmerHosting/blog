@@ -85,5 +85,14 @@
   "openMenu": "打开菜单",
   "closeMenu": "关闭菜单",
   "soon": "即将推出",
-  "followUs": "关注 KmerHosting，获取更多内容"
+  "followUs": "关注 KmerHosting，获取更多内容",
+  "searchOpen": "搜索博客",
+  "searchPlaceholder": "搜索文章",
+  "searchHint": "输入词语、名称或问题，即可搜索所有文章。",
+  "searchResults": "搜索结果",
+  "searchCount": "结果：{n}",
+  "searchNone": "没有找到结果，请换一个词试试。",
+  "searchEnglish": "搜索英文文章",
+  "searchError": "搜索功能加载失败。",
+  "searchDocs": "搜索文档"
 }

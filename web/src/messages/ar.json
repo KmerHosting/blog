@@ -85,5 +85,14 @@
   "openMenu": "فتح القائمة",
   "closeMenu": "إغلاق القائمة",
   "soon": "قريبًا",
-  "followUs": "تابعوا KmerHosting للمزيد من المحتوى"
+  "followUs": "تابعوا KmerHosting للمزيد من المحتوى",
+  "searchOpen": "البحث في المدونة",
+  "searchPlaceholder": "ابحث في المقالات",
+  "searchHint": "اكتب كلمة أو اسمًا أو سؤالًا. يشمل البحث جميع المقالات.",
+  "searchResults": "نتائج البحث",
+  "searchCount": "النتائج: {n}",
+  "searchNone": "لم يتم العثور على شيء. جرّب كلمة أخرى.",
+  "searchEnglish": "البحث في المقالات الإنجليزية",
+  "searchError": "تعذّر تحميل البحث.",
+  "searchDocs": "البحث في الوثائق"
 }

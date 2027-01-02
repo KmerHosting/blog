@@ -85,5 +85,14 @@
   "openMenu": "ਮੀਨੂ ਖੋਲ੍ਹੋ",
   "closeMenu": "ਮੀਨੂ ਬੰਦ ਕਰੋ",
   "soon": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
-  "followUs": "ਹੋਰ ਸਮੱਗਰੀ ਲਈ KmerHosting ਨੂੰ ਫਾਲੋ ਕਰੋ"
+  "followUs": "ਹੋਰ ਸਮੱਗਰੀ ਲਈ KmerHosting ਨੂੰ ਫਾਲੋ ਕਰੋ",
+  "searchOpen": "ਬਲੌਗ ਵਿੱਚ ਖੋਜੋ",
+  "searchPlaceholder": "ਲੇਖ ਖੋਜੋ",
+  "searchHint": "ਕੋਈ ਸ਼ਬਦ, ਨਾਮ ਜਾਂ ਸਵਾਲ ਲਿਖੋ। ਖੋਜ ਸਾਰੇ ਲੇਖਾਂ ਵਿੱਚ ਹੁੰਦੀ ਹੈ।",
+  "searchResults": "ਖੋਜ ਦੇ ਨਤੀਜੇ",
+  "searchCount": "ਨਤੀਜੇ: {n}",
+  "searchNone": "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ ਅਜ਼ਮਾਓ।",
+  "searchEnglish": "ਅੰਗਰੇਜ਼ੀ ਲੇਖਾਂ ਵਿੱਚ ਖੋਜੋ",
+  "searchError": "ਖੋਜ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ।",
+  "searchDocs": "ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਖੋਜੋ"
 }

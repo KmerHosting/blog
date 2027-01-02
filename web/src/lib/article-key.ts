@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { SOURCE } from '@/lib/i18n';
 import type { ArticleWithVersions } from '@/lib/strapi';
 
-/** Public key of each guide of the shared hosting series, by its English address. It is the only name of an article in the statistics. */
+/** Public key of each guide of the shared hosting series, by its English address. Statistics name an article by its key only. */
 const KEYS: Record<string, string> = {
   'how-much-does-it-cost-to-run-a-website-in-2027': 'da-a01',
   'best-hosting-for-small-php-applications': 'da-a02',
@@ -24,8 +25,12 @@ const KEYS: Record<string, string> = {
   'how-to-restore-a-website-with-jetbackup': 'da-c06',
 };
 
-/** Key of an article, the same in every language: a translation is known by the address of its English version. */
-export function articleKey(article: Pick<ArticleWithVersions, 'slug' | 'versions'>) {
+/**
+ * Key of an article, the same in every language: a guide is known by the address of its English
+ * version, any other article by the first characters of the hash of its CMS identifier.
+ */
+export function articleKey(article: Pick<ArticleWithVersions, 'documentId' | 'slug' | 'versions'>) {
   const english = article.versions.find((version) => version.locale === SOURCE)?.slug ?? article.slug;
-  return KEYS[english] ?? 'other';
+  if (Object.hasOwn(KEYS, english)) return KEYS[english];
+  return article.documentId ? `a-${createHash('sha256').update(article.documentId).digest('hex').slice(0, 8)}` : 'other';
 }

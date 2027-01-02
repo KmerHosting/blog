@@ -9,6 +9,9 @@ type PhotoProps = {
   sizes: string;
   priority?: boolean;
   decorative?: boolean;
+  /** Description to read instead of the one of the file, and its language when it is not the one of the page. */
+  alt?: string;
+  altLang?: string;
 };
 
 /** Every size of a picture for srcset; its only address when the CMS gives no width. */
@@ -16,7 +19,7 @@ const sourceSet = (image: MediaFile) =>
   mediaSources(image).map((source) => `${source.url} ${source.width}w`).join(', ') || mediaUrl(image.url) || undefined;
 
 /** A picture of the CMS. The browser picks the size it needs, and the picture made for its screen. */
-export default function Photo({ image, tablet, mobile, sizes, priority = false, decorative = false }: PhotoProps) {
+export default function Photo({ image, tablet, mobile, sizes, priority = false, decorative = false, alt, altLang }: PhotoProps) {
   const sources = image ? mediaSources(image) : [];
   const src = sources.find((source) => source.width >= 1000)?.url ?? mediaUrl(image?.url);
   if (!image || !src) return null;
@@ -27,7 +30,8 @@ export default function Photo({ image, tablet, mobile, sizes, priority = false, 
       src={src}
       srcSet={sources.length > 1 ? sources.map((source) => `${source.url} ${source.width}w`).join(', ') : undefined}
       sizes={sources.length > 1 ? sizes : undefined}
-      alt={decorative ? '' : (image.alternativeText ?? '')}
+      alt={decorative ? '' : (alt ?? image.alternativeText ?? '')}
+      lang={altLang}
       width={image.width || undefined}
       height={image.height || undefined}
       loading={priority ? 'eager' : 'lazy'}

@@ -85,5 +85,14 @@
   "openMenu": "메뉴 열기",
   "closeMenu": "메뉴 닫기",
   "soon": "곧 제공",
-  "followUs": "더 많은 콘텐츠를 보려면 KmerHosting을 팔로우하세요"
+  "followUs": "더 많은 콘텐츠를 보려면 KmerHosting을 팔로우하세요",
+  "searchOpen": "블로그 검색",
+  "searchPlaceholder": "글 검색",
+  "searchHint": "단어, 이름 또는 질문을 입력하세요. 모든 글을 검색합니다.",
+  "searchResults": "검색 결과",
+  "searchCount": "검색 결과: {n}개",
+  "searchNone": "검색 결과가 없습니다. 다른 단어로 검색해 보세요.",
+  "searchEnglish": "영어 글에서 검색",
+  "searchError": "검색을 불러오지 못했습니다.",
+  "searchDocs": "문서 검색"
 }

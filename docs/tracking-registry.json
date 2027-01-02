@@ -243,6 +243,15 @@
   ],
   "excluded": {
     "controls": [
+      "components/BlogSearch.tsx: <Button>",
+      "components/BlogSearch.tsx: <Button>",
+      "components/BlogSearch.tsx: <Button>",
+      "components/BlogSearch.tsx: <HeaderGlobalAction>",
+      "components/BlogSearch.tsx: <IconButton>",
+      "components/BlogSearch.tsx: <Link>",
+      "components/BlogSearch.tsx: <a>",
+      "components/BlogSearch.tsx: <dialog>",
+      "components/BlogSearch.tsx: <input>",
       "components/PreviewBanner.tsx: <a>",
       "components/ShareLinks.tsx: <input>"
     ],

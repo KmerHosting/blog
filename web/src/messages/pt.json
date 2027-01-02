@@ -85,5 +85,14 @@
   "openMenu": "Abrir o menu",
   "closeMenu": "Fechar o menu",
   "soon": "Em breve",
-  "followUs": "Siga a KmerHosting para mais conteúdos"
+  "followUs": "Siga a KmerHosting para mais conteúdos",
+  "searchOpen": "Pesquisar no blog",
+  "searchPlaceholder": "Pesquisar artigos",
+  "searchHint": "Escreva uma palavra, um nome ou uma pergunta. A pesquisa abrange todos os artigos.",
+  "searchResults": "Resultados da pesquisa",
+  "searchCount": "Resultados: {n}",
+  "searchNone": "Nada encontrado. Experimente outra palavra.",
+  "searchEnglish": "Pesquisar nos artigos em inglês",
+  "searchError": "Não foi possível carregar a pesquisa.",
+  "searchDocs": "Pesquisar na documentação"
 }

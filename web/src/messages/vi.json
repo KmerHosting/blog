@@ -85,5 +85,14 @@
   "openMenu": "Mở menu",
   "closeMenu": "Đóng menu",
   "soon": "Sắp ra mắt",
-  "followUs": "Theo dõi KmerHosting để xem thêm nội dung"
+  "followUs": "Theo dõi KmerHosting để xem thêm nội dung",
+  "searchOpen": "Tìm kiếm trong blog",
+  "searchPlaceholder": "Tìm bài viết",
+  "searchHint": "Nhập một từ, tên hoặc câu hỏi. Tìm kiếm áp dụng cho mọi bài viết.",
+  "searchResults": "Kết quả tìm kiếm",
+  "searchCount": "Kết quả: {n}",
+  "searchNone": "Không tìm thấy kết quả. Hãy thử từ khác.",
+  "searchEnglish": "Tìm trong các bài viết tiếng Anh",
+  "searchError": "Không tải được chức năng tìm kiếm.",
+  "searchDocs": "Tìm kiếm trong tài liệu"
 }

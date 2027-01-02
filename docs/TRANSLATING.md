@@ -43,8 +43,9 @@ translation was written); `--all` gives every article.
 
 ### Rules for a translation
 
-- Translate the values of `title`, `excerpt`, `seoTitle`, `seoDescription`, `coverCredit` and the
-  `text` of the text nodes in `content`. Write naturally for a reader of that language; do not
+- Translate the values of `title`, `excerpt`, `seoTitle`, `seoDescription`, `coverCredit`,
+  `coverAlt` (what the cover shows, for readers who do not see it) and the `text` of the text nodes in `content`.
+  When the English article has no `coverAlt`, write one from the text of its picture in the Media Library. Write naturally for a reader of that language; do not
   translate word by word.
 - Keep the structure of `content`: the same blocks in the same order, the same links (`url`),
   pictures, list items, inline code and code blocks. The CMS refuses a file that changes them.

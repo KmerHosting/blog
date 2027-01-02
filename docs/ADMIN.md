@@ -18,7 +18,7 @@ help texts are in French in both languages of the admin.
 ## Writing an article
 
 **Content Manager > Articles > Create new entry.** The fields come in the order of an article: title
-and section, address and subject, summary, the three pictures and their credit, the text, author / reading
+and section, address and subject, summary, the three pictures with their alternative text and credit, the text, author / reading
 time / featured, then the two Google fields. Each field says under it what it is for.
 
 - **Adresse (slug)** is filled from the title; check it before the first publication, and do not

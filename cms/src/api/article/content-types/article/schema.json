@@ -103,6 +103,14 @@
         }
       }
     },
+    "coverAlt": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "content": {
       "type": "blocks",
       "required": true,

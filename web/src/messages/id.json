@@ -85,5 +85,14 @@
   "openMenu": "Buka menu",
   "closeMenu": "Tutup menu",
   "soon": "Segera hadir",
-  "followUs": "Ikuti KmerHosting untuk konten lainnya"
+  "followUs": "Ikuti KmerHosting untuk konten lainnya",
+  "searchOpen": "Cari di blog",
+  "searchPlaceholder": "Cari artikel",
+  "searchHint": "Ketik kata, nama, atau pertanyaan. Pencarian mencakup semua artikel.",
+  "searchResults": "Hasil pencarian",
+  "searchCount": "Hasil: {n}",
+  "searchNone": "Tidak ada yang ditemukan. Coba kata lain.",
+  "searchEnglish": "Cari di artikel berbahasa Inggris",
+  "searchError": "Pencarian tidak dapat dimuat.",
+  "searchDocs": "Cari di dokumentasi"
 }

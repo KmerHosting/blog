@@ -48,7 +48,9 @@ test('names for the statistics', () => {
   assert.equal(name('https://example.com'), 'article.link');
 });
 
-test('a guide has the same key in every language', () => {
+test('an article has the same key in every language', () => {
   assert.equal(articleKey({ slug: 'connecter-un-domaine', versions: index }), 'da-b07');
+  // Any other article: the start of the hash of its CMS identifier, whatever its language or address.
+  for (const slug of ['something-else', 'autre-chose', 'constructor']) assert.equal(articleKey({ documentId: 'abc', slug, versions: [] }), 'a-ba7816bf');
   assert.equal(articleKey({ slug: 'something-else', versions: [] }), 'other');
 });

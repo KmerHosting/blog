@@ -11,7 +11,7 @@ import PreviewBanner from '@/components/PreviewBanner';
 import ShareLinks from '@/components/ShareLinks';
 import { articleKey } from '@/lib/article-key';
 import { NATIVE_NAMES, type Locale } from '@/lib/i18n';
-import { hasCover, mediaUrl } from '@/lib/media';
+import { coverText, hasCover, mediaUrl } from '@/lib/media';
 import { format, messages } from '@/lib/messages';
 import { articleAlternates } from '@/lib/seo';
 import { shareImage, shareMetadata } from '@/lib/share';
@@ -100,7 +100,7 @@ export default async function ArticleView({ locale, slug }: { locale: Locale; sl
   return (
     <article className="kh-article" aria-labelledby="article-title" data-kh-article={articleKey(article)}>
       <header className={hero}>
-        <Photo image={article.cover} tablet={article.coverTablet} mobile={article.coverMobile} sizes="100vw" priority />
+        <Photo image={article.cover} tablet={article.coverTablet} mobile={article.coverMobile} sizes="100vw" priority {...coverText(article, locale)} />
         <div className="np-hero__text">
           <h1 id="article-title" className="np-hero__title">{article.title}</h1>
           <p className="np-hero__excerpt">{article.excerpt}</p>

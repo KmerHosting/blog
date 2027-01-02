@@ -14,6 +14,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCarbonTheme } from '@/components/CarbonExperience';
+import BlogSearch from '@/components/BlogSearch';
 import { useI18n } from '@/components/I18n';
 import LanguageMenu from '@/components/LanguageMenu';
 import type { Locale } from '@/lib/i18n';
@@ -28,7 +29,7 @@ const LINKS = [
 
 /** The header of every page of the blog: Carbon's UI shell, as on kmerhosting.com. No menu button: the
  *  sections are always in view, on a second line on phones. About is in the footer. */
-export default function SiteHeader({ languages }: { languages: Locale[] }) {
+export default function SiteHeader({ languages, search }: { languages: Locale[]; search: boolean }) {
   const pathname = usePathname();
   const { theme, toggleTheme } = useCarbonTheme();
   const { locale, t } = useI18n();
@@ -52,6 +53,7 @@ export default function SiteHeader({ languages }: { languages: Locale[] }) {
         })}
       </HeaderNavigation>
       <HeaderGlobalBar>
+        {search ? <BlogSearch /> : null}
         <LanguageMenu live={languages} />
         <HeaderGlobalAction aria-label={theme === 'g100' ? t.lightTheme : t.darkTheme} tooltipAlignment="end" onClick={toggleTheme} {...control('theme.toggle', 'header')}>
           <Light size={20} className="kh-dark-only" />

@@ -13,6 +13,7 @@ import SiteHeader from '@/components/SiteHeader';
 import { isRtl, type Locale } from '@/lib/i18n';
 import { hasCover } from '@/lib/media';
 import { messages } from '@/lib/messages';
+import { searchEnabled } from '@/lib/search-index';
 import { at, blogUrl } from '@/lib/site';
 import { getListing, getLiveLocales } from '@/lib/strapi';
 
@@ -63,7 +64,7 @@ export default async function BlogShell({ locale, children }: { locale: Locale; 
       <body>
         <I18nProvider locale={locale} t={messages(locale)} plain={plain}>
           <CarbonExperienceProvider>
-            <SiteHeader languages={live} />
+            <SiteHeader languages={live} search={searchEnabled()} />
             <main id="main-content" className="page-main site-main">
               <CarbonRouteMotion>{children}</CarbonRouteMotion>
             </main>

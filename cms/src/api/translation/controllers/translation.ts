@@ -9,7 +9,7 @@ const ARTICLE = 'api::article.article';
 const SINGLES = { 'page-texts': 'api::blog-setting.blog-setting', about: 'api::about-page.about-page' } as const;
 type Single = keyof typeof SINGLES;
 
-const ARTICLE_FIELDS = ['title', 'slug', 'excerpt', 'content', 'coverCredit', 'readingTime', 'seoTitle', 'seoDescription'] as const;
+const ARTICLE_FIELDS = ['title', 'slug', 'excerpt', 'content', 'coverCredit', 'coverAlt', 'readingTime', 'seoTitle', 'seoDescription'] as const;
 const SINGLE_FIELDS: Record<Single, readonly string[]> = {
   'page-texts': ['homeTitle', 'homeIntro', 'newsTitle', 'newsIntro', 'guidesTitle', 'guidesIntro', 'storiesTitle', 'storiesIntro', 'footerText'],
   about: ['title', 'intro', 'coverCredit', 'content'],

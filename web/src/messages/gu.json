@@ -85,5 +85,14 @@
   "openMenu": "મેનૂ ખોલો",
   "closeMenu": "મેનૂ બંધ કરો",
   "soon": "ટૂંક સમયમાં",
-  "followUs": "વધુ સામગ્રી માટે KmerHosting ને ફોલો કરો"
+  "followUs": "વધુ સામગ્રી માટે KmerHosting ને ફોલો કરો",
+  "searchOpen": "બ્લોગમાં શોધો",
+  "searchPlaceholder": "લેખો શોધો",
+  "searchHint": "કોઈ શબ્દ, નામ અથવા પ્રશ્ન લખો. બધા લેખોમાં શોધ થાય છે.",
+  "searchResults": "શોધનાં પરિણામો",
+  "searchCount": "પરિણામો: {n}",
+  "searchNone": "કંઈ મળ્યું નહીં. બીજો શબ્દ અજમાવો.",
+  "searchEnglish": "અંગ્રેજી લેખોમાં શોધો",
+  "searchError": "શોધ લોડ થઈ શકી નહીં.",
+  "searchDocs": "દસ્તાવેજોમાં શોધો"
 }
