@@ -85,5 +85,14 @@
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
   "soon": "Coming soon",
-  "followUs": "Follow KmerHosting for more content"
+  "followUs": "Follow KmerHosting for more content",
+  "searchOpen": "Search the blog",
+  "searchPlaceholder": "Search the articles",
+  "searchHint": "Type a word, a name or a question. All the articles are searched.",
+  "searchResults": "Search results",
+  "searchCount": "Results: {n}",
+  "searchNone": "Nothing found. Try another word.",
+  "searchEnglish": "Search the English articles",
+  "searchError": "The search could not be loaded.",
+  "searchDocs": "Search the documentation"
 }

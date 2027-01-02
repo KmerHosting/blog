@@ -85,5 +85,14 @@
   "openMenu": "باز کردن منو",
   "closeMenu": "بستن منو",
   "soon": "به‌زودی",
-  "followUs": "برای محتوای بیشتر، KmerHosting را دنبال کنید"
+  "followUs": "برای محتوای بیشتر، KmerHosting را دنبال کنید",
+  "searchOpen": "جستجو در وبلاگ",
+  "searchPlaceholder": "جستجوی مقاله‌ها",
+  "searchHint": "یک کلمه، نام یا پرسش بنویسید. جستجو در همهٔ مقاله‌ها انجام می‌شود.",
+  "searchResults": "نتایج جستجو",
+  "searchCount": "نتایج: {n}",
+  "searchNone": "چیزی پیدا نشد. کلمهٔ دیگری را امتحان کنید.",
+  "searchEnglish": "جستجو در مقاله‌های انگلیسی",
+  "searchError": "جستجو بارگذاری نشد.",
+  "searchDocs": "جستجو در مستندات"
 }

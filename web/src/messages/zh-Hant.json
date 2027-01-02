@@ -85,5 +85,14 @@
   "openMenu": "開啟選單",
   "closeMenu": "關閉選單",
   "soon": "即將推出",
-  "followUs": "追蹤 KmerHosting，取得更多內容"
+  "followUs": "追蹤 KmerHosting，取得更多內容",
+  "searchOpen": "搜尋部落格",
+  "searchPlaceholder": "搜尋文章",
+  "searchHint": "輸入字詞、名稱或問題，即可搜尋所有文章。",
+  "searchResults": "搜尋結果",
+  "searchCount": "結果：{n}",
+  "searchNone": "找不到結果，請換個字詞試試。",
+  "searchEnglish": "搜尋英文文章",
+  "searchError": "無法載入搜尋功能。",
+  "searchDocs": "搜尋文件"
 }

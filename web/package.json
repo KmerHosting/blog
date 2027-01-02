@@ -10,7 +10,7 @@
     "lint": "eslint",
     "audit:carbon": "node scripts/audit-carbon.mjs",
     "check:tracking": "node scripts/check-tracking.mjs",
-    "test": "node --test scripts/links.test.mjs",
+    "test": "node --test scripts/links.test.mjs scripts/search.test.mjs",
     "check": "npm run audit:carbon && npm run check:tracking && npm test && npm run lint && tsc --noEmit && npm run build:ci"
   },
   "dependencies": {

@@ -36,7 +36,7 @@ node "$root/web/scripts/mock-cms.mjs" "$cms" & pids+=($!)
 env -i PATH="$PATH" PORT="$port" STRAPI_INTERNAL_URL="http://127.0.0.1:$cms" "$check/bin/blog-web" > "$work/server.log" 2>&1 & pids+=($!)
 site="http://127.0.0.1:$port"
 wait_for "$site/blog"
-for page in /blog /blog/news /blog/rss.xml /blog/sitemap.xml; do
+for page in /blog /blog/news /blog/rss.xml /blog/sitemap.xml /blog/llms.txt /blog/search-index/en; do
   curl -fsS "$site$page" -o "$work/page"
   grep -q 'an-article-of-the-check' "$work/page" || fail "$page does not show the article of the CMS"
 done

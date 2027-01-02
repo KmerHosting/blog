@@ -85,5 +85,14 @@
   "openMenu": "Menu openen",
   "closeMenu": "Menu sluiten",
   "soon": "Binnenkort",
-  "followUs": "Volg KmerHosting voor meer content"
+  "followUs": "Volg KmerHosting voor meer content",
+  "searchOpen": "Zoeken in de blog",
+  "searchPlaceholder": "Artikelen zoeken",
+  "searchHint": "Typ een woord, een naam of een vraag. Er wordt in alle artikelen gezocht.",
+  "searchResults": "Zoekresultaten",
+  "searchCount": "Resultaten: {n}",
+  "searchNone": "Niets gevonden. Probeer een ander woord.",
+  "searchEnglish": "Zoeken in de Engelse artikelen",
+  "searchError": "De zoekfunctie kon niet worden geladen.",
+  "searchDocs": "Zoeken in de documentatie"
 }

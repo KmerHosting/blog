@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The blog's web server
 
-## Getting Started
-
-First, run the development server:
+Next.js, at `kmerhosting.com/blog` and `kmerhosting.com/<language>/blog`. The articles come from the CMS (`../cms`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+node scripts/mock-cms.mjs 1338 --full &                      # a stand-in for the CMS, with sample articles
+STRAPI_INTERNAL_URL=http://127.0.0.1:1338 npm run dev
+npm run check                                                # everything CI checks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Settings: `.env.example`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Search
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The button of the header, Ctrl or Cmd and K, or `/` open a window that searches the blog in the language of the page.
 
-## Learn More
+- `GET /blog/search-index/<language>` (`src/lib/search-index.ts`) gives the published pages of one language: address, title,
+  summary, section, headings, text. It is made from the CMS, kept in memory, and checked again after 30 seconds: an article
+  published, renamed, unpublished or deleted changes the search within about a minute. No draft and no other field is in it.
+- The browser loads it when the search opens, never before, and searches it itself (`src/lib/search.ts`). What the reader
+  types is not sent, stored or counted, and no page exists for a question.
+- Size: about 40 articles make 240 to 520 KB, 85 to 125 KB once compressed. The server writes a warning in its log when one
+  language passes 1,000,000 characters (about 150 articles). It is then time to search on the server.
+- Statistics: `search_open`, `search_empty` and `search_select` (with the place of the result, by range), given to `/visits.js`
+  as a `kh:search` event of the document. Nothing listens before the reader allows audience measurement.
 
-To learn more about Next.js, take a look at the following resources:
+**To switch it off**, set `BLOG_SEARCH=off` in the settings of the web service (`web.env`) and restart it. The button and the files
+disappear; the pages kept by browsers or made before the restart lose the button at their next refresh (a minute). Remove the
+line and restart to bring it back.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## For programs
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`/blog/llms.txt` lists the published English articles with their summaries, and the addresses of the other languages.
+`/blog/rss.xml` and `/blog/sitemap.xml` are made from the same source.

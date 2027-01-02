@@ -85,5 +85,14 @@
   "openMenu": "Menüyü aç",
   "closeMenu": "Menüyü kapat",
   "soon": "Yakında",
-  "followUs": "Daha fazla içerik için KmerHosting’i takip edin"
+  "followUs": "Daha fazla içerik için KmerHosting’i takip edin",
+  "searchOpen": "Blogda ara",
+  "searchPlaceholder": "Yazılarda ara",
+  "searchHint": "Bir kelime, ad veya soru yazın. Tüm yazılarda arama yapılır.",
+  "searchResults": "Arama sonuçları",
+  "searchCount": "Sonuçlar: {n}",
+  "searchNone": "Sonuç bulunamadı. Başka bir kelime deneyin.",
+  "searchEnglish": "İngilizce yazılarda ara",
+  "searchError": "Arama yüklenemedi.",
+  "searchDocs": "Belgelerde ara"
 }

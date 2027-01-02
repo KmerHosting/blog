@@ -85,5 +85,14 @@
   "openMenu": "مینو کھولیں",
   "closeMenu": "مینو بند کریں",
   "soon": "جلد آ رہا ہے",
-  "followUs": "مزید مواد کے لیے KmerHosting کو فالو کریں"
+  "followUs": "مزید مواد کے لیے KmerHosting کو فالو کریں",
+  "searchOpen": "بلاگ میں تلاش کریں",
+  "searchPlaceholder": "مضامین تلاش کریں",
+  "searchHint": "کوئی لفظ، نام یا سوال لکھیں۔ تلاش تمام مضامین میں ہوتی ہے۔",
+  "searchResults": "تلاش کے نتائج",
+  "searchCount": "نتائج: {n}",
+  "searchNone": "کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں۔",
+  "searchEnglish": "انگریزی مضامین میں تلاش کریں",
+  "searchError": "تلاش لوڈ نہیں ہو سکی۔",
+  "searchDocs": "دستاویزات میں تلاش کریں"
 }
