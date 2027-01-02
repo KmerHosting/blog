@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { factories } from '@strapi/strapi';
+import { factories, type Core } from '@strapi/strapi';
 import { blogLocale } from '../../../locales';
 
 const ARTICLE = 'api::article.article';
@@ -25,12 +25,41 @@ const previewAllowed = (sent: unknown, secret: string) => {
   return timingSafeEqual(digest(sent), digest(secret));
 };
 
+/** Articles in one answer, when the blog asks for them by pages, and rows read from the database at once. */
+const PAGE = 100;
+
+/** Every published row, whatever their number, read in batches. locale '*' gives every language. */
+async function everyPublished(strapi: Core.Strapi, params: { locale: string; fields?: string[]; populate?: string[] }) {
+  const rows: Awaited<ReturnType<ReturnType<typeof strapi.documents<typeof ARTICLE>>['findMany']>> = [];
+  for (;;) {
+    const batch = await strapi.documents(ARTICLE).findMany({ ...params, status: 'published', sort: 'id:asc', start: rows.length, limit: PAGE } as never);
+    rows.push(...batch);
+    if (batch.length < PAGE) return rows;
+  }
+}
+
+/** Everything a list shows: the article without its text. */
+const LISTED = ['title', 'slug', 'excerpt', 'section', 'coverCredit', 'coverAlt', 'category', 'author', 'publishedOn', 'updatedOn', 'readingTime', 'featured', 'seoTitle', 'seoDescription', 'createdAt', 'updatedAt', 'publishedAt', 'locale'];
+
 export default factories.createCoreController(ARTICLE, ({ strapi }) => ({
-  /** Published articles of one language (?locale=fr), newest first. English without a locale. */
+  /**
+   * Published articles of one language (?locale=fr), newest first. English without a locale.
+   * With ?limit= (100 at most), a page of them in a fixed order: meta.next, sent back as ?after=, gives
+   * the next page, and is null on the last one. ?content=0 leaves their text out.
+   */
   async publicList(ctx) {
     const locale = blogLocale(ctx.query.locale);
     if (!locale) return ctx.notFound('Unknown language');
-    const articles = await strapi.documents(ARTICLE).findMany({ status: 'published', locale, limit: 200, populate: [...PICTURES] });
+    const listed = { locale, populate: [...PICTURES], ...(ctx.query.content === '0' ? { fields: LISTED } : {}) };
+    if (ctx.query.limit !== undefined) {
+      const limit = Math.min(PAGE, Math.max(1, Math.trunc(Number(ctx.query.limit)) || PAGE));
+      const after = typeof ctx.query.after === 'string' ? ctx.query.after : '';
+      // One more than asked tells whether there is a next page.
+      const found = await strapi.documents(ARTICLE).findMany({ ...listed, status: 'published', sort: 'documentId:asc', limit: limit + 1, ...(after ? { filters: { documentId: { $gt: after } } } : {}) } as never);
+      const page = found.slice(0, limit);
+      return { data: page.map(hide), meta: { count: page.length, locale, next: found.length > limit ? page[page.length - 1].documentId : null } };
+    }
+    const articles = await everyPublished(strapi, listed);
     articles.sort((a, b) => time(b) - time(a));
     return { data: articles.map(hide), meta: { count: articles.length, locale } };
   },
@@ -68,7 +97,7 @@ export default factories.createCoreController(ARTICLE, ({ strapi }) => ({
   },
   /** Every published article in every language, for the sitemap and language links. */
   async publicIndex() {
-    const entries = await strapi.documents(ARTICLE).findMany({ status: 'published', locale: '*', limit: 10000, fields: ['slug', 'locale', 'updatedAt', 'publishedAt', 'publishedOn', 'updatedOn'] });
+    const entries = await everyPublished(strapi, { locale: '*', fields: ['slug', 'locale', 'updatedAt', 'publishedAt', 'publishedOn', 'updatedOn'] });
     return { data: entries.map(({ documentId, locale, slug, updatedAt, publishedAt, publishedOn, updatedOn }) => ({ documentId, locale, slug, updatedAt, publishedAt, publishedOn, updatedOn })) };
   },
 }));
