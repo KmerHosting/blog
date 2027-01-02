@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/KmerHosting/blog/compare/v0.6.0...v0.7.0) (2027-01-02)
+
+
+### Features
+
+* search the blog in 26 languages ([#64](https://github.com/KmerHosting/blog/issues/64)) ([af85190](https://github.com/KmerHosting/blog/commit/af8519098e7cb1e98a1d9a85c03d4b1d465eda6c))
+
 ## [0.6.0](https://github.com/KmerHosting/blog/compare/v0.5.2...v0.6.0) (2027-01-01)
 
 
